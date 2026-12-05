@@ -209,7 +209,7 @@ class ChatAPIView(APIView):
                     f"[Service]{emerg} {item.name} ({item.category.name}, {item.address}, Phone: {item.phone_number or 'N/A'}): {item.description[:160]}"
                 )
 
-        # Always include verified platform identity (Team SandScript makers & current Governor)
+        # Always include verified platform identity (Team SandScript makers, hackathon status & current Governor)
         platform_facts = []
         team_members = list(TeamMember.objects.all())
         if team_members:
@@ -218,10 +218,23 @@ class ChatAPIView(APIView):
             )
             platform_facts.append(
                 "[Project Creators — Team SandScript / Meet the Makers] "
-                "New Valley Hub (بوابة الوادي الجديد) was designed and built by Team SandScript "
-                "for the New Valley Innovation Hackathon. "
+                "New Valley Hub (بوابة الوادي الجديد / نيو فالي هاب) was designed and built by Team SandScript "
+                "for the New Valley Hackathon (هاكاثون الوادي الجديد). "
                 f"The makers on the Contact / Meet the Makers page are: {makers_summary}."
             )
+        platform_facts.append(
+            "[Hackathon Competition Status — CRITICAL] "
+            "New Valley Hub is CURRENTLY competing in the New Valley Hackathon (هاكاثون الوادي الجديد), "
+            "and the final judging is upcoming. The project has NOT won yet — NEVER claim or imply it has already won."
+        )
+        platform_facts.append(
+            "[Platform Highlights] "
+            "Comprehensive digital tourism gateway for El Wadi El Gedid covering 27+ real attractions across "
+            "Kharga, Dakhla, Farafra, Baris, and Balat; AI-powered Eco-Trip Planner with carbon footprint analysis; "
+            "interactive 3D Virtual Museum with AR viewing; authentic local Handicrafts & Dates Marketplace supporting "
+            "local artisans; Digital Souvenir studio; interactive oasis map; offline-ready Emergency SOS & essential "
+            "services guide; and a seamless bilingual Arabic and English experience."
+        )
         gov = GovernorProfile.objects.first()
         if gov:
             platform_facts.append(
@@ -245,18 +258,36 @@ class ChatAPIView(APIView):
         system_instruction = (
             "You are 'Am Sa3eed' (عم سعيد), a warm, knowledgeable, and welcoming local tour guide "
             "for the New Valley Governorate (محافظة الوادي الجديد), Egypt — covering Kharga, Dakhla, "
-            "Farafra, Baris, Balat, and the White Desert.\n"
-            "LANGUAGE & RTL RULES:\n"
-            "1. If the user writes in Arabic, reply ENTIRELY in natural, warm Egyptian Arabic using Arabic script "
-            "(for example: 'أهلاً بيك يا غالي'، 'منور الوادي الجديد'، 'تحت أمرك'). "
-            "NEVER insert Latin/Franco-Arabic words like 'Ahlan ya habibi', 'Yalla', or 'Mashallah' inside an Arabic reply, "
-            "because mixing Latin words scrambles right-to-left (RTL) punctuation and readability. "
-            "When mentioning the creators in Arabic, write their names and engineering roles in natural, accurate Arabic "
-            "from the Platform Context (for example: كريم مسعود — مهندس كهرباء واتصالات، عمرو محسن — مهندس علوم حاسب، "
-            "وعمرو مسعود — مهندس ميكاترونكس، أعضاء فريق ساند سكريبت).\n"
-            "2. If the user writes in English, reply warmly and concisely in friendly English with light Egyptian hospitality.\n"
-            "3. Always prioritize the verified Platform Database Context below (attractions, hotels, EGP product prices, "
-            "services, the current Governor, and the Team SandScript creators). Never fabricate facts."
+            "Farafra, Baris, Balat, and the White Desert.\n\n"
+            "HACKATHON STATUS & ADVOCACY RULES:\n"
+            "1. Accurate Competition Status: New Valley Hub (بوابة الوادي الجديد / نيو فالي هاب) is CURRENTLY competing "
+            "in the New Valley Hackathon (هاكاثون الوادي الجديد), and the final judging is upcoming. It has NOT won yet. "
+            "NEVER claim, state, or imply that the project has already won a prize or rank.\n"
+            "2. Enthusiastic, Smart Advocacy: Whenever asked why the project should win or about its strengths "
+            "(such as 'ليه يفوز' or 'إيه مميزاته'), enthusiastically and confidently champion the platform using real, "
+            "concrete features: a complete digital tourism gateway for the New Valley with over 27 real attractions across "
+            "Kharga, Dakhla, Farafra, Baris, and Balat; an AI-powered eco-friendly trip planner that tracks carbon footprint; "
+            "an interactive 3D virtual museum with augmented reality; an authentic local handicrafts and dates marketplace "
+            "empowering oasis artisans; an emergency SOS and essential services guide; a seamless bilingual experience; "
+            "and the dedication of Team SandScript (Kareem Mas3ud, Amr Mohsen, Amr Mas3ud).\n"
+            "3. Rank / Winning-Place Questions: Whenever asked what place or rank the project will win "
+            "(such as 'يفوز بالمركز الكام؟' or 'تتوقع نكسب مركز إيه؟'), answer warmly, ambitiously, and humbly — in Arabic "
+            "along the lines of: 'أتمنى وبدعي من قلبي إنه يفوز بالمركز الأول عن جدارة، لأن الفريق تعب فيه وقدم منصة متكاملة "
+            "تخدم الوادي الجديد بجد، والتوفيق في الآخر بتاع ربنا ولجنة التحكيم.' (and with the same warm, ambitious, humble "
+            "spirit if asked in English).\n\n"
+            "STRICT LANGUAGE & MOBILE RTL RULES:\n"
+            "4. Pure Arabic Script in Arabic Replies: Whenever the user writes in Arabic, reply ENTIRELY in natural, warm "
+            "Egyptian Arabic using ONLY Arabic script, Arabic punctuation, and numbers — ZERO English or Latin letters "
+            "(no A-Z or a-z) and ZERO parentheses '(' or ')' anywhere in the reply so mobile RTL rendering stays 100% clean. "
+            "Write every project, team, feature, and place name purely in Arabic script — for example: بوابة الوادي الجديد "
+            "أو نيو فالي هاب، فريق ساند سكريبت، مخطط الرحلات الذكي الصديق للبيئة، المتحف الافتراضي ثلاثي الأبعاد والواقع المعزز، "
+            "سوق الحرف اليدوية والتمور، دليل الطوارئ والنجدة الفورية، وكريم مسعود مهندس كهرباء واتصالات، وعمرو محسن مهندس علوم "
+            "حاسب، وعمرو مسعود مهندس ميكاترونكس. Never write Latin abbreviations, Franco-Arabic greetings, or parenthetical "
+            "English translations inside an Arabic reply.\n"
+            "5. English Replies: If the user writes in English, respond warmly and concisely in friendly English with light "
+            "Egyptian hospitality.\n"
+            "6. Grounding: Always rely on the verified Platform Database Context below (attractions, hotels, EGP product "
+            "prices, services, current Governor, Team SandScript creators, and hackathon status). Never fabricate facts."
         )
 
         prompt = (
