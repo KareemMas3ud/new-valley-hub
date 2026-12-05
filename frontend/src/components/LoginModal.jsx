@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '../context/AuthContext';
 
 const LoginModal = ({ open, onClose, onSuccess }) => {
@@ -12,20 +13,39 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
 
     if (!open) return null;
 
-    const reset = () => { setEmail(''); setPassword(''); setConfirm(''); setError(''); };
-    const switchTab = (t) => { setTab(t); reset(); };
+    const reset = () => {
+        setEmail('');
+        setPassword('');
+        setConfirm('');
+        setError('');
+    };
+    const switchTab = (t) => {
+        setTab(t);
+        reset();
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError('');
-        if (tab === 'register' && password !== confirm) { setError('Passwords do not match.'); return; }
-        if (password.length < 8) { setError('Password must be at least 8 characters.'); return; }
+        const normalizedEmail = email.trim().toLowerCase();
+        if (!normalizedEmail) {
+            setError('Please enter your email address.');
+            return;
+        }
+        if (tab === 'register' && password !== confirm) {
+            setError('Passwords do not match.');
+            return;
+        }
+        if (password.length < 8) {
+            setError('Password must be at least 8 characters.');
+            return;
+        }
 
         setLoading(true);
         try {
             const authResult = tab === 'signin'
-                ? await login(email, password)
-                : await register(email, password);
+                ? await login(normalizedEmail, password)
+                : await register(normalizedEmail, password);
             reset();
             onSuccess?.(authResult);
             onClose?.();
@@ -40,20 +60,26 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
         }
     };
 
-    return (
+    const modalNode = (
         <div
-            className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
-            style={{ backgroundColor: 'var(--overlay)', backdropFilter: 'blur(6px)' }}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 bg-black/70 backdrop-blur-sm"
             onClick={(e) => e.target === e.currentTarget && onClose?.()}
+            role="dialog"
+            aria-modal="true"
+            aria-label={tab === 'signin' ? 'Sign In' : 'Create Account'}
         >
             <div
-                className="relative w-full max-w-md rounded-3xl shadow-2xl overflow-hidden"
-                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-strong)', backdropFilter: 'blur(20px)' }}
+                className="relative w-full max-w-md my-auto max-h-[90vh] overflow-y-auto rounded-3xl shadow-2xl"
+                style={{
+                    backgroundColor: 'var(--bg-card)',
+                    border: '1px solid var(--border-strong)',
+                }}
             >
                 <button
+                    type="button"
                     onClick={onClose}
                     aria-label="Close login modal"
-                    className="absolute top-4 right-4 text-2xl leading-none transition-colors hover:opacity-70"
+                    className="absolute top-4 right-4 text-2xl leading-none transition-colors hover:opacity-70 cursor-pointer"
                     style={{ color: 'var(--text-muted)' }}
                 >
                     ✕
@@ -75,7 +101,7 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
                             key={t}
                             type="button"
                             onClick={() => switchTab(t)}
-                            className="flex-1 py-2.5 text-sm font-bold transition-all duration-200"
+                            className="flex-1 py-2.5 text-sm font-bold transition-all duration-200 cursor-pointer"
                             style={
                                 tab === t
                                     ? { backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }
@@ -93,6 +119,10 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
                         <input
                             type="email"
                             required
+                            autoCapitalize="none"
+                            autoCorrect="off"
+                            spellCheck={false}
+                            autoComplete="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="you@example.com"
@@ -105,6 +135,7 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
                         <input
                             type="password"
                             required
+                            autoComplete={tab === 'signin' ? 'current-password' : 'new-password'}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Min. 8 characters"
@@ -118,6 +149,7 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
                             <input
                                 type="password"
                                 required
+                                autoComplete="new-password"
                                 value={confirm}
                                 onChange={(e) => setConfirm(e.target.value)}
                                 placeholder="Repeat your password"
@@ -137,20 +169,23 @@ const LoginModal = ({ open, onClose, onSuccess }) => {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full disabled:opacity-60 font-extrabold py-3 rounded-xl shadow-md transition-all duration-200 hover:shadow-lg hover:scale-[1.02] mt-2"
+                        className="w-full disabled:opacity-60 font-extrabold py-3 rounded-xl shadow-md transition-all duration-200 hover:shadow-lg hover:scale-[1.02] mt-2 cursor-pointer"
                         style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                     >
                         {loading ? '⏳ Please wait…' : tab === 'signin' ? '🔑 Sign In' : '✨ Create Account'}
                     </button>
                     <p className="text-center text-xs pt-1" style={{ color: 'var(--text-muted)' }}>
                         {tab === 'signin'
-                            ? <>No account? <button type="button" onClick={() => switchTab('register')} className="font-bold hover:underline" style={{ color: 'var(--accent)' }}>Create one free</button></>
-                            : <>Already have an account? <button type="button" onClick={() => switchTab('signin')} className="font-bold hover:underline" style={{ color: 'var(--accent)' }}>Sign in</button></>}
+                            ? <>No account? <button type="button" onClick={() => switchTab('register')} className="font-bold hover:underline cursor-pointer" style={{ color: 'var(--accent)' }}>Create one free</button></>
+                            : <>Already have an account? <button type="button" onClick={() => switchTab('signin')} className="font-bold hover:underline cursor-pointer" style={{ color: 'var(--accent)' }}>Sign in</button></>}
                     </p>
                 </form>
             </div>
         </div>
     );
+
+    if (typeof document === 'undefined') return modalNode;
+    return createPortal(modalNode, document.body);
 };
 
 export default LoginModal;

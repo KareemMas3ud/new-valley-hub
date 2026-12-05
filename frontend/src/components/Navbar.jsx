@@ -83,6 +83,7 @@ const Navbar = () => {
     const isHomeTop = location.pathname === '/' && !isScrolled;
 
     return (
+        <>
         <nav
             className={`
                 fixed left-0 right-0 z-50 transition-all duration-300 ease-in-out mx-auto
@@ -392,13 +393,14 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
-
-            <LoginModal
-                open={showLoginModal}
-                onClose={() => setShowLoginModal(false)}
-                onSuccess={() => setShowLoginModal(false)}
-            />
         </nav>
+
+        <LoginModal
+            open={showLoginModal}
+            onClose={() => setShowLoginModal(false)}
+            onSuccess={() => setShowLoginModal(false)}
+        />
+        </>
     );
 };
 

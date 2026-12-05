@@ -71,7 +71,7 @@ const ChatbotWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-4 right-4 md:bottom-6 md:right-24 z-50 overflow-visible font-sans pointer-events-none">
+        <div className="fixed bottom-4 right-4 md:bottom-6 md:right-24 z-40 overflow-visible font-sans pointer-events-none">
             {/* Chat Window */}
             <div
                 className={`
@@ -208,7 +208,7 @@ const ChatbotWidget = () => {
 
             {/* Toggle Button */}
             {!isOpen && (
-                <div className="fixed bottom-4 right-4 md:bottom-6 md:right-24 z-[100] flex items-center gap-3 pointer-events-none">
+                <div className="fixed bottom-4 right-4 md:bottom-6 md:right-24 z-40 flex items-center gap-3 pointer-events-none">
                     <div
                         className="hidden sm:block px-4 py-2 rounded-lg shadow-md animate-bounce relative pointer-events-auto cursor-pointer"
                         onClick={toggleChat}

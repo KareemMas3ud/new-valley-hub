@@ -52,20 +52,25 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     const login = useCallback(async (email, password) => {
-        const res = await axios.post(`${BASE}/api/auth/token/`, { username: email, password });
-        const { access, refresh } = res.data;
+        const normalizedEmail = String(email || '').trim().toLowerCase();
+        const res = await axios.post(`${BASE}/api/auth/token/`, { username: normalizedEmail, password });
+        const { access, refresh, email: returnedEmail, user_id } = res.data;
         localStorage.setItem('nvh_refresh', refresh);
         const payload = JSON.parse(atob(access.split('.')[1]));
-        const userData = { email, user_id: payload.user_id };
+        const userData = {
+            email: returnedEmail || normalizedEmail,
+            user_id: user_id ?? payload.user_id,
+        };
         persist(access, userData);
         return { user: userData, accessToken: access };
     }, [persist]);
 
     const register = useCallback(async (email, password) => {
-        const res = await axios.post(`${BASE}/api/auth/register/`, { email, password });
+        const normalizedEmail = String(email || '').trim().toLowerCase();
+        const res = await axios.post(`${BASE}/api/auth/register/`, { email: normalizedEmail, password });
         const { access, refresh, email: returnedEmail, user_id } = res.data;
         localStorage.setItem('nvh_refresh', refresh);
-        const userData = { email: returnedEmail, user_id };
+        const userData = { email: returnedEmail || normalizedEmail, user_id };
         persist(access, userData);
         return { user: userData, accessToken: access };
     }, [persist]);
