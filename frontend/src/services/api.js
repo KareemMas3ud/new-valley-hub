@@ -111,10 +111,10 @@ export const sendContactMessage = (data) => api.post('tourism/contact/', data);
 
 // Auth helpers
 export const loginUser = (email, password) =>
-    axios.post(`${BASE}/api/auth/token/`, { username: email, password });
+    axios.post(`${BASE}/api/auth/token/`, { username: String(email || '').trim().toLowerCase(), password });
 
 export const registerUser = (email, password) =>
-    axios.post(`${BASE}/api/auth/register/`, { email, password });
+    axios.post(`${BASE}/api/auth/register/`, { email: String(email || '').trim().toLowerCase(), password });
 
 const authHeaders = (token) => (
     token ? { headers: { Authorization: `Bearer ${token}` } } : {}

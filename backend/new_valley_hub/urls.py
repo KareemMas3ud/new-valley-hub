@@ -5,7 +5,8 @@ from django.views.static import serve
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.reverse import reverse
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
+from rest_framework_simplejwt.views import TokenRefreshView
+from tourism.auth_views import CaseInsensitiveTokenObtainPairView
 
 
 @api_view(['GET'])
@@ -30,8 +31,8 @@ urlpatterns = [
     path('api/hospitality/', include('hospitality.urls')),
     path('api/marketplace/', include('marketplace.urls')),
 
-    # JWT standard endpoints
-    path('api/auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    # JWT endpoints (case-insensitive login + standard refresh)
+    path('api/auth/token/', CaseInsensitiveTokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/auth/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
     # Custom auth (register, save-trip, souvenirs)

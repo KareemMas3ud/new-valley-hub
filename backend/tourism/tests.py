@@ -149,9 +149,39 @@ class SecurityAndAPITests(TestCase):
         weak_pw = self.client.post("/api/auth/register/", {"email": "newuser@example.com", "password": "123"}, format="json")
         self.assertEqual(weak_pw.status_code, 400)
 
-        ok = self.client.post("/api/auth/register/", {"email": "newuser@example.com", "password": "OasisTrip#2026"}, format="json")
+        ok = self.client.post("/api/auth/register/", {"email": "  KareemMas3ud@Example.com  ", "password": "OasisTrip#2026"}, format="json")
         self.assertEqual(ok.status_code, 201)
         self.assertIn("access", ok.data)
+        self.assertEqual(ok.data["email"], "kareemmas3ud@example.com")
+
+        # Duplicate differing only by case must be blocked
+        dup = self.client.post("/api/auth/register/", {"email": "KAREEMMAS3UD@example.com", "password": "OasisTrip#2026"}, format="json")
+        self.assertEqual(dup.status_code, 400)
+
+    def test_case_insensitive_login(self):
+        from django.contrib.auth.models import User
+
+        # 1. User registered via normalized endpoint logs in with mixed/upper case
+        reg = self.client.post("/api/auth/register/", {"email": "Kareemmas3ud@gmail.com", "password": "OasisTrip#2026"}, format="json")
+        self.assertEqual(reg.status_code, 201)
+        uid = reg.data["user_id"]
+
+        for variant in ["kareemmas3ud@gmail.com", "Kareemmas3ud@gmail.com", "  KAREEMMAS3UD@GMAIL.COM  "]:
+            login_res = self.client.post("/api/auth/token/", {"username": variant, "password": "OasisTrip#2026"}, format="json")
+            self.assertEqual(login_res.status_code, 200, f"Login failed for {variant}")
+            self.assertEqual(login_res.data["user_id"], uid)
+            self.assertEqual(login_res.data["email"], "kareemmas3ud@gmail.com")
+            self.assertIn("access", login_res.data)
+
+        # 2. Legacy mixed-case User record also logs in with lowercase identifier
+        legacy = User.objects.create_user(
+            username="LegacyOasis@Example.COM",
+            email="LegacyOasis@Example.COM",
+            password="OasisTrip#2026",
+        )
+        legacy_login = self.client.post("/api/auth/token/", {"username": "legacyoasis@example.com", "password": "OasisTrip#2026"}, format="json")
+        self.assertEqual(legacy_login.status_code, 200)
+        self.assertEqual(legacy_login.data["user_id"], legacy.id)
 
     def test_services_emergency_sorted_first(self):
         cat = ServiceCategory.objects.create(name="General", slug="general")

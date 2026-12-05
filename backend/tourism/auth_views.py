@@ -7,9 +7,37 @@ from django.db.models import Q
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.views import TokenObtainPairView
 
 logger = logging.getLogger(__name__)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  LOGIN (CASE-INSENSITIVE)  —  POST /api/auth/token/
+# ─────────────────────────────────────────────────────────────────────────────
+class CaseInsensitiveTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def validate(self, attrs):
+        raw_identifier = str(attrs.get(self.username_field, '')).strip().lower()
+        if raw_identifier:
+            matched_user = (
+                User.objects.filter(
+                    Q(username__iexact=raw_identifier) | Q(email__iexact=raw_identifier)
+                )
+                .order_by('id')
+                .first()
+            )
+            attrs[self.username_field] = matched_user.username if matched_user else raw_identifier
+
+        data = super().validate(attrs)
+        data['email'] = (self.user.email or self.user.username).strip().lower()
+        data['user_id'] = self.user.id
+        return data
+
+
+class CaseInsensitiveTokenObtainPairView(TokenObtainPairView):
+    serializer_class = CaseInsensitiveTokenObtainPairSerializer
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -30,7 +58,7 @@ class RegisterView(APIView):
         except DjangoValidationError:
             return Response({'error': 'Please enter a valid email address.'}, status=400)
 
-        if User.objects.filter(Q(email=email) | Q(username=email)).exists():
+        if User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email)).exists():
             return Response({'error': 'An account with this email already exists.'}, status=400)
 
         try:
