@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import ARViewer from '../components/ARViewer';
-import axios from 'axios';
-import { BASE } from '../services/api';
+import { getMuseumArtifacts, resolveMediaUrl } from '../services/api';
 
 const VirtualMuseumPage = () => {
     const [artifacts, setArtifacts] = useState([]);
@@ -9,15 +9,14 @@ const VirtualMuseumPage = () => {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        // Fetch ONLY Museum Artifacts from the new API
         const fetchMuseumArtifacts = async () => {
             try {
-                const response = await axios.get(`${BASE}/api/tourism/museum-artifacts/`);
-                setArtifacts(response.data);
-                setLoading(false);
+                const response = await getMuseumArtifacts();
+                setArtifacts(response.data || []);
             } catch (err) {
                 console.error('Error fetching museum artifacts:', err);
                 setError('Failed to load museum artifacts');
+            } finally {
                 setLoading(false);
             }
         };
@@ -28,19 +27,24 @@ const VirtualMuseumPage = () => {
     return (
         <div className="min-h-screen py-12" style={{ backgroundColor: 'var(--bg-primary)' }}>
             <div className="container mx-auto px-4">
-
                 {/* Page Header */}
                 <div className="text-center mb-12">
-                    <h1 className="text-6xl font-bold mb-4 flex items-center justify-center gap-4" style={{ color: 'var(--text-primary)' }}>
+                    <h1
+                        className="text-4xl md:text-6xl font-bold mb-4 flex items-center justify-center gap-3 flex-wrap"
+                        style={{ color: 'var(--text-primary)' }}
+                    >
                         <span>🏛️</span>
-                        The Virtual Museum
+                        <span>The Virtual Museum</span>
                         <span>🏺</span>
                     </h1>
-                    <p className="text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                    <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                         Experience Ancient Egyptian History in Your Space
                     </p>
-                    <div className="mt-4 inline-block px-6 py-3 rounded-full bg-[var(--bg-secondary)] border border-[var(--border)] dark:bg-[#2A2621]">
-                        <p className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    <div
+                        className="mt-4 inline-block px-6 py-3 rounded-full border"
+                        style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                    >
+                        <p className="font-semibold text-sm" style={{ color: 'var(--text-primary)' }}>
                             📱 View artifacts in 3D and place them in your real environment using AR
                         </p>
                     </div>
@@ -49,8 +53,13 @@ const VirtualMuseumPage = () => {
                 {/* Loading State */}
                 {loading && (
                     <div className="text-center py-12">
-                        <div className="animate-spin rounded-full h-16 w-16 mx-auto" style={{ borderBottom: '4px solid var(--accent)' }}></div>
-                        <p className="mt-4 font-semibold" style={{ color: 'var(--text-primary)' }}>Loading Museum Artifacts...</p>
+                        <div
+                            className="animate-spin rounded-full h-14 w-14 border-4 border-t-transparent mx-auto"
+                            style={{ borderColor: 'var(--accent)', borderTopColor: 'transparent' }}
+                        />
+                        <p className="mt-4 font-semibold" style={{ color: 'var(--text-primary)' }}>
+                            Loading Museum Artifacts...
+                        </p>
                     </div>
                 )}
 
@@ -58,7 +67,9 @@ const VirtualMuseumPage = () => {
                 {error && (
                     <div className="text-center py-12">
                         <p className="font-semibold" style={{ color: 'var(--terracotta)' }}>{error}</p>
-                        <p className="mt-2" style={{ color: 'var(--text-muted)' }}>Please check your backend server is running</p>
+                        <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
+                            Please check that the backend server is running.
+                        </p>
                     </div>
                 )}
 
@@ -66,13 +77,14 @@ const VirtualMuseumPage = () => {
                 {!loading && !error && artifacts.length > 0 && (
                     <div className="space-y-16">
                         {artifacts.map((artifact) => {
-                            // Use display_image from backend (URL takes priority)
-                            const posterImage = artifact.display_image;
+                            const posterImage = artifact.display_image ? resolveMediaUrl(artifact.display_image) : null;
+                            const modelUrl = artifact.model_3d_file ? resolveMediaUrl(artifact.model_3d_file) : '/models/god_osiris.glb';
+                            const locationName = artifact.related_attraction_name || 'New Valley Museum';
 
                             return (
                                 <div key={artifact.id} className="max-w-6xl mx-auto">
                                     <ARViewer
-                                        modelSrc={artifact.model_3d_file}
+                                        modelSrc={modelUrl}
                                         posterSrc={posterImage}
                                         alt={artifact.name}
                                         title={artifact.name}
@@ -80,11 +92,20 @@ const VirtualMuseumPage = () => {
                                         showQROnDesktop={true}
                                     />
 
-                                    {/* Artifact Details */}
                                     {artifact.related_attraction && (
-                                        <div className="mt-6 rounded-xl p-4 text-center bg-[var(--bg-secondary)] border border-[var(--border)] dark:bg-[#2A2621]">
-                                            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                                                📍 Found at: <span className="font-bold" style={{ color: 'var(--text-primary)' }}>{artifact.related_attraction.name || 'New Valley'}</span>
+                                        <div
+                                            className="mt-4 rounded-xl p-4 text-center border"
+                                            style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                                        >
+                                            <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                                                📍 Displayed at:{' '}
+                                                <Link
+                                                    to={`/attractions/${artifact.related_attraction}`}
+                                                    className="font-bold hover:underline"
+                                                    style={{ color: 'var(--accent)' }}
+                                                >
+                                                    {locationName} →
+                                                </Link>
                                             </p>
                                         </div>
                                     )}
@@ -101,38 +122,35 @@ const VirtualMuseumPage = () => {
                         <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
                             No Artifacts Yet
                         </h2>
-                        <p className="mb-6" style={{ color: 'var(--text-muted)' }}>
+                        <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
                             The museum collection is being prepared. Check back soon!
                         </p>
-                        <div className="rounded-xl p-6 inline-block" style={{ backgroundColor: 'var(--bg-secondary)', border: '2px solid var(--border)' }}>
-                            <p className="font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
-                                💡 For Administrators:
-                            </p>
-                            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
-                                Upload 3D artifacts via Django Admin at <code className="px-2 py-1 rounded" style={{ backgroundColor: 'var(--bg-card)' }}>/admin/tourism/museumartifact/</code>
-                            </p>
-                        </div>
                     </div>
                 )}
 
-                {/* Educational Section (shown when artifacts exist) */}
+                {/* Educational Section */}
                 {!loading && artifacts.length > 0 && (
-                    <div className="mt-16 max-w-4xl mx-auto rounded-2xl p-8 shadow-xl" style={{ background: 'linear-gradient(135deg, var(--bg-secondary), var(--bg-primary))', border: '2px solid var(--border)' }}>
-                        <h2 className="text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>
+                    <div
+                        className="mt-16 max-w-4xl mx-auto rounded-2xl p-8 shadow-xl border"
+                        style={{
+                            background: 'linear-gradient(135deg, var(--bg-secondary), var(--bg-card))',
+                            borderColor: 'var(--border-color)',
+                        }}
+                    >
+                        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-center" style={{ color: 'var(--text-primary)' }}>
                             About Ancient Egyptian Artifacts
                         </h2>
-                        <div className="leading-relaxed space-y-4" style={{ color: 'var(--text-muted)' }}>
+                        <div className="leading-relaxed space-y-4 text-sm md:text-base" style={{ color: 'var(--text-secondary)' }}>
                             <p>
-                                The <strong style={{ color: 'var(--text-primary)' }}>New Valley Governorate</strong> is home to numerous archaeological treasures
-                                dating back thousands of years. These artifacts provide invaluable insights into ancient Egyptian civilization.
+                                The <strong style={{ color: 'var(--text-primary)' }}>New Valley Governorate</strong> is home to archaeological treasures
+                                spanning Pharaonic, Greco-Roman, Coptic, and Islamic eras.
                             </p>
                             <p>
-                                The oasis regions of <strong style={{ color: 'var(--accent)' }}>Kharga, Dakhla, Farafra, and Bahariya</strong> have yielded
-                                remarkable finds, including statues, pottery, and religious artifacts that tell the story of life in ancient times.
+                                The oasis regions of <strong style={{ color: 'var(--accent)' }}>Kharga, Dakhla, Farafra, and Baris</strong> have yielded
+                                remarkable statues, amulets, pottery, and inscribed monuments preserved in the New Valley Museum.
                             </p>
                             <p>
-                                Through AR technology, you can now bring these priceless artifacts into your own space and experience
-                                history like never before.
+                                Through WebXR and 3D viewing technology, you can inspect these artifacts from every angle or preview them in your own room.
                             </p>
                         </div>
                     </div>

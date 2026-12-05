@@ -7,7 +7,9 @@ from .models import (
     SouvenirAsset,
     TeamMember,
     GovernorProfile,
-    SiteConfiguration
+    SiteConfiguration,
+    UserSavedTrip,
+    UserSavedSouvenir,
 )
 
 # ── Reusable static snippets (no args → mark_safe, not format_html) ──────────
@@ -200,3 +202,19 @@ class SiteConfigurationAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(UserSavedTrip)
+class UserSavedTripAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'transport_mode', 'total_co2', 'created_at')
+    list_filter = ('transport_mode', 'created_at')
+    search_fields = ('user__email', 'user__username')
+    readonly_fields = ('created_at',)
+
+
+@admin.register(UserSavedSouvenir)
+class UserSavedSouvenirAdmin(admin.ModelAdmin):
+    list_display = ('id', 'user', 'caption', 'created_at')
+    list_filter = ('created_at',)
+    search_fields = ('user__email', 'caption')
+    readonly_fields = ('created_at',)

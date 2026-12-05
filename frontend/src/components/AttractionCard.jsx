@@ -1,7 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { resolveMediaUrl } from '../services/api';
 
 const AttractionCard = ({ attraction }) => {
+    const imgSrc = resolveMediaUrl(attraction.image);
+
     return (
         <Link
             to={`/attractions/${attraction.id}`}
@@ -13,9 +16,9 @@ const AttractionCard = ({ attraction }) => {
         >
             {/* Image with hover zoom */}
             <div className="aspect-[4/3] overflow-hidden relative">
-                {attraction.image ? (
+                {imgSrc ? (
                     <img
-                        src={attraction.image}
+                        src={imgSrc}
                         alt={attraction.name}
                         className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-in-out"
                     />
@@ -24,11 +27,11 @@ const AttractionCard = ({ attraction }) => {
                         <span className="material-symbols-outlined text-5xl opacity-30">image</span>
                     </div>
                 )}
-                {/* Type Badge — overlaid on image */}
+                {/* Type Badge */}
                 <div className="absolute top-4 left-4">
                     <span
                         className="inline-flex items-center px-3 py-1 rounded-full text-label-sm uppercase tracking-widest shadow-md"
-                        style={{ backgroundColor: 'var(--teal)', color: 'white' }}
+                        style={{ backgroundColor: 'var(--teal)', color: 'var(--on-teal)' }}
                     >
                         {attraction.attraction_type}
                     </span>
@@ -54,10 +57,10 @@ const AttractionCard = ({ attraction }) => {
                         {parseFloat(attraction.ticket_price) === 0 ? 'Free Entry' : `EGP ${attraction.ticket_price}`}
                     </span>
                 </div>
-                
+
                 {/* CTA */}
-                <div className="mt-4 pt-4 border-t transition-colors duration-300 flex items-center justify-between" style={{ borderColor: 'var(--border-color)' }}>
-                    <span className="text-label-sm font-bold uppercase tracking-widest transition-colors duration-300" style={{ color: 'var(--accent)' }}>Explore Details</span>
+                <div className="mt-4 pt-4 border-t flex items-center justify-between" style={{ borderColor: 'var(--border-color)' }}>
+                    <span className="text-label-sm font-bold uppercase tracking-widest" style={{ color: 'var(--accent)' }}>Explore Details</span>
                     <span className="material-symbols-outlined transition-transform duration-300 group-hover:translate-x-1" style={{ color: 'var(--accent)' }}>arrow_forward</span>
                 </div>
             </div>

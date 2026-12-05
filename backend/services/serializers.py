@@ -33,6 +33,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     category_slug = serializers.CharField(source='category.slug', read_only=True)
     parent_category = serializers.SerializerMethodField()
     full_category_path = serializers.SerializerMethodField()
+    image = serializers.SerializerMethodField()
     
     class Meta:
         model = Service
@@ -57,3 +58,11 @@ class ServiceSerializer(serializers.ModelSerializer):
     def get_full_category_path(self, obj):
         """Get full category path as string"""
         return obj.get_full_category_path()
+
+    def get_image(self, obj):
+        if not obj.image:
+            return None
+        if str(obj.image).startswith(('http://', 'https://', 'data:')):
+            return obj.image
+        request = self.context.get('request')
+        return request.build_absolute_uri(obj.image) if request else obj.image

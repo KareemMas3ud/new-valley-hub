@@ -1,25 +1,7 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  TASK 1 — COMPREHENSIVE DISTANCE MATRIX  (approximate road km)
-//
-//  Storage strategy: TRIANGULAR (upper-half only).
-//  We only define MATRIX[A][B] once. The lookup function checks BOTH
-//  MATRIX[A][B] and MATRIX[B][A] so every pair is bidirectional.
-//
-//  Covers:
-//   Kharga cluster  → Kharga, Hibis Temple, Bagawat Necropolis,
-//                     Qasr el-Ghweita, Qasr el-Zaiyan, Qasr el-Dush, Baris
-//   Dakhla cluster  → Dakhla/Mut, Ain Asil, Qasr Dakhla, El-Muzzawaka
-//   Cross-oasis     → Kharga↔Dakhla, Dakhla↔Farafra, Farafra↔Bahariya
-//   Farafra cluster → Farafra, White Desert, Crystal Mountain
-//   Bahariya        → El-Bawiti, Wadi Rayan
-//   Outliers        → Date Palm Farms
-// ─────────────────────────────────────────────────────────────────────────────
-
+// Comprehensive triangular distance matrix (approximate road km between New Valley oases & landmarks)
 const MATRIX = {
-
-    /* ── KHARGA HUB ───────────────────────────────────────────────────────── */
     'Kharga': {
         'Hibis Temple': 5,
         'Bagawat Necropolis': 6,
@@ -38,8 +20,6 @@ const MATRIX = {
         'Wadi Rayan': 700,
         'Date Palm Farms': 200,
     },
-
-    /* ── WITHIN KHARGA CLUSTER ────────────────────────────────────────────── */
     'Hibis Temple': {
         'Bagawat Necropolis': 2,
         'Qasr el-Ghweita': 20,
@@ -57,63 +37,71 @@ const MATRIX = {
         'Wadi Rayan': 703,
         'Date Palm Farms': 203,
     },
-
     'Bagawat Necropolis': {
         'Qasr el-Ghweita': 19,
         'Qasr el-Zaiyan': 34,
         'Qasr el-Dush': 93,
         'Baris': 86,
         'Dakhla': 194,
+        'Ain Asil': 224,
+        'Qasr Dakhla': 229,
+        'El-Muzzawaka': 226,
         'Farafra': 494,
         'White Desert': 474,
         'Crystal Mountain': 574,
         'El-Bawiti': 654,
         'Date Palm Farms': 204,
     },
-
     'Qasr el-Ghweita': {
         'Qasr el-Zaiyan': 18,
         'Qasr el-Dush': 78,
         'Baris': 70,
         'Dakhla': 210,
+        'Ain Asil': 240,
+        'Qasr Dakhla': 245,
+        'El-Muzzawaka': 242,
         'Farafra': 510,
         'White Desert': 490,
         'Crystal Mountain': 590,
         'El-Bawiti': 670,
         'Date Palm Farms': 220,
     },
-
     'Qasr el-Zaiyan': {
         'Qasr el-Dush': 62,
         'Baris': 55,
         'Dakhla': 220,
+        'Ain Asil': 250,
+        'Qasr Dakhla': 255,
+        'El-Muzzawaka': 252,
         'Farafra': 520,
         'White Desert': 500,
         'Crystal Mountain': 600,
         'El-Bawiti': 680,
         'Date Palm Farms': 230,
     },
-
     'Qasr el-Dush': {
         'Baris': 15,
         'Dakhla': 270,
+        'Ain Asil': 300,
+        'Qasr Dakhla': 305,
+        'El-Muzzawaka': 302,
         'Farafra': 570,
         'White Desert': 550,
         'Crystal Mountain': 650,
         'El-Bawiti': 730,
         'Date Palm Farms': 280,
     },
-
     'Baris': {
         'Dakhla': 260,
+        'Ain Asil': 290,
+        'Qasr Dakhla': 295,
+        'El-Muzzawaka': 292,
         'Farafra': 560,
         'White Desert': 540,
         'Crystal Mountain': 640,
         'El-Bawiti': 720,
         'Date Palm Farms': 270,
     },
-
-    /* ── DAKHLA HUB ───────────────────────────────────────────────────────── */
     'Dakhla': {
         'Ain Asil': 30,
         'Qasr Dakhla': 35,
@@ -125,17 +113,15 @@ const MATRIX = {
         'El-Bawiti': 470,
         'Wadi Rayan': 520,
     },
-
     'Ain Asil': {
-        'Qasr Dakhla': 8,
-        'El-Muzzawaka': 12,
+        'Qasr Dakhla': 42,
+        'El-Muzzawaka': 45,
         'Date Palm Farms': 35,
         'Farafra': 325,
         'White Desert': 310,
         'Crystal Mountain': 400,
         'El-Bawiti': 495,
     },
-
     'Qasr Dakhla': {
         'El-Muzzawaka': 10,
         'Date Palm Farms': 40,
@@ -144,7 +130,6 @@ const MATRIX = {
         'Crystal Mountain': 395,
         'El-Bawiti': 490,
     },
-
     'El-Muzzawaka': {
         'Date Palm Farms': 38,
         'Farafra': 322,
@@ -152,7 +137,6 @@ const MATRIX = {
         'Crystal Mountain': 397,
         'El-Bawiti': 492,
     },
-
     'Date Palm Farms': {
         'Farafra': 295,
         'White Desert': 280,
@@ -160,102 +144,90 @@ const MATRIX = {
         'El-Bawiti': 460,
         'Wadi Rayan': 510,
     },
-
-    /* ── FARAFRA HUB ──────────────────────────────────────────────────────── */
     'Farafra': {
-        'White Desert': 20,
+        'White Desert': 45,
         'Crystal Mountain': 110,
         'El-Bawiti': 190,
         'Wadi Rayan': 250,
     },
-
     'White Desert': {
-        'Crystal Mountain': 90,
-        'El-Bawiti': 185,
+        'Crystal Mountain': 65,
+        'El-Bawiti': 160,
         'Wadi Rayan': 240,
     },
-
-    /* ── BAHARIYA HUB ─────────────────────────────────────────────────────── */
     'Crystal Mountain': {
-        'El-Bawiti': 80,
+        'El-Bawiti': 95,
         'Wadi Rayan': 140,
     },
-
     'El-Bawiti': {
         'Wadi Rayan': 110,
     },
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  KEYWORD ALIAS TABLE
-//  Maps lowercase keywords found in attraction names → MATRIX keys
-// ─────────────────────────────────────────────────────────────────────────────
+// Maps lowercase keywords in all 27+ New Valley attractions to MATRIX keys
 const ALIASES = [
-    // Kharga cluster
-    { keys: ['kharga'], matrix: 'Kharga' },
-    { keys: ['hibis'], matrix: 'Hibis Temple' },
-    { keys: ['bagawat', 'necropolis'], matrix: 'Bagawat Necropolis' },
-    { keys: ['ghweita'], matrix: 'Qasr el-Ghweita' },
-    { keys: ['zaiyan'], matrix: 'Qasr el-Zaiyan' },
+    // Kharga & Baris cluster
+    { keys: ['hibis', 'nadora'], matrix: 'Hibis Temple' },
+    { keys: ['bagawat', 'necropolis', 'mustafa kashef', 'labeka'], matrix: 'Bagawat Necropolis' },
+    { keys: ['ghweita', 'ghuwayta'], matrix: 'Qasr el-Ghweita' },
+    { keys: ['zaiyan', 'zayan'], matrix: 'Qasr el-Zaiyan' },
     { keys: ['dush'], matrix: 'Qasr el-Dush' },
     { keys: ['baris'], matrix: 'Baris' },
-    // Dakhla cluster
-    { keys: ['dakhla', 'mut '], matrix: 'Dakhla' },
-    { keys: ['ain asil', 'asil'], matrix: 'Ain Asil' },
-    { keys: ['qasr dakhla', 'qasr el-dakhla'], matrix: 'Qasr Dakhla' },
-    { keys: ['muzzawaka', 'muzawaka'], matrix: 'El-Muzzawaka' },
+    { keys: ['kharga', 'new valley museum'], matrix: 'Kharga' },
+    // Dakhla & Balat cluster
+    { keys: ['qasr dakhla', 'qasr el-dakhla', 'al-qasr', 'islamic village'], matrix: 'Qasr Dakhla' },
+    { keys: ['muzzawaka', 'muzawaka', 'deir el-hagar', 'hagar'], matrix: 'El-Muzzawaka' },
+    { keys: ['ain asil', 'asil', 'balat', 'bashendi', 'khentika'], matrix: 'Ain Asil' },
     { keys: ['date palm', 'palm farm'], matrix: 'Date Palm Farms' },
-    // Farafra cluster
-    { keys: ['farafra'], matrix: 'Farafra' },
+    { keys: ['dakhla', 'mut'], matrix: 'Dakhla' },
+    // Farafra & White Desert cluster
     { keys: ['white desert'], matrix: 'White Desert' },
     { keys: ['crystal mountain', 'crystal'], matrix: 'Crystal Mountain' },
-    // Bahariya
-    { keys: ['bawiti', 'bahariya', 'baharia'], matrix: 'El-Bawiti' },
+    { keys: ['black desert', 'bawiti', 'bahariya', 'baharia'], matrix: 'El-Bawiti' },
+    { keys: ['farafra', 'badr museum', 'bir sitta', 'bir sahara'], matrix: 'Farafra' },
     { keys: ['wadi rayan', 'rayan'], matrix: 'Wadi Rayan' },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  TASK 3 — SMART GUESS fallback (avg road distance between New Valley oases)
-// ─────────────────────────────────────────────────────────────────────────────
-const SMART_GUESS_KM = 175; // approximate mid-range inter-oasis distance
+const SMART_GUESS_KM = 175;
+const INTRA_OASIS_KM = 6;
 
-/**
- * Resolve an attraction name to its MATRIX key via keyword matching.
- * Returns null if no match found.
- */
 function findKey(name) {
     if (!name) return null;
     const lower = name.toLowerCase();
     for (const alias of ALIASES) {
-        if (alias.keys.some(k => lower.includes(k))) return alias.matrix;
+        if (alias.keys.some((k) => lower.includes(k))) return alias.matrix;
     }
     return null;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  TASK 2 — BIDIRECTIONAL LOOKUP
-//  Checks MATRIX[A][B] first, then MATRIX[B][A] (reverse).
-//  Returns { km, estimated } — estimated=true triggers the "(Est.)" UI note.
-// ─────────────────────────────────────────────────────────────────────────────
 function getDistance(nameA, nameB) {
+    const normA = (nameA || '').trim().toLowerCase();
+    const normB = (nameB || '').trim().toLowerCase();
+
+    if (!normA || !normB || normA === normB) {
+        return { km: 0, estimated: false };
+    }
+
     const ka = findKey(nameA);
     const kb = findKey(nameB);
 
-    // Same location or same-key → 0, not estimated
-    if (!ka || !kb || ka === kb) return { km: 0, estimated: false };
+    if (!ka || !kb) {
+        return { km: SMART_GUESS_KM, estimated: true };
+    }
 
-    const direct = MATRIX[ka]?.[kb];   // forward lookup  A→B
-    const reverse = MATRIX[kb]?.[ka];   // reverse lookup  B→A
+    if (ka === kb) {
+        return { km: INTRA_OASIS_KM, estimated: false };
+    }
+
+    const direct = MATRIX[ka]?.[kb];
+    const reverse = MATRIX[kb]?.[ka];
 
     if (direct !== undefined) return { km: direct, estimated: false };
     if (reverse !== undefined) return { km: reverse, estimated: false };
 
-    // Neither found — use smart guess
-    console.warn(`[TripPlanner] No matrix entry for "${nameA}" ↔ "${nameB}". Using smart guess (${SMART_GUESS_KM} km).`);
     return { km: SMART_GUESS_KM, estimated: true };
 }
 
-/** Build a segment list from an array of attraction objects with .name */
 function calcSegments(attractions) {
     const segs = [];
     for (let i = 0; i < attractions.length - 1; i++) {
@@ -265,20 +237,14 @@ function calcSegments(attractions) {
     return segs;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  TRANSPORT MODES
-// ─────────────────────────────────────────────────────────────────────────────
 const TRANSPORT_MODES = [
-    { id: 'walk', emoji: '🚶‍♂️', label: 'Walking / Bicycle', factor: 0.00, tag: 'Zero Emission', tagColor: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
-    { id: 'ebus', emoji: '🚌', label: 'Electric Eco-Bus', factor: 0.05, tag: 'Low Emission', tagColor: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
-    { id: 'car', emoji: '🚕', label: 'Standard Gas Car', factor: 0.20, tag: 'High Emission', tagColor: 'bg-orange-100 text-orange-800' },
+    { id: 'walk', emoji: '🚶‍♂️', label: 'Walking / Bicycle', factor: 0.00, tag: 'Zero Emission', tone: 'teal' },
+    { id: 'ebus', emoji: '🚌', label: 'Electric Eco-Bus', factor: 0.05, tag: 'Low Emission', tone: 'teal' },
+    { id: 'car', emoji: '🚕', label: 'Standard Gas Car', factor: 0.20, tag: 'High Emission', tone: 'warn' },
 ];
 
 const GAS_FACTOR = 0.20;
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  HELPERS
-// ─────────────────────────────────────────────────────────────────────────────
 function greenPct(co2, gasCo2) {
     if (gasCo2 === 0) return 100;
     return Math.round(((gasCo2 - co2) / gasCo2) * 100);
@@ -286,42 +252,57 @@ function greenPct(co2, gasCo2) {
 
 function getBadge(mode, co2, gasCo2, stopCount) {
     const pct = greenPct(co2, gasCo2);
-    if (mode.id === 'walk') return {
-        icon: '🌿', title: 'Net-Zero Hero!',
-        msg: `Your ${stopCount}-stop trip emits ZERO kg of CO₂. You saved ${gasCo2.toFixed(1)} kg. The desert thanks you! 🌍`,
-        classes: 'bg-[var(--teal)]/10 border-[var(--teal)] text-[var(--teal)]',
-        netZero: true, pct: 100,
-    };
-    if (mode.id === 'ebus') return {
-        icon: '🏆', title: 'Sustainable Choice!',
-        msg: `Your ${stopCount}-stop trip is ${pct}% greener than a gas car. You prevented ${(gasCo2 - co2).toFixed(1)} kg of CO₂! 🌱`,
-        classes: 'bg-[var(--teal)]/10 border-[var(--teal)] text-[var(--teal)]',
-        netZero: false, pct,
-    };
+    if (mode.id === 'walk') {
+        return {
+            icon: '🌿',
+            title: 'Net-Zero Hero!',
+            msg: `Your ${stopCount}-stop trip emits ZERO kg of CO₂. You saved ${gasCo2.toFixed(1)} kg compared to a gas car.`,
+            isWarning: false,
+            netZero: true,
+            pct: 100,
+        };
+    }
+    if (mode.id === 'ebus') {
+        return {
+            icon: '🏆',
+            title: 'Sustainable Choice!',
+            msg: `Your ${stopCount}-stop trip is ${pct}% greener than a gas car, preventing ${(gasCo2 - co2).toFixed(1)} kg of CO₂.`,
+            isWarning: false,
+            netZero: false,
+            pct,
+        };
+    }
     return {
-        icon: '⚠️', title: 'Room to Improve',
-        msg: `Your ${stopCount}-stop trip emits ${co2.toFixed(1)} kg CO₂. Switch to the Electric Eco-Bus to cut that by 75%!`,
-        classes: 'bg-orange-50 border-orange-400 text-orange-900',
-        netZero: false, pct: 0,
+        icon: '⚠️',
+        title: 'Room to Improve',
+        msg: `Your ${stopCount}-stop trip emits ${co2.toFixed(1)} kg CO₂. Switch to the Electric Eco-Bus to cut emissions by 75%!`,
+        isWarning: true,
+        netZero: false,
+        pct: 0,
     };
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  SUB-COMPONENTS
-// ─────────────────────────────────────────────────────────────────────────────
 function EmissionBar({ pct }) {
-    const color = pct === 0 ? 'bg-orange-400'
-        : pct < 50 ? 'bg-yellow-400'
-            : pct < 90 ? 'bg-[var(--teal)]/80'
-                : 'bg-[var(--teal)]';
+    const barColor =
+        pct === 0
+            ? '#EA580C'
+            : pct < 50
+                ? '#CA8A04'
+                : 'var(--teal)';
     return (
         <div className="mt-1">
-            <div className="flex justify-between text-xs text-[#96786F] mb-1">
+            <div className="flex justify-between text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
                 <span>Gas Car baseline</span>
-                <span>{pct}% cleaner</span>
+                <span className="font-semibold">{pct}% cleaner</span>
             </div>
-            <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden border border-[#D3AB80]/20">
-                <div className={`h-full rounded-full transition-all duration-700 ${color}`} style={{ width: `${pct}%` }} />
+            <div
+                className="w-full h-3 rounded-full overflow-hidden border"
+                style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+            >
+                <div
+                    className="h-full rounded-full transition-all duration-700"
+                    style={{ width: `${pct}%`, backgroundColor: barColor }}
+                />
             </div>
         </div>
     );
@@ -329,22 +310,28 @@ function EmissionBar({ pct }) {
 
 function SegmentRow({ from, to, km, co2, estimated }) {
     return (
-        <div className="flex items-center justify-between text-xs py-2 border-b border-[#D3AB80]/10 last:border-0 gap-1">
-            <span className="text-[#472825] font-medium flex-1 truncate">{from}</span>
-            <span className="text-[#D3AB80] flex-shrink-0 mx-1">→</span>
-            <span className="text-[#472825] font-medium flex-1 truncate text-right">{to}</span>
+        <div
+            className="flex items-center justify-between text-xs py-2.5 border-b last:border-0 gap-1"
+            style={{ borderColor: 'var(--border-color)' }}
+        >
+            <span className="font-medium flex-1 truncate" style={{ color: 'var(--text-primary)' }}>{from}</span>
+            <span className="flex-shrink-0 mx-1 font-bold" style={{ color: 'var(--accent)' }}>→</span>
+            <span className="font-medium flex-1 truncate text-right" style={{ color: 'var(--text-primary)' }}>{to}</span>
             <span className="ml-2 flex-shrink-0 flex items-center gap-1">
-                <span className="text-[#96786F] whitespace-nowrap">{km} km</span>
+                <span className="whitespace-nowrap" style={{ color: 'var(--text-secondary)' }}>{km} km</span>
                 {estimated && (
                     <span
-                        className="text-[10px] bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded-full font-semibold leading-none"
-                        title="Distance not in database — using average New Valley inter-oasis estimate"
+                        className="text-[10px] bg-amber-500/20 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full font-semibold leading-none"
+                        title="Using average New Valley inter-oasis estimate"
                     >
                         Est.
                     </span>
                 )}
             </span>
-            <span className="ml-2 text-[#472825] font-semibold whitespace-nowrap w-14 text-right flex-shrink-0">
+            <span
+                className="ml-2 font-semibold whitespace-nowrap w-14 text-right flex-shrink-0"
+                style={{ color: 'var(--text-primary)' }}
+            >
                 {co2.toFixed(2)} kg
             </span>
         </div>
@@ -354,102 +341,159 @@ function SegmentRow({ from, to, km, co2, estimated }) {
 function EcoHeader() {
     return (
         <div className="text-center mb-8">
-            <span className="inline-block bg-[var(--teal)]/10 text-[var(--teal)] border border-[var(--teal)]/30 text-xs font-bold px-3 py-1 rounded-full mb-3 tracking-wide uppercase">
+            <span
+                className="inline-block border text-xs font-bold px-3 py-1 rounded-full mb-3 tracking-wide uppercase"
+                style={{
+                    backgroundColor: 'rgba(26, 122, 110, 0.12)',
+                    borderColor: 'var(--teal)',
+                    color: 'var(--teal)',
+                }}
+            >
                 🌍 Eco Travel · SDG 13
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#472825] mb-2">Trip Eco-Analyzer</h2>
-            <p className="text-[#96786F] max-w-xl mx-auto text-sm">
-                Your itinerary's real carbon footprint — calculated stop by stop.
+            <h2 className="text-3xl md:text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
+                Trip Eco-Analyzer
+            </h2>
+            <p className="max-w-xl mx-auto text-sm" style={{ color: 'var(--text-secondary)' }}>
+                Your itinerary&apos;s real carbon footprint — calculated stop by stop.
             </p>
         </div>
     );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  MAIN COMPONENT
-// ─────────────────────────────────────────────────────────────────────────────
-const TripPlanner = ({ addedAttractions = [] }) => {
+const TripPlanner = ({ addedAttractions = [], onEcoChange }) => {
     const [selectedModeId, setSelectedModeId] = useState('ebus');
-    const mode = TRANSPORT_MODES.find(m => m.id === selectedModeId);
+    const mode = TRANSPORT_MODES.find((m) => m.id === selectedModeId) || TRANSPORT_MODES[1];
 
     const segments = useMemo(() => calcSegments(addedAttractions), [addedAttractions]);
-    const totalKm = useMemo(() => segments.reduce((s, seg) => s + seg.km, 0), [segments]);
-    const hasEstimate = useMemo(() => segments.some(s => s.estimated), [segments]);
+    const totalKm = useMemo(() => segments.reduce((sum, seg) => sum + seg.km, 0), [segments]);
+    const hasEstimate = useMemo(() => segments.some((s) => s.estimated), [segments]);
     const co2 = useMemo(() => totalKm * mode.factor, [totalKm, mode]);
     const gasCo2 = useMemo(() => totalKm * GAS_FACTOR, [totalKm]);
     const pct = useMemo(() => greenPct(co2, gasCo2), [co2, gasCo2]);
-    const badge = useMemo(() => getBadge(mode, co2, gasCo2, addedAttractions.length), [mode, co2, gasCo2, addedAttractions.length]);
-
-    /* ── Empty state ───────────────────────────────────────────────────────── */
-    if (addedAttractions.length === 0) return (
-        <section className="w-full max-w-4xl mx-auto px-4 py-10">
-            <EcoHeader />
-            <div className="border-2 border-dashed border-[#D3AB80]/40 rounded-2xl p-12 text-center text-[#96786F] bg-[#FFF4E2]">
-                <p className="text-4xl mb-4">🗺️</p>
-                <p className="text-lg font-semibold">Generate your AI itinerary below</p>
-                <p className="text-sm mt-1">Your eco-footprint will be calculated automatically once attractions are added.</p>
-            </div>
-        </section>
+    const badge = useMemo(
+        () => getBadge(mode, co2, gasCo2, addedAttractions.length),
+        [mode, co2, gasCo2, addedAttractions.length]
     );
 
-    /* ── Single-stop state ─────────────────────────────────────────────────── */
-    if (addedAttractions.length === 1) return (
-        <section className="w-full max-w-4xl mx-auto px-4 py-10">
-            <EcoHeader />
-            <div className="border-2 border-dashed border-[#D3AB80]/40 rounded-2xl p-10 text-center text-[#96786F] bg-[#FFF4E2]">
-                <p className="text-4xl mb-3">📍</p>
-                <p className="text-lg font-semibold">Only 1 stop: <span className="text-[#472825]">{addedAttractions[0].name}</span></p>
-                <p className="text-sm mt-1">Add at least 2 attractions to calculate trip distance & emissions.</p>
-            </div>
-        </section>
-    );
+    useEffect(() => {
+        if (typeof onEcoChange === 'function') {
+            onEcoChange({
+                transport_mode: selectedModeId,
+                total_co2: Number(co2.toFixed(2)),
+                total_km: totalKm,
+                pct,
+                saved_co2: Number(Math.max(0, gasCo2 - co2).toFixed(2)),
+            });
+        }
+    }, [selectedModeId, co2, gasCo2, totalKm, pct, onEcoChange]);
 
-    /* ── Main view ─────────────────────────────────────────────────────────── */
+    if (addedAttractions.length === 0) {
+        return (
+            <section className="w-full max-w-4xl mx-auto px-4 py-10">
+                <EcoHeader />
+                <div
+                    className="border-2 border-dashed rounded-2xl p-12 text-center"
+                    style={{
+                        backgroundColor: 'var(--bg-card)',
+                        borderColor: 'var(--border-color)',
+                        color: 'var(--text-secondary)',
+                    }}
+                >
+                    <p className="text-4xl mb-4">🗺️</p>
+                    <p className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        Generate your AI itinerary above
+                    </p>
+                    <p className="text-sm mt-1">
+                        Your eco-footprint will be calculated automatically once attractions are scheduled.
+                    </p>
+                </div>
+            </section>
+        );
+    }
+
+    if (addedAttractions.length === 1) {
+        return (
+            <section className="w-full max-w-4xl mx-auto px-4 py-10">
+                <EcoHeader />
+                <div
+                    className="border-2 border-dashed rounded-2xl p-10 text-center"
+                    style={{
+                        backgroundColor: 'var(--bg-card)',
+                        borderColor: 'var(--border-color)',
+                        color: 'var(--text-secondary)',
+                    }}
+                >
+                    <p className="text-4xl mb-3">📍</p>
+                    <p className="text-lg font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        Only 1 stop: <span style={{ color: 'var(--accent)' }}>{addedAttractions[0].name}</span>
+                    </p>
+                    <p className="text-sm mt-1">
+                        Generate a multi-stop itinerary to calculate travel distances and emissions.
+                    </p>
+                </div>
+            </section>
+        );
+    }
+
     return (
         <section className="w-full max-w-4xl mx-auto px-4 py-10">
             <EcoHeader />
 
-            {/* Estimated-distance notice banner */}
             {hasEstimate && (
-                <div className="mb-6 flex items-start gap-2 bg-yellow-50 border border-yellow-300 text-yellow-800 text-xs rounded-xl px-4 py-3">
+                <div
+                    className="mb-6 flex items-start gap-2 text-xs rounded-xl px-4 py-3 border bg-amber-500/10 border-amber-500/40"
+                    style={{ color: 'var(--text-primary)' }}
+                >
                     <span className="text-base flex-shrink-0">⚠️</span>
                     <span>
-                        <strong>Estimated distances used</strong> — one or more pairs of attractions aren't in our database yet.
-                        Distances marked <span className="bg-yellow-100 text-yellow-700 px-1.5 py-0.5 rounded-full font-semibold">Est.</span> use
-                        the New Valley average inter-oasis estimate of <strong>{SMART_GUESS_KM} km</strong>.
+                        <strong>Estimated distances included</strong> — segments marked{' '}
+                        <span className="bg-amber-500/20 text-amber-700 dark:text-amber-300 px-1.5 py-0.5 rounded-full font-semibold">
+                            Est.
+                        </span>{' '}
+                        use the average New Valley inter-oasis estimate ({SMART_GUESS_KM} km).
                     </span>
                 </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                {/* LEFT ── Itinerary + Segments */}
+                {/* LEFT: Itinerary + Segments */}
                 <div className="space-y-5">
-
-                    {/* Stop list */}
-                    <div className="bg-white dark:bg-[#2A2621] border border-[#D3AB80]/30 rounded-2xl shadow-md p-6 hover:shadow-xl hover:border-[#D3AB80]/60 transition-all duration-300">
-                        <h3 className="text-base font-bold text-[#472825] dark:text-gray-200 mb-4">
+                    <div
+                        className="border rounded-2xl shadow-md p-6 transition-all duration-300"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <h3 className="text-base font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
                             📍 Your Itinerary — {addedAttractions.length} Stops
                         </h3>
-                        <ol className="space-y-2">
+                        <ol className="space-y-2.5">
                             {addedAttractions.map((a, i) => (
-                                <li key={i} className="flex items-center gap-3 text-sm">
-                                    <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#D3AB80] text-white text-xs font-bold flex items-center justify-center">
+                                <li key={`${a.name}-${i}`} className="flex items-center gap-3 text-sm">
+                                    <span
+                                        className="flex-shrink-0 w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center"
+                                        style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
+                                    >
                                         {i + 1}
                                     </span>
-                                    <span className="text-[#472825] dark:text-gray-200 font-medium truncate">{a.name}</span>
-                                    {findKey(a.name) === null && (
-                                        <span className="text-[10px] text-[#96786F] italic">(unknown location)</span>
-                                    )}
+                                    <span className="font-medium truncate" style={{ color: 'var(--text-primary)' }}>
+                                        {a.name}
+                                    </span>
                                 </li>
                             ))}
                         </ol>
                     </div>
 
-                    {/* Segment breakdown */}
-                    <div className="bg-white dark:bg-[#2A2621] border border-[#D3AB80]/30 rounded-2xl shadow-md p-6 hover:shadow-xl hover:border-[#D3AB80]/60 transition-all duration-300">
-                        <h3 className="text-base font-bold text-[#472825] dark:text-gray-200 mb-3">🛣️ Segment Breakdown</h3>
-                        <div className="flex justify-between text-[10px] font-semibold text-[#96786F] dark:text-gray-300 mb-2 uppercase tracking-wide">
+                    <div
+                        className="border rounded-2xl shadow-md p-6 transition-all duration-300"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <h3 className="text-base font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
+                            🛣️ Segment Breakdown
+                        </h3>
+                        <div
+                            className="flex justify-between text-[10px] font-semibold mb-2 uppercase tracking-wide"
+                            style={{ color: 'var(--text-muted)' }}
+                        >
                             <span>From → To</span>
                             <span className="flex gap-3">
                                 <span>km</span>
@@ -458,7 +502,7 @@ const TripPlanner = ({ addedAttractions = [] }) => {
                         </div>
                         {segments.map((seg, i) => (
                             <SegmentRow
-                                key={i}
+                                key={`${seg.from}-${seg.to}-${i}`}
                                 from={seg.from}
                                 to={seg.to}
                                 km={seg.km}
@@ -466,7 +510,10 @@ const TripPlanner = ({ addedAttractions = [] }) => {
                                 estimated={seg.estimated}
                             />
                         ))}
-                        <div className="flex justify-between items-center mt-3 pt-3 border-t border-[#D3AB80]/30 font-bold text-sm text-[#472825] dark:text-gray-200">
+                        <div
+                            className="flex justify-between items-center mt-3 pt-3 border-t font-bold text-sm"
+                            style={{ borderColor: 'var(--border-color)', color: 'var(--text-primary)' }}
+                        >
                             <span>Total</span>
                             <span className="flex gap-3">
                                 <span>{totalKm} km</span>
@@ -476,82 +523,173 @@ const TripPlanner = ({ addedAttractions = [] }) => {
                     </div>
                 </div>
 
-                {/* RIGHT ── Mode Picker + Results */}
+                {/* RIGHT: Mode Picker + Results */}
                 <div className="space-y-5">
-
-                    {/* Transport mode picker */}
-                    <div className="bg-white dark:bg-[#2A2621] border border-[#D3AB80]/30 rounded-2xl shadow-md p-6 hover:shadow-xl hover:border-[#D3AB80]/60 transition-all duration-300">
-                        <h3 className="text-base font-bold text-[#472825] dark:text-gray-200 mb-4">⚡ How Will You Travel?</h3>
+                    <div
+                        className="border rounded-2xl shadow-md p-6 transition-all duration-300"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <h3 className="text-base font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+                            ⚡ How Will You Travel?
+                        </h3>
                         <div className="space-y-3">
-                            {TRANSPORT_MODES.map(m => (
-                                <button
-                                    key={m.id}
-                                    onClick={() => setSelectedModeId(m.id)}
-                                    className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 font-semibold text-sm transition-all duration-200
-                                        ${selectedModeId === m.id
-                                            ? 'border-[#D3AB80] bg-[#FDE4BC] dark:bg-[#3A352F] text-[#472825] dark:text-gray-200 shadow-md'
-                                            : 'border-[#D3AB80]/20 bg-white dark:bg-[#211E18] text-[#96786F] dark:text-gray-300 hover:border-[#D3AB80]/50 hover:bg-[#FFF4E2] dark:hover:bg-[#4A453F]'
-                                        }`}
-                                >
-                                    <span className="flex items-center gap-2">
-                                        <span className="text-xl">{m.emoji}</span>
-                                        {m.label}
-                                    </span>
-                                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${m.tagColor}`}>{m.tag}</span>
-                                </button>
-                            ))}
+                            {TRANSPORT_MODES.map((m) => {
+                                const isSelected = selectedModeId === m.id;
+                                return (
+                                    <button
+                                        key={m.id}
+                                        type="button"
+                                        onClick={() => setSelectedModeId(m.id)}
+                                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl border-2 font-semibold text-sm transition-all duration-200 cursor-pointer"
+                                        style={
+                                            isSelected
+                                                ? {
+                                                    borderColor: 'var(--accent)',
+                                                    backgroundColor: 'var(--bg-secondary)',
+                                                    color: 'var(--text-primary)',
+                                                }
+                                                : {
+                                                    borderColor: 'var(--border-color)',
+                                                    backgroundColor: 'transparent',
+                                                    color: 'var(--text-secondary)',
+                                                }
+                                        }
+                                    >
+                                        <span className="flex items-center gap-2">
+                                            <span className="text-xl">{m.emoji}</span>
+                                            <span>{m.label}</span>
+                                        </span>
+                                        <span
+                                            className="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                                            style={
+                                                m.tone === 'teal'
+                                                    ? { backgroundColor: 'rgba(26, 122, 110, 0.14)', color: 'var(--teal)' }
+                                                    : { backgroundColor: 'rgba(234, 88, 12, 0.15)', color: '#EA580C' }
+                                            }
+                                        >
+                                            {m.tag}
+                                        </span>
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
 
-                    {/* CO₂ summary */}
-                    <div className="bg-white dark:bg-[#2A2621] border border-[#D3AB80]/30 rounded-2xl shadow-md p-6 hover:shadow-xl hover:border-[#D3AB80]/60 transition-all duration-300">
-                        <h3 className="text-base font-bold text-[#472825] dark:text-gray-200 mb-4">📊 Trip Footprint</h3>
+                    <div
+                        className="border rounded-2xl shadow-md p-6 transition-all duration-300"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <h3 className="text-base font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
+                            📊 Trip Footprint
+                        </h3>
                         <div className="flex items-end gap-2 mb-4">
-                            <span className={`text-5xl font-extrabold tracking-tight transition-all duration-500
-                                ${co2 === 0 ? 'text-green-600' : co2 < 20 ? 'text-teal-600' : 'text-orange-600'}`}>
+                            <span
+                                className="text-5xl font-extrabold tracking-tight transition-all duration-500"
+                                style={{
+                                    color: co2 === 0 ? 'var(--teal)' : co2 < 20 ? 'var(--teal)' : '#EA580C',
+                                }}
+                            >
                                 {co2.toFixed(1)}
                             </span>
-                            <span className="text-lg text-[#96786F] mb-1 font-semibold">kg CO₂</span>
+                            <span className="text-lg mb-1 font-semibold" style={{ color: 'var(--text-muted)' }}>
+                                kg CO₂
+                            </span>
                         </div>
                         <EmissionBar pct={pct} />
                         <div className="grid grid-cols-2 gap-3 mt-5">
-                            <div className="bg-[#FFF4E2] dark:bg-[#3A352F] border border-[#D3AB80]/20 rounded-xl p-3 text-center">
-                                <p className="text-xs text-[#96786F] dark:text-gray-300 mb-1">Total Distance</p>
-                                <p className="text-lg font-bold text-[#472825] dark:text-gray-200">{totalKm} km</p>
+                            <div
+                                className="border rounded-xl p-3 text-center"
+                                style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                            >
+                                <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>Total Distance</p>
+                                <p className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{totalKm} km</p>
                             </div>
-                            <div className="bg-[#FFF4E2] dark:bg-[#3A352F] border border-[#D3AB80]/20 rounded-xl p-3 text-center">
-                                <p className="text-xs text-[#96786F] dark:text-gray-300 mb-1">Stops</p>
-                                <p className="text-lg font-bold text-[#472825] dark:text-gray-200">{addedAttractions.length}</p>
+                            <div
+                                className="border rounded-xl p-3 text-center"
+                                style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                            >
+                                <p className="text-xs mb-1" style={{ color: 'var(--text-muted)' }}>Stops</p>
+                                <p className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{addedAttractions.length}</p>
                             </div>
-                            <div className="bg-[var(--teal)]/10 border border-[var(--teal)]/30 rounded-xl p-3 text-center col-span-2">
-                                <p className="text-xs text-[var(--teal)] mb-1">CO₂ Saved vs Gas Car 🌍</p>
-                                <p className="text-2xl font-extrabold text-[var(--teal)]">
+                            <div
+                                className="border rounded-xl p-3 text-center col-span-2"
+                                style={{
+                                    backgroundColor: 'rgba(26, 122, 110, 0.1)',
+                                    borderColor: 'var(--teal)',
+                                }}
+                            >
+                                <p className="text-xs mb-1 font-semibold" style={{ color: 'var(--teal)' }}>
+                                    CO₂ Saved vs Gas Car 🌍
+                                </p>
+                                <p className="text-2xl font-extrabold" style={{ color: 'var(--teal)' }}>
                                     {Math.max(0, gasCo2 - co2).toFixed(1)} kg
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    {/* Badge */}
-                    <div className={`border-2 rounded-2xl p-5 transition-all duration-500 ${badge.classes}`}>
+                    <div
+                        className="border-2 rounded-2xl p-5 transition-all duration-500"
+                        style={
+                            badge.isWarning
+                                ? {
+                                    backgroundColor: 'rgba(234, 88, 12, 0.1)',
+                                    borderColor: 'rgba(234, 88, 12, 0.5)',
+                                    color: 'var(--text-primary)',
+                                }
+                                : {
+                                    backgroundColor: 'rgba(26, 122, 110, 0.1)',
+                                    borderColor: 'var(--teal)',
+                                    color: 'var(--text-primary)',
+                                }
+                        }
+                    >
                         <div className="flex items-start gap-3">
                             <span className="text-3xl">{badge.icon}</span>
                             <div>
-                                <p className="font-bold text-lg">{badge.title}</p>
-                                <p className="text-sm mt-1 leading-relaxed">{badge.msg}</p>
+                                <p
+                                    className="font-bold text-lg"
+                                    style={{ color: badge.isWarning ? '#EA580C' : 'var(--teal)' }}
+                                >
+                                    {badge.title}
+                                </p>
+                                <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                                    {badge.msg}
+                                </p>
                             </div>
                         </div>
                         <div className="mt-4 flex flex-wrap gap-2">
-                            <span className="inline-flex items-center gap-1 bg-white/60 text-xs font-bold px-3 py-1 rounded-full border border-current/20">
+                            <span
+                                className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border"
+                                style={{
+                                    backgroundColor: 'var(--bg-card)',
+                                    borderColor: 'var(--border-color)',
+                                    color: 'var(--text-primary)',
+                                }}
+                            >
                                 🎯 SDG 13: Climate Action
                             </span>
                             {badge.netZero && (
-                                <span className="inline-flex items-center gap-1 bg-white/60 text-xs font-bold px-3 py-1 rounded-full border border-current/20">
+                                <span
+                                    className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border"
+                                    style={{
+                                        backgroundColor: 'var(--bg-card)',
+                                        borderColor: 'var(--teal)',
+                                        color: 'var(--teal)',
+                                    }}
+                                >
                                     ✅ Net-Zero Journey
                                 </span>
                             )}
                             {pct >= 50 && !badge.netZero && (
-                                <span className="inline-flex items-center gap-1 bg-white/60 text-xs font-bold px-3 py-1 rounded-full border border-current/20">
+                                <span
+                                    className="inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border"
+                                    style={{
+                                        backgroundColor: 'var(--bg-card)',
+                                        borderColor: 'var(--teal)',
+                                        color: 'var(--teal)',
+                                    }}
+                                >
                                     🌱 {pct}% Greener Trip
                                 </span>
                             )}

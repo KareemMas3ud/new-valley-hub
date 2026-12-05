@@ -102,7 +102,7 @@ The first year (Months 1 - 12) is focused on platform deployment, vendor onboard
 
 The following diagram acts as a traditional Engineering Economics cash flow representation. It models the cash injections (Inflows on top) versus our burn rate (Outflows on bottom) over critical milestone timeline periods. 
 
-![Year 1 Cash Flow Diagram](./screenshots/cash_flow_diagram.png)
+![Year 1 Revenue & Cash Flow Projection](./screenshots/diagram_revenue.png)
 
 *(Note: Data shown is a milestone snapshot. Complete cumulative value matches the EOY 1 table above).*
 

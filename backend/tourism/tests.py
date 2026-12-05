@@ -1,55 +1,47 @@
 from django.test import TestCase
+from rest_framework.test import APIClient
 from .models import Attraction, SiteConfiguration
+from hospitality.models import Hotel
+from marketplace.models import Product
+from services.models import Service, ServiceCategory
+
 
 class SiteConfigurationTests(TestCase):
     """Test the SiteConfiguration singleton model"""
-    
+
     def test_site_configuration_singleton_pattern(self):
-        """Test that SiteConfiguration enforces singleton with pk=1"""
         config1 = SiteConfiguration.objects.create(gemini_api_key="TEST_KEY_123")
         self.assertEqual(config1.pk, 1)
         self.assertEqual(config1.gemini_api_key, "TEST_KEY_123")
-        
-        # Update the same config (not create new)
+
         config1.gemini_api_key = "NEW_KEY_456"
         config1.save()
-        
-        # Only one object should exist
+
         self.assertEqual(SiteConfiguration.objects.count(), 1)
-        
-        # Verify the update worked
-        config_reloaded = SiteConfiguration.objects.get(pk=1)
-        self.assertEqual(config_reloaded.gemini_api_key, "NEW_KEY_456")
-        
+        self.assertEqual(SiteConfiguration.objects.get(pk=1).gemini_api_key, "NEW_KEY_456")
+
     def test_site_configuration_load_method(self):
-        """Test the .load() classmethod creates and retrieves config"""
         config = SiteConfiguration.load()
         self.assertIsNotNone(config)
         self.assertEqual(config.pk, 1)
-        
-        # Update and reload
+
         config.gemini_api_key = "UPDATED_KEY"
         config.save()
-        
-        reloaded = SiteConfiguration.load()
-        self.assertEqual(reloaded.gemini_api_key, "UPDATED_KEY")
-        
+        self.assertEqual(SiteConfiguration.load().gemini_api_key, "UPDATED_KEY")
+
     def test_site_configuration_blank_key(self):
-        """Test that gemini_api_key can be blank"""
         config = SiteConfiguration.objects.create()
         self.assertIsNone(config.gemini_api_key)
-        
+
     def test_site_configuration_string_representation(self):
-        """Test __str__ method"""
         config = SiteConfiguration.load()
         self.assertEqual(str(config), "Site Configuration")
 
 
 class AttractionModelTests(TestCase):
     """Test Attraction model creation and validation"""
-    
+
     def test_create_attraction(self):
-        """Test creating a basic attraction"""
         attraction = Attraction.objects.create(
             name="White Desert",
             description="A surreal landscape of chalk formations",
@@ -60,34 +52,13 @@ class AttractionModelTests(TestCase):
             ticket_price=50.00,
             latitude=27.0524,
             longitude=27.9679,
-            address="Farafra Oasis, New Valley Governorate"
+            address="Farafra Oasis, New Valley Governorate",
         )
-        
         self.assertEqual(attraction.name, "White Desert")
         self.assertEqual(attraction.attraction_type, "natural")
         self.assertEqual(str(attraction), "White Desert")
-        
-    def test_attraction_type_choices(self):
-        """Test that attraction type accepts valid choices"""
-        valid_types = ['natural', 'historical', 'cultural']
-        
-        for attraction_type in valid_types:
-            attraction = Attraction.objects.create(
-                name=f"Test {attraction_type}",
-                description="Test description",
-                attraction_type=attraction_type,
-                visit_duration_minutes=60,
-                opening_time="09:00:00",
-                closing_time="18:00:00",
-                ticket_price=0.00,
-                latitude=25.0,
-                longitude=30.0,
-                address="Test Address"
-            )
-            self.assertEqual(attraction.attraction_type, attraction_type)
-            
+
     def test_attraction_default_price(self):
-        """Test that ticket_price defaults to 0.00"""
         attraction = Attraction.objects.create(
             name="Free Site",
             description="Free to visit",
@@ -97,43 +68,112 @@ class AttractionModelTests(TestCase):
             closing_time="23:59:59",
             latitude=26.0,
             longitude=29.0,
-            address="Free Site Address"
+            address="Free Site Address",
         )
         self.assertEqual(attraction.ticket_price, 0.00)
 
 
-# Simple integration test without mocking
-class BasicIntegrationTests(TestCase):
-    """Basic integration tests"""
-    
-    def test_database_connection(self):
-        """Test that we can create and retrieve objects"""
-        # Create config
-        config = SiteConfiguration.load()
-        config.gemini_api_key = "INTEGRATION_TEST_KEY"
-        config.save()
-        
-        # Create attraction
-        Attraction.objects.create(
-            name="Test Attraction",
-            description="Integration test",
-            attraction_type="historical",
-            visit_duration_minutes=120,
-            opening_time="10:00:00",
-            closing_time="16:00:00",
-            ticket_price=25.00,
-            latitude=25.5,
-            longitude=30.5,
-            address="Integration Test Address"
+class SecurityAndAPITests(TestCase):
+    """Verify read-only public permissions, search, planner resilience, auth, services, and contact."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.attraction = Attraction.objects.create(
+            name="White Desert National Park",
+            description="Surreal chalk formations",
+            attraction_type="natural",
+            visit_duration_minutes=180,
+            opening_time="08:00:00",
+            closing_time="18:00:00",
+            ticket_price=50.00,
+            latitude=27.3292,
+            longitude=28.1362,
+            address="Farafra Oasis, New Valley",
+            image="/media/locations/white_desert.jpg",
         )
-        
-        # Verify
-        self.assertEqual(SiteConfiguration.objects.count(), 1)
-        self.assertEqual(Attraction.objects.count(), 1)
-        
-        # Retrieve
-        retrieved_config = SiteConfiguration.load()
-        self.assertEqual(retrieved_config.gemini_api_key, "INTEGRATION_TEST_KEY")
-        
-        retrieved_attraction = Attraction.objects.first()
-        self.assertEqual(retrieved_attraction.name, "Test Attraction")
+        self.hotel = Hotel.objects.create(
+            name="Desert Lodge Dakhla",
+            description="Eco lodge",
+            stars=4,
+            price_range="$$$",
+            booking_url="https://www.booking.com",
+            latitude=25.495,
+            longitude=28.97,
+            address="Dakhla Oasis",
+        )
+        self.product = Product.objects.create(
+            name="Organic Medjool Dates (1kg)",
+            description="Fresh Kharga dates",
+            price=220.00,
+            seller_name="Kharga Co-op",
+            seller_contact="+20 100 111 2222",
+        )
+
+    def test_public_read_allowed_and_anonymous_write_blocked(self):
+        self.assertEqual(self.client.get("/api/tourism/attractions/").status_code, 200)
+        self.assertEqual(self.client.get("/api/hospitality/hotels/").status_code, 200)
+        self.assertEqual(self.client.get("/api/marketplace/products/").status_code, 200)
+
+        # Anonymous POST/DELETE must be rejected with 401
+        self.assertEqual(
+            self.client.delete(f"/api/tourism/attractions/{self.attraction.id}/").status_code, 401
+        )
+        self.assertEqual(
+            self.client.delete(f"/api/hospitality/hotels/{self.hotel.id}/").status_code, 401
+        )
+        self.assertEqual(
+            self.client.delete(f"/api/marketplace/products/{self.product.id}/").status_code, 401
+        )
+
+    def test_generate_plan_handles_invalid_days_without_500(self):
+        from unittest.mock import patch
+        with patch("tourism.ai_planner._build_gemini_itinerary", return_value=None):
+            for bad_days in [None, "", "abc", -3, 0, 99]:
+                res = self.client.post(
+                    "/api/tourism/attractions/generate_plan/",
+                    {"days": bad_days, "budget": "medium", "interests": ["natural"]},
+                    format="json",
+                )
+                self.assertEqual(res.status_code, 200)
+                self.assertIn("itinerary", res.data)
+
+    def test_search_api_finds_attraction(self):
+        res = self.client.get("/api/tourism/search/?q=White%20Desert")
+        self.assertEqual(res.status_code, 200)
+        self.assertGreaterEqual(res.data["count"], 1)
+
+    def test_register_validation(self):
+        bad_email = self.client.post("/api/auth/register/", {"email": "not-an-email", "password": "StrongPassword!99"}, format="json")
+        self.assertEqual(bad_email.status_code, 400)
+
+        weak_pw = self.client.post("/api/auth/register/", {"email": "newuser@example.com", "password": "123"}, format="json")
+        self.assertEqual(weak_pw.status_code, 400)
+
+        ok = self.client.post("/api/auth/register/", {"email": "newuser@example.com", "password": "OasisTrip#2026"}, format="json")
+        self.assertEqual(ok.status_code, 201)
+        self.assertIn("access", ok.data)
+
+    def test_services_emergency_sorted_first(self):
+        cat = ServiceCategory.objects.create(name="General", slug="general")
+        Service.objects.create(
+            name="Alpha Cafe", description="Cafe", category=cat,
+            address="Kharga", latitude=25.44, longitude=30.55, is_emergency=False,
+        )
+        Service.objects.create(
+            name="Zeta Hospital", description="Hospital", category=cat,
+            address="Kharga", latitude=25.44, longitude=30.55, is_emergency=True,
+        )
+        res = self.client.get("/api/services/items/")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data[0]["name"], "Zeta Hospital")
+
+    def test_contact_endpoint_validation(self):
+        bad = self.client.post("/api/tourism/contact/", {"name": "Test", "email": "bad", "message": "hi"}, format="json")
+        self.assertEqual(bad.status_code, 400)
+
+        ok = self.client.post(
+            "/api/tourism/contact/",
+            {"name": "Traveler", "email": "traveler@example.com", "subject": "Tour", "message": "Hello, I want to visit Kharga Oasis!"},
+            format="json",
+        )
+        self.assertEqual(ok.status_code, 200)

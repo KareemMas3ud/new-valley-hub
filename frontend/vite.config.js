@@ -10,28 +10,31 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      devOptions: { enabled: true },
+      devOptions: { enabled: false },
+      workbox: {
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,webp,woff2,ttf,otf}'],
+      },
       manifest: {
         name: "New Valley Hub",
         short_name: "NV Hub",
-        description: "Your digital guide to the New Valley Oasis.",
-        theme_color: "#D2B48C",
-        background_color: "#ffffff",
+        description: "Your AI-powered digital guide to Egypt's New Valley Oasis.",
+        theme_color: "#735c00",
+        background_color: "#fdf9f4",
         display: "standalone",
         icons: [
           {
             src: 'pwa-192x192.png',
             sizes: '192x192',
-            type: 'image/png'
+            type: 'image/png',
           },
           {
             src: 'pwa-512x512.png',
             sizes: '512x512',
-            type: 'image/png'
-          }
-        ]
-      }
-    })
+            type: 'image/png',
+          },
+        ],
+      },
+    }),
   ],
 })
-

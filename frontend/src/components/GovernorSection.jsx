@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BASE } from '../services/api';
+import { getGovernorProfile, resolveMediaUrl } from '../services/api';
 
 const GovernorSection = () => {
     const [profile, setProfile] = useState(null);
@@ -8,13 +8,13 @@ const GovernorSection = () => {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                const response = await fetch(`${BASE}/api/tourism/governor/`);
-                const data = await response.json();
-                if (data && data.length > 0) {
+                const response = await getGovernorProfile();
+                const data = response.data;
+                if (Array.isArray(data) && data.length > 0) {
                     setProfile(data[0]);
                 }
             } catch (error) {
-                console.error("Error fetching governor profile:", error);
+                console.error('Error fetching governor profile:', error);
             }
         };
 
@@ -80,7 +80,7 @@ const GovernorSection = () => {
 
                             {profile.photo ? (
                                 <img
-                                    src={profile.photo.startsWith('http') ? profile.photo : `${BASE}${profile.photo}`}
+                                    src={resolveMediaUrl(profile.photo)}
                                     alt={profile.name}
                                     className="relative rounded-xl shadow-2xl w-full max-w-md object-cover"
                                     style={{ maxHeight: '550px', border: '6px solid var(--bg-secondary)' }}
@@ -95,7 +95,14 @@ const GovernorSection = () => {
                             )}
 
                             {/* Emblem/Decoration */}
-                            <div className="absolute -bottom-6 -left-6 text-white p-4 rounded-full shadow-lg" style={{ backgroundColor: 'var(--accent)', border: '4px solid var(--bg-primary)' }}>
+                            <div
+                                className="absolute -bottom-6 -left-6 p-4 rounded-full shadow-lg"
+                                style={{
+                                    backgroundColor: 'var(--accent)',
+                                    color: 'var(--on-accent)',
+                                    border: '4px solid var(--bg-primary)'
+                                }}
+                            >
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             </div>
                         </div>
