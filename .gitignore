@@ -63,3 +63,6 @@ Thumbs.db
 # Logs
 logs/
 *.log
+
+# Local Audit Reports
+SWARM_AUDIT_REPORT.md

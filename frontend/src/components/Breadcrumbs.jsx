@@ -1,23 +1,25 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getAttractionById } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 
-const ROUTE_LABELS = {
-    attractions: 'Attractions',
-    hotels: 'Hotels',
-    services: 'Services',
-    map: 'Interactive Map',
-    planner: 'Trip Planner',
-    museum: 'Virtual Museum',
-    souvenir: 'Souvenir Maker',
-    marketplace: 'Marketplace',
-    contact: 'Contact Us',
-    'my-trips': 'My Trips',
-    search: 'Search Results',
+const ROUTE_LABEL_KEYS = {
+    attractions: 'route.attractions',
+    hotels: 'route.hotels',
+    services: 'route.services',
+    map: 'route.map',
+    planner: 'route.planner',
+    museum: 'route.museum',
+    souvenir: 'route.souvenir',
+    marketplace: 'route.marketplace',
+    contact: 'route.contact',
+    'my-trips': 'route.my-trips',
+    search: 'route.search',
 };
 
 const Breadcrumbs = () => {
     const location = useLocation();
+    const { isRtl, t } = useLanguage();
     const [resolvedLabels, setResolvedLabels] = useState({});
 
     const pathnames = location.pathname.split('/').filter(Boolean);
@@ -48,23 +50,25 @@ const Breadcrumbs = () => {
 
     const formatName = (segment, index) => {
         if (index === 1 && pathnames[0] === 'attractions' && /^\d+$/.test(segment)) {
-            return resolvedLabels[`attr-${segment}`] || 'Attraction Details';
+            return resolvedLabels[`attr-${segment}`] || t('route.attractionDetails');
         }
-        return ROUTE_LABELS[segment] || segment.charAt(0).toUpperCase() + segment.slice(1);
+        const labelKey = ROUTE_LABEL_KEYS[segment];
+        if (labelKey) return t(labelKey);
+        return segment.charAt(0).toUpperCase() + segment.slice(1);
     };
 
     return (
-        <div className="w-full mx-auto px-5 md:px-16 py-3" style={{ maxWidth: '1280px' }}>
-            <nav className="flex items-center text-sm font-medium" aria-label="Breadcrumb">
-                <ol className="inline-flex flex-wrap items-center space-x-1 md:space-x-2">
+        <div className="w-full mx-auto px-5 md:px-16 py-3 no-print" style={{ maxWidth: '1280px' }}>
+            <nav className="flex items-center text-sm font-medium" aria-label={t('Breadcrumb', 'مسار التنقل')}>
+                <ol className="inline-flex flex-wrap items-center gap-1 md:gap-1.5">
                     <li className="inline-flex items-center">
                         <Link
                             to="/"
-                            className="inline-flex items-center transition-colors hover:opacity-70"
+                            className="inline-flex items-center gap-1 transition-colors hover:opacity-70"
                             style={{ color: 'var(--text-muted)' }}
                         >
-                            <span className="material-symbols-outlined text-[18px] mr-1">home</span>
-                            Home
+                            <span className="material-symbols-outlined text-[18px]">home</span>
+                            <span>{t('route.home')}</span>
                         </Link>
                     </li>
                     {pathnames.map((name, index) => {
@@ -72,13 +76,13 @@ const Breadcrumbs = () => {
                         const isLast = index === pathnames.length - 1;
                         return (
                             <li key={routeTo}>
-                                <div className="flex items-center">
-                                    <span className="material-symbols-outlined text-[16px] mx-1" style={{ color: 'var(--border-strong)' }}>
-                                        chevron_right
+                                <div className="flex items-center gap-1 md:gap-1.5">
+                                    <span className="material-symbols-outlined text-[16px]" style={{ color: 'var(--border-strong)' }}>
+                                        {isRtl ? 'chevron_left' : 'chevron_right'}
                                     </span>
                                     {isLast ? (
                                         <span
-                                            className="ml-1 md:ml-2 font-bold"
+                                            className="font-bold"
                                             style={{ color: 'var(--accent)' }}
                                             aria-current="page"
                                         >
@@ -87,7 +91,7 @@ const Breadcrumbs = () => {
                                     ) : (
                                         <Link
                                             to={routeTo}
-                                            className="ml-1 md:ml-2 transition-colors hover:opacity-70"
+                                            className="transition-colors hover:opacity-70"
                                             style={{ color: 'var(--text-muted)' }}
                                         >
                                             {formatName(name, index)}

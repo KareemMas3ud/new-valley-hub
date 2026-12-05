@@ -17,8 +17,9 @@ class Hotel(BaseLocationModel):
         ('$', 'Budget'),
         ('$$', 'Moderate'),
         ('$$$', 'Luxury'),
+        ('$$$$', 'Ultra-Luxury'),
     ]
-    price_range = models.CharField(max_length=3, choices=PRICE_CHOICES, default='$$')
+    price_range = models.CharField(max_length=5, choices=PRICE_CHOICES, default='$$')
 
     def __str__(self):
         return self.name

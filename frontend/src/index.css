@@ -68,21 +68,27 @@
   --text-muted: #6b4430;
   --text-on-dark: #ffffff;
 
-  /* Semantic Accents + High-Contrast Foreground Pairs */
-  --accent: #735c00;
+  /* Semantic Accents + High-Contrast Foreground Pairs (Luxury Desert Gold Palette) */
+  --accent: #9A6400;
   --on-accent: #ffffff;
-  --accent-hover: #d4af37;
-  --on-accent-hover: #1c1c19;
-  --accent-dark: #3b2e00;
-  --gold: #d4af37;
-  --teal: #2A7B6F;
+  --accent-hover: #F59E0B;
+  --on-accent-hover: #1c1917;
+  --accent-dark: #451a03;
+  --gold: #D97706;
+  --royal-gold: #F59E0B;
+  --sand-gold: #FDE68A;
+  --teal: #B45309;
   --on-teal: #ffffff;
-  --teal-light: rgba(42, 123, 111, 0.14);
-  --terracotta: #C4573A;
+  --teal-light: rgba(217, 119, 6, 0.13);
+  --terracotta: #D97706;
+  --terracotta-warm: #E05A47;
   --on-terracotta: #ffffff;
-  --tertiary: #725a42;
-  --tertiary-light: #ccad91;
-  --warning: #C08B2D;
+  --eco: #059669;
+  --on-eco: #ffffff;
+  --eco-light: rgba(16, 185, 129, 0.13);
+  --tertiary: #785A3C;
+  --tertiary-light: #D6B999;
+  --warning: #D97706;
   --error-light: #ffdad6;
 
   /* Borders & Shadows */
@@ -117,22 +123,28 @@
   --text-muted: #A98B6F;
   --text-on-dark: #F2E4CE;
 
-  /* Semantic Accents + High-Contrast Foreground Pairs */
-  --accent: #e9c349;
+  /* Semantic Accents + High-Contrast Foreground Pairs (Obsidian & Desert Gold) */
+  --accent: #F59E0B;
   --on-accent: #18130e;
-  --accent-hover: #d4af37;
+  --accent-hover: #FBBF24;
   --on-accent-hover: #18130e;
   --accent-dark: #18130e;
-  --gold: #e9c349;
-  --teal: #58b8a8;
-  --on-teal: #0b1c19;
-  --teal-light: rgba(88, 184, 168, 0.18);
-  --terracotta: #e06d4f;
+  --gold: #F59E0B;
+  --royal-gold: #F59E0B;
+  --sand-gold: #FDE68A;
+  --teal: #FDE68A;
+  --on-teal: #18130e;
+  --teal-light: rgba(245, 158, 11, 0.14);
+  --terracotta: #E05A47;
+  --terracotta-warm: #E05A47;
   --on-terracotta: #ffffff;
-  --tertiary: #e1c1a4;
+  --eco: #10B981;
+  --on-eco: #081c14;
+  --eco-light: rgba(16, 185, 129, 0.16);
+  --tertiary: #E1C1A4;
   --tertiary-light: rgba(114, 90, 66, 0.35);
-  --warning: #d4a345;
-  --error-light: rgba(224, 109, 79, 0.18);
+  --warning: #F59E0B;
+  --error-light: rgba(224, 90, 71, 0.18);
 
   /* Borders & Shadows */
   --border: rgba(192, 154, 104, 0.16);
@@ -367,4 +379,79 @@ button, a {
 }
 .material-symbols-outlined.fill-icon {
   font-variation-settings: 'FILL' 1;
+}
+
+/* ================================================
+   BILINGUAL RTL TYPOGRAPHY (Arabic Rubik)
+   ================================================ */
+[dir="rtl"],
+[dir="rtl"] body,
+[dir="rtl"] .font-body,
+[dir="rtl"] .font-display,
+[dir="rtl"] .text-display-lg,
+[dir="rtl"] .text-display-md,
+[dir="rtl"] .text-display-lg-mobile,
+[dir="rtl"] .text-headline-lg,
+[dir="rtl"] .text-headline-md,
+[dir="rtl"] .text-title-lg,
+[dir="rtl"] .text-body-lg,
+[dir="rtl"] .text-body-md,
+[dir="rtl"] .text-label-sm {
+  font-family: var(--font-arabic), 'Rubik', sans-serif;
+}
+
+[dir="rtl"] .text-display-lg,
+[dir="rtl"] .text-display-md,
+[dir="rtl"] .text-label-sm,
+[dir="rtl"] .tracking-widest,
+[dir="rtl"] .tracking-wider,
+[dir="rtl"] .tracking-wide {
+  letter-spacing: 0 !important;
+}
+
+/* ================================================
+   PRINT STYLES — Offline Eco-Pass & Itinerary
+   ================================================ */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1c19 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  nav,
+  footer,
+  .no-print,
+  [data-no-print="true"],
+  [data-offline-banner="true"] {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .eco-pass-printable,
+  [data-printable="true"] {
+    position: static !important;
+    inset: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #1c1c19 !important;
+    border: 1px solid #d0c5af !important;
+  }
+
+  .print-avoid-break,
+  .eco-pass-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
 }

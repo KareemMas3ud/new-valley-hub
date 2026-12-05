@@ -32,6 +32,7 @@ class ServiceSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
     category_slug = serializers.CharField(source='category.slug', read_only=True)
     parent_category = serializers.SerializerMethodField()
+    parent_category_slug = serializers.SerializerMethodField()
     full_category_path = serializers.SerializerMethodField()
     image = serializers.SerializerMethodField()
     
@@ -39,7 +40,7 @@ class ServiceSerializer(serializers.ModelSerializer):
         model = Service
         fields = [
             'id', 'name', 'description', 'category', 'category_name', 
-            'category_slug', 'parent_category', 'full_category_path',
+            'category_slug', 'parent_category', 'parent_category_slug', 'full_category_path',
             'phone_number', 'website', 'email', 'address', 
             'latitude', 'longitude', 'is_emergency', 'is_24_hours',
             'opening_time', 'closing_time', 'image', 'created_at', 'updated_at'
@@ -47,12 +48,18 @@ class ServiceSerializer(serializers.ModelSerializer):
     
     def get_parent_category(self, obj):
         """Get the parent category info"""
-        if obj.category.parent:
+        if obj.category and obj.category.parent:
             return {
                 'id': obj.category.parent.id,
                 'name': obj.category.parent.name,
                 'slug': obj.category.parent.slug
             }
+        return None
+
+    def get_parent_category_slug(self, obj):
+        """Get the parent category slug"""
+        if obj.category and obj.category.parent:
+            return obj.category.parent.slug
         return None
     
     def get_full_category_path(self, obj):

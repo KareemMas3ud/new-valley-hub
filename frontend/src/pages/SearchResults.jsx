@@ -1,7 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { MapPin, BedDouble, ShoppingBag, Star, Loader2, AlertTriangle, Search } from 'lucide-react';
 import { searchAll, resolveMediaUrl } from '../services/api';
-import { FaMapMarkerAlt, FaHotel, FaShoppingBag, FaStar, FaSpinner } from 'react-icons/fa';
+import { useLanguage } from '../context/LanguageContext';
+import { localizeRecord, localizeCategoryName } from '../i18n/catalogAr';
 
 const getResultLink = (result) => {
     if (result.type === 'attraction') return `/attractions/${result.id}`;
@@ -11,121 +13,232 @@ const getResultLink = (result) => {
 };
 
 const SearchResults = () => {
-    const [searchParams] = useSearchParams();
+    const { lang, isRtl, t } = useLanguage();
+    const [searchParams, setSearchParams] = useSearchParams();
     const query = (searchParams.get('q') || '').trim();
+    const [inputValue, setInputValue] = useState(query);
     const [results, setResults] = useState([]);
     const [loading, setLoading] = useState(() => Boolean(query));
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        if (!query) return;
-        let active = true;
+        setInputValue(query);
+    }, [query]);
 
-        const fetchResults = async () => {
+    const fetchResults = useCallback(
+        async (searchTerm) => {
+            if (!searchTerm) {
+                setResults([]);
+                setLoading(false);
+                setError(null);
+                return;
+            }
             try {
                 setLoading(true);
-                const response = await searchAll(query);
-                if (!active) return;
-                setResults(response.data?.results || []);
                 setError(null);
+                const response = await searchAll(searchTerm);
+                setResults(response.data?.results || []);
             } catch (err) {
-                if (!active) return;
                 console.error('Search error:', err);
-                setError('Failed to fetch search results. Please try again.');
+                setError(
+                    t(
+                        'Failed to fetch search results. Please check your connection and try again.',
+                        'تعذر جلب نتائج البحث. يرجى التأكد من اتصالك والمحاولة مرة أخرى.'
+                    )
+                );
             } finally {
-                if (active) setLoading(false);
+                setLoading(false);
             }
-        };
+        },
+        [t]
+    );
 
-        fetchResults();
-        return () => {
-            active = false;
-        };
-    }, [query]);
+    useEffect(() => {
+        fetchResults(query);
+    }, [query, fetchResults]);
+
+    const handleSearchSubmit = (e) => {
+        e.preventDefault();
+        const trimmed = inputValue.trim();
+        if (trimmed) {
+            setSearchParams({ q: trimmed });
+        } else {
+            setSearchParams({});
+        }
+    };
 
     const getTypeIcon = (type) => {
         switch (type) {
             case 'attraction':
-                return <FaMapMarkerAlt style={{ color: 'var(--teal)' }} />;
+                return <MapPin className="w-4 h-4" style={{ color: 'var(--accent)' }} />;
             case 'hotel':
-                return <FaHotel style={{ color: 'var(--accent)' }} />;
+                return <BedDouble className="w-4 h-4" style={{ color: 'var(--accent)' }} />;
             case 'product':
-                return <FaShoppingBag style={{ color: 'var(--terracotta)' }} />;
+                return <ShoppingBag className="w-4 h-4" style={{ color: 'var(--terracotta)' }} />;
             default:
                 return null;
         }
     };
 
+    const getTypeLabel = (type) => {
+        switch (type) {
+            case 'attraction':
+                return t('Attraction', 'معلم سياحي');
+            case 'hotel':
+                return t('Hotel', 'فندق');
+            case 'product':
+                return t('Artisan Product', 'منتج محلي');
+            default:
+                return type;
+        }
+    };
+
     const getTypeBadge = (type) => {
         const badges = {
-            attraction: { backgroundColor: 'rgba(26, 122, 110, 0.14)', color: 'var(--teal)' },
+            attraction: { backgroundColor: 'rgba(245, 158, 11, 0.14)', color: 'var(--accent)' },
             hotel: { backgroundColor: 'var(--bg-secondary)', color: 'var(--accent)' },
-            product: { backgroundColor: 'rgba(181, 69, 44, 0.14)', color: 'var(--terracotta)' },
+            product: { backgroundColor: 'rgba(224, 90, 71, 0.14)', color: 'var(--terracotta)' },
         };
         return badges[type] || { backgroundColor: 'var(--bg-secondary)', color: 'var(--text-muted)' };
     };
+
+    const displayResults = useMemo(() => {
+        if (!query) return [];
+        return results.map((r) => localizeRecord(r, lang, r.type || 'auto'));
+    }, [query, results, lang]);
 
     if (loading && query) {
         return (
             <div className="min-h-[70vh] flex items-center justify-center" style={{ backgroundColor: 'var(--bg-primary)' }}>
                 <div className="text-center">
-                    <FaSpinner className="animate-spin text-5xl mx-auto mb-4" style={{ color: 'var(--teal)' }} />
+                    <Loader2 className="animate-spin w-12 h-12 mx-auto mb-4" style={{ color: 'var(--accent)' }} />
                     <p className="text-lg" style={{ color: 'var(--text-secondary)' }}>
-                        Searching for &ldquo;{query}&rdquo;...
+                        {t(`Searching for "${query}"...`, `جارٍ البحث عن «${query}»...`)}
                     </p>
                 </div>
             </div>
         );
     }
 
-    const displayResults = query ? results : [];
-
     return (
         <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8" style={{ backgroundColor: 'var(--bg-primary)' }}>
             <div className="max-w-7xl mx-auto">
-                {/* Header */}
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-                        {query ? `Search Results for "${query}"` : 'Search New Valley Hub'}
-                    </h1>
-                    <p style={{ color: 'var(--text-secondary)' }}>
-                        Found {displayResults.length} result{displayResults.length !== 1 ? 's' : ''}
-                    </p>
+                {/* Header + Inline Search */}
+                <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h1 className="text-3xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
+                            {query
+                                ? t(`Search Results for "${query}"`, `نتائج البحث عن «${query}»`)
+                                : t('Search New Valley Hub', 'ابحث في بوابة الوادي الجديد')}
+                        </h1>
+                        <p style={{ color: 'var(--text-secondary)' }}>
+                            {t(
+                                `Found ${displayResults.length} result${displayResults.length !== 1 ? 's' : ''}`,
+                                `تم العثور على ${displayResults.length} نتيجة`
+                            )}
+                        </p>
+                    </div>
+
+                    <form
+                        onSubmit={handleSearchSubmit}
+                        className="w-full md:w-96 flex items-center rounded-full p-1.5 border shadow-sm"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <span className="material-symbols-outlined ms-3 me-2 text-[20px]" style={{ color: 'var(--text-muted)' }}>
+                            search
+                        </span>
+                        <input
+                            type="text"
+                            value={inputValue}
+                            onChange={(e) => setInputValue(e.target.value)}
+                            placeholder={t(
+                                'White Desert, Hibis, Baris, Silk...',
+                                'الصحراء البيضاء، هيبس، باريس، حرير...'
+                            )}
+                            className="w-full bg-transparent outline-none text-base sm:text-sm"
+                            style={{ color: 'var(--text-primary)' }}
+                        />
+                        <button
+                            type="submit"
+                            className="px-4 py-2 rounded-full text-xs font-bold cursor-pointer shrink-0"
+                            style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
+                        >
+                            {t('Search', 'بحث')}
+                        </button>
+                    </form>
                 </div>
 
+                {/* Error State with Retry */}
                 {error && (
                     <div
-                        className="rounded-xl p-4 mb-6 border"
+                        className="rounded-2xl p-6 mb-6 border flex flex-wrap items-center justify-between gap-4"
                         style={{
                             backgroundColor: 'rgba(196, 87, 58, 0.1)',
                             borderColor: 'var(--terracotta)',
                             color: 'var(--terracotta)',
                         }}
                     >
-                        <p>{error}</p>
+                        <p className="font-semibold text-sm inline-flex items-center gap-2">
+                            <AlertTriangle className="w-4 h-4 shrink-0" />
+                            <span>{error}</span>
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => fetchResults(query)}
+                            className="px-5 py-2 rounded-full text-xs font-bold cursor-pointer"
+                            style={{ backgroundColor: 'var(--terracotta)', color: 'var(--on-terracotta)' }}
+                        >
+                            {t('Try Again', 'إعادة المحاولة')}
+                        </button>
                     </div>
                 )}
 
+                {/* Empty State */}
                 {!loading && !error && displayResults.length === 0 && (
                     <div
-                        className="rounded-2xl shadow-md p-12 text-center border"
+                        className="rounded-2xl shadow-md p-10 sm:p-12 text-center border"
                         style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
                     >
-                        <div className="text-6xl mb-4">🔍</div>
+                        <Search className="w-14 h-14 mx-auto mb-4" style={{ color: 'var(--accent)' }} />
                         <h2 className="text-2xl font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
-                            No results found
-                        </h2>
-                        <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
                             {query
-                                ? `We couldn't find anything matching "${query}". Try searching for White Desert, Hibis, Dates, or Dakhla.`
-                                : 'Enter a keyword in the search bar to explore attractions, hotels, and local products.'}
+                                ? t('No results found', 'لم يتم العثور على نتائج')
+                                : t('Start Your Search', 'ابدأ البحث')}
+                        </h2>
+                        <p className="mb-6 max-w-lg mx-auto text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
+                            {query
+                                ? t(
+                                      `We couldn't find anything matching "${query}". Try searching for White Desert, Hibis, Baris, Dates, or Dakhla.`,
+                                      `لم نجد نتائج مطابقة لـ «${query}». جرّب البحث عن White Desert أو Hibis أو Baris أو Dates أو Dakhla.`
+                                  )
+                                : t(
+                                      'Enter a keyword above to explore attractions, eco-lodges, and local artisan products.',
+                                      'أدخل كلمة بحث بالأعلى لاستكشاف المعالم والفنادق البيئية ومنتجات الحرفيين المحليين.'
+                                  )}
                         </p>
+                        <div className="flex flex-wrap justify-center gap-2 mb-6">
+                            {['White Desert', 'Hibis', 'Dakhla', 'Baris', 'Dates', 'Silk'].map((term) => (
+                                <button
+                                    key={term}
+                                    type="button"
+                                    onClick={() => setSearchParams({ q: term })}
+                                    className="px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer hover:opacity-80"
+                                    style={{
+                                        backgroundColor: 'var(--bg-secondary)',
+                                        borderColor: 'var(--border-color)',
+                                        color: 'var(--accent)',
+                                    }}
+                                >
+                                    {term}
+                                </button>
+                            ))}
+                        </div>
                         <Link
                             to="/"
-                            className="inline-block px-6 py-3 rounded-full transition-colors font-bold"
+                            className="inline-block px-6 py-3 rounded-full transition-colors font-bold text-sm"
                             style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                         >
-                            Back to Home
+                            {t('Back to Home', 'العودة للرئيسية')}
                         </Link>
                     </div>
                 )}
@@ -144,6 +257,7 @@ const SearchResults = () => {
                                         <img
                                             src={resolveMediaUrl(result.image)}
                                             alt={result.name}
+                                            loading="lazy"
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                         />
                                     </div>
@@ -156,7 +270,7 @@ const SearchResults = () => {
                                             className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide"
                                             style={getTypeBadge(result.type)}
                                         >
-                                            {result.type}
+                                            {getTypeLabel(result.type)}
                                         </span>
                                     </div>
 
@@ -171,25 +285,46 @@ const SearchResults = () => {
                                         {result.description}
                                     </p>
 
-                                    <div className="flex items-center justify-between pt-2 border-t" style={{ borderColor: 'var(--border-color)' }}>
+                                    <div
+                                        className="flex items-center justify-between pt-2 border-t"
+                                        style={{ borderColor: 'var(--border-color)' }}
+                                    >
                                         {result.type === 'hotel' && result.rating && (
-                                            <div className="flex items-center gap-1 font-semibold text-sm" style={{ color: 'var(--accent)' }}>
-                                                <FaStar />
-                                                <span>{result.rating} ★</span>
+                                            <div
+                                                className="flex items-center gap-1 font-semibold text-sm"
+                                                style={{ color: 'var(--accent)' }}
+                                            >
+                                                <span>{result.rating}</span>
+                                                <Star className="w-3.5 h-3.5 fill-current" />
                                             </div>
                                         )}
                                         {result.type === 'product' && result.price && (
-                                            <div className="font-extrabold text-lg" style={{ color: 'var(--teal)' }}>
-                                                EGP {Number(result.price).toLocaleString()}
+                                            <div className="font-extrabold text-lg" style={{ color: 'var(--accent)' }}>
+                                                {lang === 'ar'
+                                                    ? `${Number(result.price).toLocaleString()} ج.م`
+                                                    : `EGP ${Number(result.price).toLocaleString()}`}
                                             </div>
                                         )}
                                         {result.type === 'attraction' && result.category && (
-                                            <div className="text-xs uppercase font-bold tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                                                {result.category}
+                                            <div
+                                                className="text-xs uppercase font-bold tracking-wider"
+                                                style={{ color: 'var(--text-muted)' }}
+                                            >
+                                                {localizeCategoryName(result.category, lang)}
                                             </div>
                                         )}
-                                        <span className="text-xs font-bold inline-flex items-center gap-1 ml-auto" style={{ color: 'var(--accent)' }}>
-                                            View <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                                        <span
+                                            className="text-xs font-bold inline-flex items-center gap-1 ms-auto"
+                                            style={{ color: 'var(--accent)' }}
+                                        >
+                                            {t('View', 'عرض')}{' '}
+                                            <span
+                                                className={`material-symbols-outlined text-sm ${
+                                                    isRtl ? 'rotate-180' : ''
+                                                }`}
+                                            >
+                                                arrow_forward
+                                            </span>
                                         </span>
                                     </div>
                                 </div>

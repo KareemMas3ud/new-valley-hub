@@ -28,7 +28,7 @@ if not SECRET_KEY:
         raise ImproperlyConfigured('SECRET_KEY environment variable is required when DEBUG=False.')
 
 # Allowed hosts (comma-separated via ALLOWED_HOSTS env var)
-_default_hosts = 'localhost,127.0.0.1,.hf.space,api.newvalley.kareemmas3ud.me,new-valley-hub-production.up.railway.app'
+_default_hosts = 'localhost,127.0.0.1,.hf.space,api.newvalley.kareemmas3ud.me,new-valley-hub-production.up.railway.app,kareemmas3ud.pythonanywhere.com'
 ALLOWED_HOSTS = [
     h.strip().replace('https://', '').replace('http://', '').rstrip('/')
     for h in os.environ.get('ALLOWED_HOSTS', _default_hosts).split(',')
@@ -164,6 +164,7 @@ else:
 CORS_ALLOWED_ORIGIN_REGEXES = [
     r'^http://192\.168\.\d+\.\d+:\d+$',
     r'^http://10\.\d+\.\d+\.\d+:\d+$',
+    r'^https://.*\.vercel\.app$',
 ]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [
@@ -184,6 +185,7 @@ _default_csrf = [
     'https://newvalley.kareemmas3ud.me',
     'https://api.newvalley.kareemmas3ud.me',
     'https://new-valley-hub-production.up.railway.app',
+    'https://kareemmas3ud.pythonanywhere.com',
     'https://new-valley-hub.vercel.app',
     'http://localhost:5173',
     'http://127.0.0.1:5173',

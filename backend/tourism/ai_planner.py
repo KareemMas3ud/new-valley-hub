@@ -13,13 +13,59 @@ DAILY_RATES_EGP = {
     'high': 3500,
 }
 
+_CLUSTER_MAP = {
+    'kharga': 'Kharga & Baris',
+    'baris': 'Kharga & Baris',
+    'dakhla': 'Dakhla & Balat',
+    'balat': 'Dakhla & Balat',
+    'farafra': 'Farafra & White Desert',
+    'gilf_kebir': 'Gilf Kebir & Southwest Desert',
+}
+
+
+def _build_thinking_config():
+    """Safely instantiate ThinkingConfig(thinking_level='minimal') if supported by google-genai."""
+    tc_cls = getattr(types, 'ThinkingConfig', None)
+    if tc_cls is None:
+        return None
+    try:
+        return tc_cls(thinking_level='minimal')
+    except (TypeError, ValueError, AttributeError):
+        return None
+
+
+def _is_auth_error(exc):
+    """Return True if a GenAI exception represents an HTTP 401/403 authentication error."""
+    code = getattr(exc, 'code', None) or getattr(exc, 'status_code', None)
+    if code in (401, 403, '401', '403'):
+        return True
+    msg = str(exc).lower()
+    return any(
+        token in msg
+        for token in (
+            '401',
+            '403',
+            'api_key_invalid',
+            'api key not valid',
+            'permission_denied',
+            'permission denied',
+            'unauthenticated',
+            'unauthorized',
+        )
+    )
+
 
 def _oasis_cluster(attr):
     """Classify an attraction into its geographical New Valley oasis cluster."""
+    center = getattr(attr, 'oasis_center', None)
+    if center in ('farafra', 'dakhla', 'balat', 'baris', 'gilf_kebir'):
+        return _CLUSTER_MAP[center]
     lat = float(attr.latitude)
     lon = float(attr.longitude)
     if lat >= 26.6:
         return 'Farafra & White Desert'
+    if lat < 24.2 and lon < 27.5:
+        return 'Gilf Kebir & Southwest Desert'
     if lon < 29.7:
         return 'Dakhla & Balat'
     return 'Kharga & Baris'
@@ -37,6 +83,9 @@ def _serialize_activity(attr, slot, request=None, ai_tip=None):
         'description': attr.description,
         'tip': ai_tip or '',
         'oasis': _oasis_cluster(attr),
+        'oasis_center': getattr(attr, 'oasis_center', 'kharga'),
+        'popularity_rank': getattr(attr, 'popularity_rank', 50),
+        'is_featured': bool(getattr(attr, 'is_featured', False)),
         'attraction_type': attr.attraction_type,
         'visit_duration_minutes': attr.visit_duration_minutes,
         'address': attr.address,
@@ -57,7 +106,12 @@ def _build_gemini_itinerary(days, budget_key, interests, pool, must_include_id=N
     by_id = {a.id: a for a in pool}
 
     catalog_lines = [
-        f"- id={a.id} | name={a.name} | type={a.attraction_type} | oasis={_oasis_cluster(a)} | price_egp={a.ticket_price}"
+        (
+            f"- id={a.id} | name={a.name} | type={a.attraction_type} "
+            f"| oasis={_oasis_cluster(a)} ({a.oasis_center}) "
+            f"| rank={a.popularity_rank}{' [FEATURED]' if a.is_featured else ''} "
+            f"| price_egp={a.ticket_price}"
+        )
         for a in pool
     ]
     must_line = ""
@@ -70,7 +124,7 @@ Preferred interests: {', '.join(interests) if interests else 'balanced mix of na
 
 Rules:
 1. Pick ONLY attraction IDs from the catalog below. Never invent IDs or duplicate an attraction across days.
-2. Pick exactly 2 attractions per day (Morning and Afternoon) where available.
+2. Pick exactly 2 attractions per day (Morning and Afternoon) where available, prioritizing lower rank / [FEATURED] iconic landmarks.
 3. Group attractions on the same day within the SAME oasis cluster to minimize travel distance and CO2 emissions!
 4. Add a concise 1-sentence local tip per stop.
 
@@ -92,24 +146,40 @@ Return ONLY valid JSON with this exact schema:
 }}"""
 
     try:
-        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=18000))
-        candidate_models = list(dict.fromkeys([model_name, 'gemini-3.6-flash', 'gemini-3.8-flash']))
+        client = genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=9000))
+        candidate_models = list(dict.fromkeys([model_name, 'gemini-3.6-flash']))[:2]
+        thinking_cfg = _build_thinking_config()
         raw_text = ''
         last_exc = None
         for candidate in candidate_models:
             try:
-                response = client.models.generate_content(
-                    model=candidate,
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type='application/json',
-                    ),
-                )
+                config_kwargs = {'response_mime_type': 'application/json'}
+                if thinking_cfg is not None:
+                    config_kwargs['thinking_config'] = thinking_cfg
+                try:
+                    response = client.models.generate_content(
+                        model=candidate,
+                        contents=prompt,
+                        config=types.GenerateContentConfig(**config_kwargs),
+                    )
+                except Exception as first_exc:
+                    if thinking_cfg is not None and 'thinking' in str(first_exc).lower():
+                        config_kwargs.pop('thinking_config', None)
+                        response = client.models.generate_content(
+                            model=candidate,
+                            contents=prompt,
+                            config=types.GenerateContentConfig(**config_kwargs),
+                        )
+                    else:
+                        raise
                 raw_text = (response.text or '').strip()
                 if raw_text:
                     break
             except Exception as model_exc:
                 last_exc = model_exc
+                if _is_auth_error(model_exc):
+                    logger.warning(f'[ai_planner] Auth error on {candidate}; skipping fallback model: {model_exc}')
+                    break
                 logger.warning(f'[ai_planner] Model {candidate} failed, trying fallback: {model_exc}')
         if not raw_text:
             if last_exc:
@@ -162,27 +232,43 @@ Return ONLY valid JSON with this exact schema:
 def _build_deterministic_itinerary(days, interests, all_attractions, must_include_id=None, request=None):
     """Geographically clustered deterministic itinerary fallback (zero external dependencies)."""
     interest_set = {str(i).lower() for i in (interests or [])}
-    preferred = [a for a in all_attractions if not interest_set or a.attraction_type in interest_set]
-    others = [a for a in all_attractions if a not in preferred]
-    ordered_pool = preferred + others
 
     # Group by oasis cluster so consecutive stops minimize inter-oasis CO2
-    cluster_order = ['Kharga & Baris', 'Dakhla & Balat', 'Farafra & White Desert']
+    cluster_order = [
+        'Kharga & Baris',
+        'Dakhla & Balat',
+        'Farafra & White Desert',
+        'Gilf Kebir & Southwest Desert',
+    ]
     clusters = {c: [] for c in cluster_order}
-    for attr in ordered_pool:
-        clusters[_oasis_cluster(attr)].append(attr)
+    for attr in all_attractions:
+        cluster_name = _oasis_cluster(attr)
+        clusters.setdefault(cluster_name, []).append(attr)
+
+    # Order candidates within each oasis cluster by interest match, then (-is_featured, popularity_rank, id)
+    def _sort_key(attr):
+        interest_priority = 0 if (not interest_set or attr.attraction_type in interest_set) else 1
+        return (
+            interest_priority,
+            -int(bool(getattr(attr, 'is_featured', False))),
+            int(getattr(attr, 'popularity_rank', 50)),
+            attr.id,
+        )
+
+    for cluster_name in clusters:
+        clusters[cluster_name].sort(key=_sort_key)
 
     # Put must-include attraction and its oasis cluster first
     flattened = []
     if must_include_id:
-        target = next((a for a in ordered_pool if a.id == must_include_id), None)
+        target = next((a for a in all_attractions if a.id == must_include_id), None)
         if target:
             target_cluster = _oasis_cluster(target)
             cluster_order = [target_cluster] + [c for c in cluster_order if c != target_cluster]
             clusters[target_cluster] = [target] + [a for a in clusters[target_cluster] if a.id != must_include_id]
 
     for c in cluster_order:
-        flattened.extend(clusters[c])
+        flattened.extend(clusters.get(c, []))
 
     itinerary = []
     total_ticket_price = 0.0

@@ -5,6 +5,18 @@ import { BASE } from '../services/api';
 
 const AuthContext = createContext(null);
 
+function decodeJwtPayload(token) {
+    try {
+        const part = String(token || '').split('.')[1];
+        if (!part) return {};
+        const base64 = part.replace(/-/g, '+').replace(/_/g, '/');
+        const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+        return JSON.parse(atob(padded));
+    } catch {
+        return {};
+    }
+}
+
 function readStoredUser() {
     try {
         const raw = localStorage.getItem('nvh_user');
@@ -53,10 +65,14 @@ export const AuthProvider = ({ children }) => {
 
     const login = useCallback(async (email, password) => {
         const normalizedEmail = String(email || '').trim().toLowerCase();
-        const res = await axios.post(`${BASE}/api/auth/token/`, { username: normalizedEmail, password });
+        const res = await axios.post(
+            `${BASE}/api/auth/token/`,
+            { username: normalizedEmail, password },
+            { timeout: 15000 }
+        );
         const { access, refresh, email: returnedEmail, user_id } = res.data;
         localStorage.setItem('nvh_refresh', refresh);
-        const payload = JSON.parse(atob(access.split('.')[1]));
+        const payload = decodeJwtPayload(access);
         const userData = {
             email: returnedEmail || normalizedEmail,
             user_id: user_id ?? payload.user_id,
@@ -67,7 +83,11 @@ export const AuthProvider = ({ children }) => {
 
     const register = useCallback(async (email, password) => {
         const normalizedEmail = String(email || '').trim().toLowerCase();
-        const res = await axios.post(`${BASE}/api/auth/register/`, { email: normalizedEmail, password });
+        const res = await axios.post(
+            `${BASE}/api/auth/register/`,
+            { email: normalizedEmail, password },
+            { timeout: 15000 }
+        );
         const { access, refresh, email: returnedEmail, user_id } = res.data;
         localStorage.setItem('nvh_refresh', refresh);
         const userData = { email: returnedEmail || normalizedEmail, user_id };

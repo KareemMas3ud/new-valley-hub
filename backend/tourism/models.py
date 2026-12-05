@@ -9,12 +9,31 @@ class Attraction(BaseLocationModel):
         ('historical', 'Historical Site'),
         ('cultural', 'Cultural Center'),
     ]
-    
+    OASIS_CHOICES = [
+        ('kharga', 'Kharga'),
+        ('dakhla', 'Dakhla'),
+        ('farafra', 'Farafra'),
+        ('balat', 'Balat'),
+        ('baris', 'Baris'),
+        ('gilf_kebir', 'Gilf Kebir'),
+    ]
+
     attraction_type = models.CharField(max_length=50, choices=TYPE_CHOICES)
     visit_duration_minutes = models.PositiveIntegerField(help_text="Average time spent in minutes")
     opening_time = models.TimeField()
     closing_time = models.TimeField()
     ticket_price = models.DecimalField(max_digits=8, decimal_places=2, default=0.00)
+    popularity_rank = models.PositiveSmallIntegerField(default=50, db_index=True)
+    is_featured = models.BooleanField(default=False, db_index=True)
+    oasis_center = models.CharField(
+        max_length=40,
+        default='kharga',
+        db_index=True,
+        choices=OASIS_CHOICES,
+    )
+
+    class Meta:
+        ordering = ['-is_featured', 'popularity_rank', 'id']
 
     def __str__(self):
         return self.name

@@ -1,1636 +1,2773 @@
 [
-{
-  "model": "tourism.attraction",
-  "pk": 74,
-  "fields": {
-    "name": "White Desert National Park",
-    "description": "A surreal landscape of chalk rock formations shaped by wind and sand. Perfect for camping under the stars and experiencing the otherworldly beauty of Egypt's desert.",
-    "image": "/media/locations/white_desert.jpg",
-    "latitude": "27.329200",
-    "longitude": "28.136200",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.815Z",
-    "updated_at": "2026-01-26T03:16:33.880Z",
-    "attraction_type": "natural",
-    "visit_duration_minutes": 180,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "5.00"
+  {
+    "model": "tourism.attraction",
+    "pk": 74,
+    "fields": {
+      "name": "White Desert National Park",
+      "description": "A surreal landscape of chalk rock formations shaped by wind and sand. Perfect for camping under the stars and experiencing the otherworldly beauty of Egypt's desert.",
+      "image": "/media/locations/white_desert.jpg",
+      "latitude": "27.329200",
+      "longitude": "28.136200",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.815Z",
+      "updated_at": "2026-01-26T03:16:33.880Z",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 180,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "5.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 2,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 75,
+    "fields": {
+      "name": "Temple of Hibis",
+      "description": "The most important temple in the oasis, representing the Saite and Persian periods (26th & 27th Dynasties). Contains reliefs of Darius I. Located 2-3 km north of Kharga. Unique preservation state.",
+      "image": "/media/locations/hibis_temple.jpg",
+      "latitude": "25.476400",
+      "longitude": "30.555800",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.827Z",
+      "updated_at": "2026-01-26T03:16:33.814Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "10.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 1,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 76,
+    "fields": {
+      "name": "Al-Qasr Islamic Village",
+      "description": "A living medieval village with narrow alleys, mud-brick houses, and historic mosques. Experience traditional Egyptian desert life frozen in time.",
+      "image": "/media/locations/dakhla_village.jpg",
+      "latitude": "25.698300",
+      "longitude": "28.887200",
+      "address": "Al-Qasr, Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.836Z",
+      "updated_at": "2026-01-26T03:16:33.851Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 120,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 4,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 77,
+    "fields": {
+      "name": "Farafra Oasis",
+      "description": "The smallest and most isolated oasis in the Western Desert. Known for its hot springs, palm groves, and as the gateway to the White Desert.",
+      "image": "/media/locations/farafra_oasis.jpg",
+      "latitude": "27.060200",
+      "longitude": "27.971500",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.844Z",
+      "updated_at": "2026-01-26T00:42:45.952Z",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 39,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 78,
+    "fields": {
+      "name": "Crystal Mountain",
+      "description": "A spectacular rock formation covered in quartz crystals that sparkle under the desert sun. Located between Bahareya and Farafra oases.",
+      "image": "/media/locations/crystal_mountain_photo.jpg",
+      "latitude": "27.266000",
+      "longitude": "28.232000",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.851Z",
+      "updated_at": "2026-01-26T03:16:33.887Z",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 5,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 79,
+    "fields": {
+      "name": "Dakhla Oasis",
+      "description": "Famous for its medieval mud-brick villages, hot springs, and ancient tombs. A perfect blend of history and nature.",
+      "image": "/media/locations/dakhla_village.jpg",
+      "latitude": "25.500000",
+      "longitude": "29.000000",
+      "address": "Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.861Z",
+      "updated_at": "2026-01-26T00:42:45.936Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 240,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 37,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 80,
+    "fields": {
+      "name": "Necropolis of Al-Bagawat",
+      "description": "One of the oldest Christian cemeteries in the world, dating back to the 3rd-7th centuries AD. Features beautifully decorated mud-brick chapels.",
+      "image": "/media/locations/al_bagawat_necropolis.jpg",
+      "latitude": "25.485700",
+      "longitude": "30.555000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.870Z",
+      "updated_at": "2026-01-28T02:10:11.963Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 75,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "8.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 3,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 81,
+    "fields": {
+      "name": "Kharga Oasis",
+      "description": "The largest and most developed of the Western Desert oases. Home to ancient fortresses, roman temples, and modern amenities.",
+      "image": "/media/locations/kharga_oasis.jpg",
+      "latitude": "25.439000",
+      "longitude": "30.558600",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.884Z",
+      "updated_at": "2026-01-28T02:22:59.860Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 180,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 38,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 82,
+    "fields": {
+      "name": "Mut Village",
+      "description": "The capital of Dakhla Oasis, known for its ethnographic museum, traditional crafts, and friendly locals.",
+      "image": "/media/locations/dakhla_village.jpg",
+      "latitude": "25.493600",
+      "longitude": "28.969900",
+      "address": "Mut, Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.897Z",
+      "updated_at": "2026-01-26T00:42:45.967Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 120,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 50,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 83,
+    "fields": {
+      "name": "Bir Sahara Desert Spring",
+      "description": "A natural hot spring in the middle of the desert providing a unique bathing experience surrounded by sand dunes.",
+      "image": "/media/locations/bir_sahara_spring.jpg",
+      "latitude": "27.200000",
+      "longitude": "27.800000",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.911Z",
+      "updated_at": "2026-01-26T03:16:33.901Z",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "3.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 49,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 85,
+    "fields": {
+      "name": "Qasr El-Labeka",
+      "description": "Ancient Roman fortress ruins offering panoramic views of the surrounding oasis. A photographer's paradise at sunset.",
+      "image": "/media/locations/qasr_el_labeka.jpg",
+      "latitude": "25.720000",
+      "longitude": "30.520000",
+      "address": "North Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.935Z",
+      "updated_at": "2026-01-28T02:13:28.613Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 45,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "5.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 31,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 86,
+    "fields": {
+      "name": "Muzawaka Tombs",
+      "description": "Roman-era tombs with exceptionally well-preserved colorful paintings depicting ancient Egyptian mythology.",
+      "image": "/media/locations/muzawaka_tombs.jpg",
+      "latitude": "25.659000",
+      "longitude": "28.811000",
+      "address": "Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.944Z",
+      "updated_at": "2026-01-26T03:16:33.859Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "6.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 14,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 87,
+    "fields": {
+      "name": "Black Desert",
+      "description": "A unique landscape covered in black volcanic rocks contrasting sharply with golden sand. Perfect for off-road adventures.",
+      "image": "/media/locations/black_desert_volcanic.jpg",
+      "latitude": "28.025000",
+      "longitude": "28.700000",
+      "address": "North Farafra Corridor, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.952Z",
+      "updated_at": "2026-01-26T03:16:33.884Z",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 120,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 13,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 88,
+    "fields": {
+      "name": "Balat Village",
+      "description": "An ancient Islamic village with winding streets, traditional architecture, and authentic local pottery workshops.",
+      "image": "/media/locations/balat_village.jpg",
+      "latitude": "25.568300",
+      "longitude": "29.270500",
+      "address": "Balat Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.960Z",
+      "updated_at": "2026-01-26T03:16:33.863Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "balat",
+      "popularity_rank": 27,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 89,
+    "fields": {
+      "name": "Date Palm Farms",
+      "description": "Experience traditional agriculture and taste the world-famous New Valley dates fresh from the tree.",
+      "image": "/media/locations/date_farm.jpg",
+      "latitude": "25.700000",
+      "longitude": "28.900000",
+      "address": "Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:48.967Z",
+      "updated_at": "2026-02-17T18:40:29.448Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "2.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 51,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 90,
+    "fields": {
+      "name": "Qasr Al-Ghuwayta",
+      "description": "A fortress temple from the 27th Dynasty dedicated to the Theban Triad. Located atop a hill, offering great views. 21 km south of Kharga. Contains reliefs of Ptolemy III & IV.",
+      "image": "/media/locations/qasr_ghuwayta.jpg",
+      "latitude": "25.323500",
+      "longitude": "30.552800",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.156Z",
+      "updated_at": "2026-01-26T03:16:33.836Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 16,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 91,
+    "fields": {
+      "name": "Qasr Al-Zayan",
+      "description": "Roman temple built under Emperor Antoninus Pius, dedicated to Amun-Hibis. Located south of Ghuwayta. Important stop on the southern route.",
+      "image": "/media/locations/qasr_al_zayan.jpg",
+      "latitude": "25.228100",
+      "longitude": "30.563000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.167Z",
+      "updated_at": "2026-01-26T03:16:33.839Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 30,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 92,
+    "fields": {
+      "name": "Al-Nadora Fortress",
+      "description": "Strategic lookout point used in Mamluk and Ottoman eras. Best panoramic view of Kharga. 1 km from the city. Ideal for sunset photography.",
+      "image": "/media/locations/nadora_fortress.jpg",
+      "latitude": "25.454200",
+      "longitude": "30.557400",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.180Z",
+      "updated_at": "2026-01-26T03:16:33.828Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 29,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 94,
+    "fields": {
+      "name": "Deir Mustafa Kashef",
+      "description": "Originally a Roman fortress turned into a Coptic monastery. Known for massive structures and vaulted ceilings. Near Al-Bagawat.",
+      "image": "/media/locations/mustafa_kashef.jpg",
+      "latitude": "25.487800",
+      "longitude": "30.554200",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.210Z",
+      "updated_at": "2026-01-26T00:42:45.948Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 23,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 95,
+    "fields": {
+      "name": "New Valley Museum",
+      "description": "Houses artifacts from Prehistoric to Islamic eras. Ideal starting point for tours. Located inside Kharga city.",
+      "image": "/media/locations/new_valley_museum.jpg",
+      "latitude": "25.438500",
+      "longitude": "30.554000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.223Z",
+      "updated_at": "2026-01-26T03:16:33.832Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "kharga",
+      "popularity_rank": 12,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 96,
+    "fields": {
+      "name": "Deir El-Hagar",
+      "description": "Roman temple (1st Century AD) dedicated to the Theban Triad. Features reliefs of Nero and Vespasian.",
+      "image": "/media/locations/deir_el_hagar.jpg",
+      "latitude": "25.664400",
+      "longitude": "28.814700",
+      "address": "Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.393Z",
+      "updated_at": "2026-01-26T00:42:45.944Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 10,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 97,
+    "fields": {
+      "name": "Mut Hot Springs (Bir 3)",
+      "description": "Sulfuric therapeutic wells with temperatures up to 43°C.",
+      "image": "/media/locations/mut_hot_springs.jpg",
+      "latitude": "25.475000",
+      "longitude": "28.985000",
+      "address": "Mut, Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.424Z",
+      "updated_at": "2026-01-26T03:16:33.872Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "dakhla",
+      "popularity_rank": 32,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 98,
+    "fields": {
+      "name": "Bir Sitta",
+      "description": "Sulfuric hot spring 6km west of Farafra. Popular for relaxation.",
+      "image": "/media/locations/hot_spring.jpg",
+      "latitude": "27.091000",
+      "longitude": "27.962000",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.459Z",
+      "updated_at": "2026-01-26T03:16:33.897Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 36,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 99,
+    "fields": {
+      "name": "Temple of Dush",
+      "description": "Roman temple and fortress (Kysis) controlling caravan routes. Dedicated to Serapis.",
+      "image": "/media/locations/temple_of_dush.jpg",
+      "latitude": "24.575600",
+      "longitude": "30.697500",
+      "address": "Baris Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.480Z",
+      "updated_at": "2026-01-26T03:16:33.843Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "baris",
+      "popularity_rank": 7,
+      "is_featured": true
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 100,
+    "fields": {
+      "name": "Badr Museum",
+      "description": "Mud-brick museum by local artist Badr Abdel Moghny depicting oasis life.",
+      "image": "/media/locations/badr_museum.jpg",
+      "latitude": "27.061500",
+      "longitude": "27.971200",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T22:03:33.466Z",
+      "updated_at": "2026-01-26T03:16:33.894Z",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 60,
+      "opening_time": "09:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "farafra",
+      "popularity_rank": 22,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 101,
+    "fields": {
+      "name": "Bashendi Village",
+      "description": "Model village for heritage preservation. Contains a carpet/kilim factory and Roman tombs.",
+      "image": "/media/locations/bashendi_village.jpg",
+      "latitude": "25.594400",
+      "longitude": "29.172200",
+      "address": "Balat Center, New Valley Governorate",
+      "created_at": "2026-01-25T22:03:33.475Z",
+      "updated_at": "2026-01-26T03:16:33.867Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "09:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "balat",
+      "popularity_rank": 28,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 102,
+    "fields": {
+      "name": "Mastaba of Khentika",
+      "description": "Old Kingdom tombs (6th Dynasty) for Oasis governors.",
+      "image": "/media/locations/necropolis.jpg",
+      "latitude": "25.563000",
+      "longitude": "29.266000",
+      "address": "Qila El-Dabba, Balat Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T22:03:33.483Z",
+      "updated_at": "2026-01-26T03:16:33.876Z",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "09:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "oasis_center": "balat",
+      "popularity_rank": 20,
+      "is_featured": false
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 103,
+    "fields": {
+      "name": "El-Deir Roman Fortress (Deir el-Munira)",
+      "description": "Monumental Late Roman mud-brick fortress (late 3rd–4th century AD, Diocletian era) crowned by 12 towering semicircular bastions, 30 km northeast of Kharga beneath Gebel Umm Ghanayyim guarding historic caravan tracks from the Nile Valley.",
+      "image": "/media/locations/el_deir_fortress.jpg",
+      "latitude": "25.596700",
+      "longitude": "30.730500",
+      "address": "30 km NE of Kharga, Kharga Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 24,
+      "is_featured": false,
+      "oasis_center": "kharga",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 104,
+    "fields": {
+      "name": "Umm El-Dabadib Roman Fortress & Qanats",
+      "description": "Remote fortified Late Roman settlement ~40 km northwest of Kharga along Darb Ain Amur, featuring a dramatic multi-story twin-towered mud-brick fortress, an early Coptic church, and kilometers of rock-cut underground qanat irrigation tunnels showcasing ancient sustainable water engineering.",
+      "image": "/media/locations/umm_el_dabadib.jpg",
+      "latitude": "25.737500",
+      "longitude": "30.420300",
+      "address": "40 km NW of Kharga, Kharga Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 120,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 25,
+      "is_featured": false,
+      "oasis_center": "kharga",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 105,
+    "fields": {
+      "name": "Ain Amur Temple & Mountain Spring",
+      "description": "Secluded Ptolemaic–Roman sandstone and mud-brick temple perched beside a natural freshwater spring high atop the escarpment caravan trail (Darb Ain Amur) linking Kharga and Dakhla, serving desert caravans for millennia.",
+      "image": "/media/locations/ain_amur_temple.jpg",
+      "latitude": "25.540000",
+      "longitude": "30.400000",
+      "address": "Darb Ain Amur Escarpment, Kharga Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 43,
+      "is_featured": false,
+      "oasis_center": "kharga",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 106,
+    "fields": {
+      "name": "Gebel El-Teir Rock Art & Inscriptions (Kharga)",
+      "description": "Limestone escarpment 6 km north of Kharga (just north of Al-Bagawat) preserving thousands of prehistoric savanna wildlife carvings—giraffes and ostriches—alongside Pharaonic, Demotic, Greek, Coptic, and early Arabic pilgrim inscriptions.",
+      "image": "/media/locations/gebel_el_teir_kharga.jpg",
+      "latitude": "25.518000",
+      "longitude": "30.558000",
+      "address": "6 km North of Kharga, Kharga Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 42,
+      "is_featured": false,
+      "oasis_center": "kharga",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 107,
+    "fields": {
+      "name": "Bulaq Therapeutic Hot Springs & Sand Therapy",
+      "description": "Self-flowing artesian mineral wells 28 km south of Kharga tapping the deep Nubian Sandstone aquifer (~1,000 m, ~28°C sulfur-rich water), framed by fine desert dunes renowned for traditional sand-burial therapy (al-dafn bil-rimal) for rheumatism and joint wellness.",
+      "image": "/media/locations/bulaq_hot_springs.jpg",
+      "latitude": "25.204700",
+      "longitude": "30.538800",
+      "address": "Bulaq Village, Kharga Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 120,
+      "opening_time": "07:00:00",
+      "closing_time": "19:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 34,
+      "is_featured": false,
+      "oasis_center": "kharga",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 108,
+    "fields": {
+      "name": "Ismant El-Kharab (Ancient Kellis)",
+      "description": "One of Egypt's best-preserved Greco-Roman oasis towns (~10 km east of Mut), featuring the sandstone Temple of Tutu, frescoed Roman houses, three of Egypt's earliest Christian churches (4th c. AD), and rare Manichaean and Greek papyri.",
+      "image": "/media/locations/ismant_el_kharab_kellis.jpg",
+      "latitude": "25.509500",
+      "longitude": "29.090700",
+      "address": "10 km East of Mut, Dakhla Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 105,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "5.00",
+      "popularity_rank": 17,
+      "is_featured": false,
+      "oasis_center": "dakhla",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 109,
+    "fields": {
+      "name": "Amheida (Ancient Trimithis)",
+      "description": "Major Roman polis near Al-Qasr excavated by NYU ISAW, celebrated for the vividly painted Villa of Serenos, an ancient Greek rhetoric school with Homeric verses inscribed on plaster walls, Roman public baths, an early church, and a mud-brick pyramid.",
+      "image": "/media/locations/amheida_trimithis.jpg",
+      "latitude": "25.667800",
+      "longitude": "28.871400",
+      "address": "Near Al-Qasr, Dakhla Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 105,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "5.00",
+      "popularity_rank": 18,
+      "is_featured": false,
+      "oasis_center": "dakhla",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 110,
+    "fields": {
+      "name": "Mut El-Kharab (Temple of Seth)",
+      "description": "Ancient capital mound spanning over 3,500 years of continuous occupation from the Old Kingdom through the Roman era around the monumental Temple of Seth, Lord of the Oasis—distinct from modern Mut Village and Mut Hot Springs.",
+      "image": "/media/locations/mut_el_kharab.jpg",
+      "latitude": "25.486000",
+      "longitude": "28.979000",
+      "address": "Mut El-Kharab, Dakhla Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 75,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 41,
+      "is_featured": false,
+      "oasis_center": "dakhla",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 111,
+    "fields": {
+      "name": "Ain El-Sabil (Byzantine Settlement & Basilica)",
+      "description": "Planned 4th-century Byzantine and early Coptic desert town near Al-Ma'sara and Kellis, preserving a remarkably intact mud-brick basilica church, vaulted domestic quarters, and Greek and Coptic ostraca.",
+      "image": "/media/locations/ain_el_sabil.jpg",
+      "latitude": "25.502800",
+      "longitude": "29.083000",
+      "address": "Near Al-Ma'sara, Dakhla Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 47,
+      "is_featured": false,
+      "oasis_center": "dakhla",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 112,
+    "fields": {
+      "name": "Bir El-Gabal Geothermal Spring & Escarpment",
+      "description": "Scenic warm geothermal spring and tranquil paleolake basin beneath Dakhla's towering northern limestone cliffs near Al-Qasr, prized by eco-travelers for desert sunsets, dark-sky stargazing, and mineral soaking.",
+      "image": "/media/locations/bir_el_gabal.jpg",
+      "latitude": "25.730600",
+      "longitude": "28.913300",
+      "address": "North of Al-Qasr, Dakhla Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 120,
+      "opening_time": "07:00:00",
+      "closing_time": "20:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 33,
+      "is_featured": false,
+      "oasis_center": "dakhla",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 113,
+    "fields": {
+      "name": "Ain Asil (Old Kingdom Governors' Palace & Capital)",
+      "description": "Walled 6th-Dynasty (c. 2300 BC) administrative capital of Egypt's Western Desert oases ~3 km northeast of Balat, preserving the Governors' Palace, royal ka-chapels, ancient bakeries, and inscribed clay tablets—distinct from the Qila El-Dabba mastaba tombs.",
+      "image": "/media/locations/ain_asil_balat.jpg",
+      "latitude": "25.559300",
+      "longitude": "29.291500",
+      "address": "3 km NE of Balat, Balat Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "5.00",
+      "popularity_rank": 19,
+      "is_featured": false,
+      "oasis_center": "balat",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 114,
+    "fields": {
+      "name": "Temple of Ain Birbiyeh",
+      "description": "Well-preserved Ptolemaic–Roman sandstone temple dedicated to Amun-Nakht and Hathor between Balat and Teneida, distinguished by an intact monumental stone gateway bearing reliefs of Emperor Augustus.",
+      "image": "/media/locations/ain_birbiyeh_temple.jpg",
+      "latitude": "25.522700",
+      "longitude": "29.319500",
+      "address": "Balat–Teneida Rd., Balat Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 75,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 35,
+      "is_featured": false,
+      "oasis_center": "balat",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 115,
+    "fields": {
+      "name": "Teneida & Eastern Dakhla Prehistoric Rock Art",
+      "description": "Over 350 open-air rock-art sites and 1,300+ engraved panels surrounding Teneida and the Painted Wadi along Darb El-Tawil and Darb El-Ghubbari, recording Neolithic Bashendi-culture wildlife from the Green Sahara era. Gateway coordinates shown to protect fragile panels.",
+      "image": "/media/locations/teneida_rock_art.jpg",
+      "latitude": "25.513600",
+      "longitude": "29.342600",
+      "address": "Teneida Gateway, Balat Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 46,
+      "is_featured": false,
+      "oasis_center": "balat",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 116,
+    "fields": {
+      "name": "Djara Cave (Gara Dripstone Cave)",
+      "description": "Extraordinary Eocene karst limestone dripstone cave on the Farafra–Asyut plateau inside New Valley Governorate, rediscovered by Gerhard Rohlfs in 1873, dazzling visitors with glittering stalactites, stalagmites, and 7,000+ year-old Holocene gazelle engravings.",
+      "image": "/media/locations/djara_cave.jpg",
+      "latitude": "27.400000",
+      "longitude": "29.640000",
+      "address": "Farafra–Asyut Plateau, Farafra Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 150,
+      "opening_time": "07:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "10.00",
+      "popularity_rank": 15,
+      "is_featured": false,
+      "oasis_center": "farafra",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 117,
+    "fields": {
+      "name": "Wadi El-Aqabat (Valley of the Obstacles)",
+      "description": "Dramatic panoramic valley uniting towering golden sand dunes, sculptural white chalk monoliths, and limestone cliffs along the desert safari approach into the White Desert—a premier photography and stargazing stop.",
+      "image": "/media/locations/wadi_el_aqabat.jpg",
+      "latitude": "27.456500",
+      "longitude": "28.253000",
+      "address": "White Desert Approach, Farafra Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 120,
+      "opening_time": "06:00:00",
+      "closing_time": "19:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 21,
+      "is_featured": false,
+      "oasis_center": "farafra",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 118,
+    "fields": {
+      "name": "Ain El-Serw (The Magic Spring)",
+      "description": "Celebrated palm-ringed desert waterhole inside the Farafra and White Desert basin nicknamed 'The Magic Spring' for its subterranean hydrogeological seepage that visibly refills the pool amidst timeless Bedouin lore.",
+      "image": "/media/locations/ain_el_serw.jpg",
+      "latitude": "27.266700",
+      "longitude": "28.200000",
+      "address": "White Desert Basin, Farafra Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 75,
+      "opening_time": "07:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 44,
+      "is_featured": false,
+      "oasis_center": "farafra",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 119,
+    "fields": {
+      "name": "Abu Minqar Oasis",
+      "description": "Tranquil satellite oasis ~93 km southwest of Farafra along the 300 km Farafra–Dakhla corridor, blessed with deep artesian thermal wells, lush palm groves, and untouched golden sand dunes.",
+      "image": "/media/locations/abu_minqar_oasis.jpg",
+      "latitude": "26.505600",
+      "longitude": "27.657800",
+      "address": "Farafra–Dakhla Corridor, Farafra Center, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 90,
+      "opening_time": "07:00:00",
+      "closing_time": "19:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 52,
+      "is_featured": false,
+      "oasis_center": "farafra",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 120,
+    "fields": {
+      "name": "Qasr El-Farafra Old Mud-Brick Fortress",
+      "description": "Historic fortified mud-brick quarter at the heart of Farafra featuring cool shaded alleys, vernacular earthen architecture, and hand-painted traditional doorways designed to resist desert heat.",
+      "image": "/media/locations/qasr_el_farafra.jpg",
+      "latitude": "27.058300",
+      "longitude": "27.970000",
+      "address": "Old Quarter, Farafra Center, New Valley Governorate",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 75,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 45,
+      "is_featured": false,
+      "oasis_center": "farafra",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 121,
+    "fields": {
+      "name": "New Baris — Hassan Fathy Village & Souq",
+      "description": "Internationally acclaimed 1967 ecological desert village and vaulted market designed by pioneering Egyptian architect Hassan Fathy using local mud-brick domes, Nubian vaults, and passive-cooling wind-catchers (malqaf) that cut indoor temperatures by ~15°C with zero electricity.",
+      "image": "/media/locations/new_baris_hassan_fathy.jpg",
+      "latitude": "24.693300",
+      "longitude": "30.595800",
+      "address": "New Baris, Baris Center, New Valley Governorate",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 105,
+      "opening_time": "08:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 6,
+      "is_featured": true,
+      "oasis_center": "baris",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 122,
+    "fields": {
+      "name": "Ain Manawir (Temple of Osiris & Ancient Qanats)",
+      "description": "5th-century BC Persian-period settlement ~3 km west of Dush housing a mud-brick Temple of Osiris-Iw, ~400 Demotic ostraca, and Egypt's oldest gravity-fed underground qanat irrigation network—2,500 years of sustainable desert water management.",
+      "image": "/media/locations/ain_manawir.jpg",
+      "latitude": "24.574200",
+      "longitude": "30.675800",
+      "address": "3 km West of Dush, Baris Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 90,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 26,
+      "is_featured": false,
+      "oasis_center": "baris",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 123,
+    "fields": {
+      "name": "Ain Shams El-Din Early Christian Church & Roman Settlement",
+      "description": "4th–5th century AD Roman-Byzantine settlement and fortress near Baris and Gebel Tufnis rock inscriptions, preserving one of the earliest mud-brick Coptic churches in Egypt's Western Desert.",
+      "image": "/media/locations/ain_shams_el_din.jpg",
+      "latitude": "24.696000",
+      "longitude": "30.601200",
+      "address": "Near New Baris, Baris Center, New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 60,
+      "opening_time": "08:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 48,
+      "is_featured": false,
+      "oasis_center": "baris",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 124,
+    "fields": {
+      "name": "Baris Oasis & Darb El-Arba'in Caravan Gateway",
+      "description": "Southernmost oasis hub of the Kharga depression and the legendary Egyptian gateway of Darb El-Arba'in (the historic Forty-Day trans-Saharan caravan track linking Darfur to Asyut), framed by date groves and sulfur wells.",
+      "image": "/media/locations/baris_oasis.jpg",
+      "latitude": "24.674300",
+      "longitude": "30.602300",
+      "address": "Baris Town, Baris Center, New Valley Governorate",
+      "attraction_type": "cultural",
+      "visit_duration_minutes": 90,
+      "opening_time": "07:00:00",
+      "closing_time": "19:00:00",
+      "ticket_price": "0.00",
+      "popularity_rank": 40,
+      "is_featured": false,
+      "oasis_center": "baris",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 125,
+    "fields": {
+      "name": "Gilf Kebir National Park",
+      "description": "Egypt's largest national park (~48,523 km²) in the deep southwest of New Valley Governorate, encompassing monumental sandstone plateaus, dramatic wadis, meteorite craters, and pristine Saharan ecosystems. Licensed 4x4 expedition & Border Guard permit required.",
+      "image": "/media/locations/gilf_kebir_national_park.jpg",
+      "latitude": "23.750000",
+      "longitude": "25.833300",
+      "address": "Gilf Kebir National Park, Southwest New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 360,
+      "opening_time": "06:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "25.00",
+      "popularity_rank": 9,
+      "is_featured": true,
+      "oasis_center": "gilf_kebir",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 126,
+    "fields": {
+      "name": "Wadi Sura: Cave of Swimmers (I) & Cave of Beasts (II)",
+      "description": "World-renowned 8,000–10,000-year-old Neolithic rock-art shelters along the southwestern edge of Gilf Kebir featuring thousands of painted swimmers, hand stencils, and mythical figures proving the Green Sahara era. Border Guard permit & licensed guide required.",
+      "image": "/media/locations/wadi_sura_cave_of_swimmers.jpg",
+      "latitude": "23.594700",
+      "longitude": "25.233500",
+      "address": "Wadi Sura, Gilf Kebir, Southwest New Valley Governorate",
+      "attraction_type": "historical",
+      "visit_duration_minutes": 180,
+      "opening_time": "07:00:00",
+      "closing_time": "17:00:00",
+      "ticket_price": "20.00",
+      "popularity_rank": 8,
+      "is_featured": true,
+      "oasis_center": "gilf_kebir",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.attraction",
+    "pk": 127,
+    "fields": {
+      "name": "Great Sand Sea & Libyan Desert Silica Glass Field",
+      "description": "One of Earth's largest dune ergs, sheltering the world's only natural strewn field of 29-million-year-old golden silica glass—the celestial material carved into the central scarab of King Tutankhamun's royal pectoral, linking directly to our 3D Scarab Statue in the Virtual Museum.",
+      "image": "/media/locations/great_sand_sea_silica_glass.jpg",
+      "latitude": "25.350000",
+      "longitude": "25.450000",
+      "address": "Great Sand Sea, Gilf Kebir Region, New Valley Governorate",
+      "attraction_type": "natural",
+      "visit_duration_minutes": 240,
+      "opening_time": "06:00:00",
+      "closing_time": "18:00:00",
+      "ticket_price": "15.00",
+      "popularity_rank": 11,
+      "is_featured": false,
+      "oasis_center": "gilf_kebir",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "tourism.museumartifact",
+    "pk": 1,
+    "fields": {
+      "name": "God Osiris",
+      "description": "\"The god Osiris of ancient Egyptian mythology is described as the King of the living and dead, responsible for judging the dead and welcoming those deemed righteous into the afterlife. He became a powerful symbol of death, resurrection, and immortality.\"\r\nPeriod: Ancient Egypt.\r\nCurrent Location: Minneapolis Institute of Art.",
+      "image": "museum/posters/msedge_PTqY5i10QU.png",
+      "image_url": null,
+      "model_3d_file": "museum/models/god_osiris.glb",
+      "related_attraction": 95,
+      "order": 1,
+      "created_at": "2026-02-17T18:34:18.932Z",
+      "updated_at": "2026-12-05T00:28:56.009Z"
+    }
+  },
+  {
+    "model": "tourism.museumartifact",
+    "pk": 2,
+    "fields": {
+      "name": "Scarab Statue",
+      "description": "An ancient Egyptian carved Scarab Statue dating to the 3rd–2nd century BC (Ptolemaic Period). Sacred to Khepri, the scarab beetle symbolized the rising sun, eternal renewal, protection, and rebirth. Carved in durable stone, monumental and amuletic scarabs were placed in temples and tombs across Egypt's Western Desert oases to safeguard travelers and commemorate divine cycles of life.\nPeriod: Ptolemaic Period (3rd–2nd Century BC).\nCollection: New Valley Heritage Archive.",
+      "image": "museum/posters/msedge_lFsVqGJTKZ.png",
+      "image_url": null,
+      "model_3d_file": "museum/models/scarab_statue__3rd_or_2nd_century_bc.glb",
+      "related_attraction": 95,
+      "order": 2,
+      "created_at": "2026-02-17T18:35:57.742Z",
+      "updated_at": "2026-12-05T00:28:55.995Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 2,
+    "fields": {
+      "name": "White Desert Chalk Formations",
+      "category": "background",
+      "image_file": "souvenir/assets/white_desert.jpg",
+      "image_url": null,
+      "is_premium": true,
+      "display_order": 1,
+      "created_at": "2026-12-05T00:28:56.144Z",
+      "updated_at": "2026-12-05T00:28:56.144Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 3,
+    "fields": {
+      "name": "Temple of Hibis",
+      "category": "background",
+      "image_file": "souvenir/assets/hibis_temple.jpg",
+      "image_url": null,
+      "is_premium": true,
+      "display_order": 2,
+      "created_at": "2026-12-05T00:28:56.153Z",
+      "updated_at": "2026-12-05T00:28:56.153Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 4,
+    "fields": {
+      "name": "Farafra Oasis Palms",
+      "category": "background",
+      "image_file": "souvenir/assets/farafra_oasis.jpg",
+      "image_url": null,
+      "is_premium": false,
+      "display_order": 3,
+      "created_at": "2026-12-05T00:28:56.162Z",
+      "updated_at": "2026-12-05T00:28:56.162Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 5,
+    "fields": {
+      "name": "Crystal Mountain",
+      "category": "background",
+      "image_file": "souvenir/assets/crystal_mountain.jpg",
+      "image_url": null,
+      "is_premium": false,
+      "display_order": 4,
+      "created_at": "2026-12-05T00:28:56.169Z",
+      "updated_at": "2026-12-05T00:28:56.170Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 6,
+    "fields": {
+      "name": "Al-Qasr Islamic Village",
+      "category": "background",
+      "image_file": "souvenir/assets/dakhla_village.jpg",
+      "image_url": null,
+      "is_premium": false,
+      "display_order": 5,
+      "created_at": "2026-12-05T00:28:56.178Z",
+      "updated_at": "2026-12-05T00:28:56.178Z"
+    }
+  },
+  {
+    "model": "tourism.souvenirasset",
+    "pk": 7,
+    "fields": {
+      "name": "Black Desert Dunes",
+      "category": "background",
+      "image_file": "souvenir/assets/black_desert.jpg",
+      "image_url": null,
+      "is_premium": false,
+      "display_order": 6,
+      "created_at": "2026-12-05T00:28:56.186Z",
+      "updated_at": "2026-12-05T00:28:56.186Z"
+    }
+  },
+  {
+    "model": "tourism.teammember",
+    "pk": 1,
+    "fields": {
+      "name": "Kareem Mas3ud",
+      "role": "Electrical and Communication Engineer",
+      "photo": "team_photos/Kareem_Pick_seZnYF2.jpg",
+      "photo_url": null,
+      "profile_url": "https://linktr.ee/Kareem_Mas3ud"
+    }
+  },
+  {
+    "model": "tourism.teammember",
+    "pk": 5,
+    "fields": {
+      "name": "Amr Mohsen",
+      "role": "Computer Science Engineer",
+      "photo": "team_photos/1729028410725.jpg",
+      "photo_url": null,
+      "profile_url": "https://www.linkedin.com/in/amr-mohsen-676500318/"
+    }
+  },
+  {
+    "model": "tourism.teammember",
+    "pk": 8,
+    "fields": {
+      "name": "Amr Mas3ud",
+      "role": "Mechatronics Engineer",
+      "photo": "team_photos/amr_mas3ud-20260128-0001_Eq8jIid.jpg",
+      "photo_url": null,
+      "profile_url": "https://www.instagram.com/amr_mas3ud"
+    }
+  },
+  {
+    "model": "tourism.governorprofile",
+    "pk": 1,
+    "fields": {
+      "name": "الدكتورة / حنان مجدي نور الدين",
+      "title": "محافظ الوادي الجديد",
+      "photo": "governor_photos/governor_FBVihIL.jpg",
+      "welcome_heading": "كلمة السيد المحافظ",
+      "welcome_message": "أعتز بثقة القيادة السياسية التي تمثل تكليفًا ومسؤولية كبيرة لتحمّل أعباء العمل التنفيذي والتنمية على مستوى المحافظة. هذه المرحلة تتطلب مواصلة العمل بجهدٍ وإخلاص لخدمة المواطنين وتحقيق تطلعاتهم. وباعتباري ابنة من أبناء الوادي الجديد، فإن هدفي الأول هو استكمال مسيرة التنمية وتوفير أفضل الخدمات لأهالينا، وتعظيم مواردنا الطبيعية والسياحية، معتمدين على الكفاءات والعمل بروح الفريق الواحد لرفعة محافظتنا العريقة.",
+      "career_highlights": "بيانات عامة:\r\n• محل الميلاد: محافظة الوادي الجديد - مركز الداخلة - قرية بدخلو.\r\n• تاريخ الميلاد: سبتمبر 1988.\r\n\r\nالمؤهلات العلمية:\r\n• بكالوريوس العلوم (تخصص كيمياء ونبات) من جامعة القاهرة.\r\n• ماجستير الهندسة الوراثية والتكنولوجيا الحيوية من جامعة القاهرة.\r\n• ماجستير إدارة الأعمال (MBA) من الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري.\r\n• باحثة دكتوراة في إدارة الأعمال.\r\n• باحثة دكتوراة في القيادة الاستراتيجية والدراسات الإدارية من جامعة ماريوود الأمريكية.\r\n\r\nالتأهيل القيادي والبرامج الدولية:\r\n• خريجة الدفعة الأولى من البرنامج الرئاسي لتأهيل الشباب للقيادة (PLP) التابع لرئاسة الجمهورية.\r\n• خريجة الدفعة الأولى لبرنامج قيادات حكومات المستقبل بكلية محمد بن راشد للإدارة الحكومية.\r\n\r\nالمسيرة المهنية والخبرات:\r\n• عملت كيميائية ومراقبة جودة في عدة مؤسسات صناعية وطبية كبرى.\r\n• عُينت نائباً لمحافظ الوادي الجديد في عام 2018 كأصغر سيدة تشغل هذا المنصب في ذلك الوقت.\r\n• جددت القيادة السياسية الثقة فيها نائباً للمحافظ في عام 2019.\r\n• أدت اليمين الدستورية أمام السيد رئيس الجمهورية في فبراير 2026 لتولي منصب محافظ الوادي الجديد.\r\n• تُعد أول سيدة في تاريخ مصر تتولى منصب \"محافظ\" لإحدى المحافظات الحدودية."
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 39,
+    "fields": {
+      "name": "Hospital",
+      "icon": "",
+      "slug": "hospital",
+      "parent": 48,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 40,
+    "fields": {
+      "name": "Police",
+      "icon": "",
+      "slug": "police",
+      "parent": 49,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 41,
+    "fields": {
+      "name": "Bank",
+      "icon": "",
+      "slug": "bank",
+      "parent": 50,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 42,
+    "fields": {
+      "name": "Restaurant",
+      "icon": "",
+      "slug": "restaurant",
+      "parent": 47,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 43,
+    "fields": {
+      "name": "Transportation",
+      "icon": "",
+      "slug": "transport",
+      "parent": 50,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 44,
+    "fields": {
+      "name": "Gas Station",
+      "icon": "",
+      "slug": "fuel",
+      "parent": 50,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 45,
+    "fields": {
+      "name": "Pharmacy",
+      "icon": "",
+      "slug": "pharmacy",
+      "parent": 48,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 46,
+    "fields": {
+      "name": "Innovation Hub",
+      "icon": "",
+      "slug": "innovation-hub",
+      "parent": 50,
+      "order": 0,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 47,
+    "fields": {
+      "name": "Dining & Restaurants",
+      "icon": "",
+      "slug": "dining-restaurants",
+      "parent": null,
+      "order": 1,
+      "description": "Restaurants, cafés, and food services across the New Valley"
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 48,
+    "fields": {
+      "name": "Medical Infrastructure",
+      "icon": "",
+      "slug": "medical",
+      "parent": null,
+      "order": 2,
+      "description": "Hospitals, clinics, pharmacies, and healthcare services"
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 49,
+    "fields": {
+      "name": "Emergency Services",
+      "icon": "",
+      "slug": "emergency",
+      "parent": null,
+      "order": 3,
+      "description": "Police, fire, ambulance, and emergency hotlines"
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 50,
+    "fields": {
+      "name": "General Services",
+      "icon": "",
+      "slug": "general-services",
+      "parent": null,
+      "order": 4,
+      "description": "Banks, transport, fuel stations, and other essential services"
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 51,
+    "fields": {
+      "name": "Fine Dining",
+      "icon": "",
+      "slug": "fine-dining",
+      "parent": 47,
+      "order": 1,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 52,
+    "fields": {
+      "name": "Fast Food",
+      "icon": "",
+      "slug": "fast-food",
+      "parent": 47,
+      "order": 2,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 53,
+    "fields": {
+      "name": "Local Cuisine",
+      "icon": "",
+      "slug": "local-cuisine",
+      "parent": 47,
+      "order": 3,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 54,
+    "fields": {
+      "name": "Cafés & Bakeries",
+      "icon": "",
+      "slug": "cafes-bakeries",
+      "parent": 47,
+      "order": 4,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 55,
+    "fields": {
+      "name": "Clinics",
+      "icon": "",
+      "slug": "clinics",
+      "parent": 48,
+      "order": 2,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 56,
+    "fields": {
+      "name": "Ambulance",
+      "icon": "",
+      "slug": "ambulance",
+      "parent": 49,
+      "order": 2,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 57,
+    "fields": {
+      "name": "Fire Department",
+      "icon": "",
+      "slug": "fire",
+      "parent": 49,
+      "order": 3,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.servicecategory",
+    "pk": 58,
+    "fields": {
+      "name": "Post Office",
+      "icon": "",
+      "slug": "post-office",
+      "parent": 50,
+      "order": 5,
+      "description": ""
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 51,
+    "fields": {
+      "name": "Kharga General Hospital",
+      "description": "Main central hospital with emergency and surgery units.",
+      "category": 39,
+      "phone_number": "+20 92 792 0011",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.436000",
+      "longitude": "30.551000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/kharga_hospital.jpg",
+      "created_at": "2026-01-25T21:20:49.032Z",
+      "updated_at": "2026-01-26T03:16:33.951Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 52,
+    "fields": {
+      "name": "Dakhla Hospital",
+      "description": "Main Dakhla Oasis general hospital in Mut offering 24/7 emergency care, trauma stabilization, and inpatient departments.",
+      "category": 39,
+      "phone_number": "+20 92 782 1234",
+      "website": "",
+      "email": "",
+      "address": "Mut, Dakhla Center, New Valley Governorate",
+      "latitude": "25.495000",
+      "longitude": "28.995000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_hospital.jpg",
+      "created_at": "2026-01-25T21:20:49.038Z",
+      "updated_at": "2026-01-26T03:16:33.956Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 53,
+    "fields": {
+      "name": "Tourism Police Kharga",
+      "description": "24/7 Tourism & Antiquities Police desk in Kharga assisting international and domestic visitors with safety, guidance, and emergency dispatch.",
+      "category": 40,
+      "phone_number": "126",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.435000",
+      "longitude": "30.548000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/police_station.jpg",
+      "created_at": "2026-01-25T21:20:49.043Z",
+      "updated_at": "2026-01-26T03:16:33.979Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 54,
+    "fields": {
+      "name": "Dakhla Police Station",
+      "description": "24/7 central police station in Mut serving Dakhla Oasis residents, travelers, and desert highway checkpoints.",
+      "category": 40,
+      "phone_number": "122",
+      "website": "",
+      "email": "",
+      "address": "Mut, Dakhla Center, New Valley Governorate",
+      "latitude": "25.489000",
+      "longitude": "28.972000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/police_station.jpg",
+      "created_at": "2026-01-25T21:20:49.071Z",
+      "updated_at": "2026-01-26T03:16:33.973Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 55,
+    "fields": {
+      "name": "National Bank of Egypt - Kharga",
+      "description": "Main Kharga branch of the National Bank of Egypt (NBE) on Kharga-Asyut Rd. with 24/7 multi-currency ATMs, foreign exchange, and full banking services.",
+      "category": 41,
+      "phone_number": "+20 92 792 3456",
+      "website": "",
+      "email": "",
+      "address": "Kharga-Asyut Rd., Kharga Center, New Valley",
+      "latitude": "25.442000",
+      "longitude": "30.555000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/nbe_kharga.jpg",
+      "created_at": "2026-01-25T21:20:49.076Z",
+      "updated_at": "2026-01-25T21:20:49.076Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 56,
+    "fields": {
+      "name": "Banque Misr - Dakhla",
+      "description": "Banque Misr Mut branch providing ATM cash withdrawal, currency exchange, and banking services for Dakhla travelers.",
+      "category": 41,
+      "phone_number": "+20 92 782 5678",
+      "website": "",
+      "email": "",
+      "address": "Mut, Dakhla Center, New Valley Governorate",
+      "latitude": "25.490000",
+      "longitude": "28.975000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/banque_misr.jpg",
+      "created_at": "2026-01-25T21:20:49.087Z",
+      "updated_at": "2026-01-26T03:16:33.963Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 57,
+    "fields": {
+      "name": "Oasis Bedouin Restaurant",
+      "description": "Authentic Kharga oasis dining serving wood-fired Bedouin grills, traditional stews, and freshly baked sun bread.",
+      "category": 42,
+      "phone_number": "+20 100 245 7101",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.438000",
+      "longitude": "30.560000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/egyptian_restaurant.jpg",
+      "created_at": "2026-01-25T21:20:49.095Z",
+      "updated_at": "2026-01-25T21:20:49.095Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 58,
+    "fields": {
+      "name": "Desert Rose Café",
+      "description": "Relaxed oasis café in Mut serving mint tea, Arabic coffee, fresh date smoothies, and light Egyptian meals.",
+      "category": 42,
+      "phone_number": "+20 100 245 7102",
+      "website": "",
+      "email": "",
+      "address": "Mut, Dakhla Center, New Valley Governorate",
+      "latitude": "25.495000",
+      "longitude": "28.973000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/desert_cafe.jpg",
+      "created_at": "2026-01-25T21:20:49.108Z",
+      "updated_at": "2026-01-25T21:20:49.108Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 59,
+    "fields": {
+      "name": "Kharga Bus Station",
+      "description": "Central intercity bus hub in Kharga with daily air-conditioned departures to Cairo, Asyut, Luxor, Dakhla, and Baris.",
+      "category": 43,
+      "phone_number": "+20 92 792 7890",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.446500",
+      "longitude": "30.548000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_bus_transport.jpg",
+      "created_at": "2026-01-25T21:20:49.108Z",
+      "updated_at": "2026-01-26T03:16:33.945Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 60,
+    "fields": {
+      "name": "Farafra Gas Station",
+      "description": "Essential 24/7 fuel, tire service, and refuel stop in Qasr El-Farafra before departing on the 300 km Dakhla or Bahariya desert highways.",
+      "category": 44,
+      "phone_number": "+20 100 245 7103",
+      "website": "",
+      "email": "",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley",
+      "latitude": "27.062000",
+      "longitude": "27.973000",
+      "is_emergency": false,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/desert_fuel_station.jpg",
+      "created_at": "2026-01-25T21:20:49.132Z",
+      "updated_at": "2026-01-26T03:16:33.968Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 61,
+    "fields": {
+      "name": "Wimpy El Basatin",
+      "description": "Historic restaurant (est. 1995) offering grills and oriental food. Social landmark.",
+      "category": 42,
+      "phone_number": "+20 92 292 3115",
+      "website": "",
+      "email": "",
+      "address": "El Basatin Square, Kharga Center, New Valley",
+      "latitude": "25.440500",
+      "longitude": "30.551000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/wimpy_el_basatin.jpg",
+      "created_at": "2026-01-25T21:51:32.306Z",
+      "updated_at": "2026-01-26T03:16:33.989Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 62,
+    "fields": {
+      "name": "Astakoza",
+      "description": "Specialized in Red Sea fish and seafood.",
+      "category": 42,
+      "phone_number": "+20 92 292 3420",
+      "website": "",
+      "email": "",
+      "address": "Gamal Abdel Nasser St., Kharga Center, New Valley",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/astakoza_seafood.jpg",
+      "created_at": "2026-01-25T21:51:32.335Z",
+      "updated_at": "2026-01-26T00:42:46.022Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 64,
+    "fields": {
+      "name": "Al-Sayyad Restaurant",
+      "description": "Take-away sandwiches (Shawerma, Burger). Popular with students.",
+      "category": 42,
+      "phone_number": "+20 92 292 4118",
+      "website": "",
+      "email": "",
+      "address": "Next to Faculty of Education, Kharga Center",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/egyptian_restaurant.jpg",
+      "created_at": "2026-01-25T22:03:33.351Z",
+      "updated_at": "2026-01-25T22:03:33.351Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 65,
+    "fields": {
+      "name": "Bondoka (Crepiano)",
+      "description": "Popular chain for Koshary, Crepes, and Pastries. Very economic.",
+      "category": 42,
+      "phone_number": "+20 92 292 4590",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/bondoka_restaurant.jpg",
+      "created_at": "2026-01-25T22:03:33.359Z",
+      "updated_at": "2026-01-26T00:42:46.026Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 66,
+    "fields": {
+      "name": "Pizza Ibn Al-Balad",
+      "description": "Specializes in Pizza and Pies (Feteer).",
+      "category": 42,
+      "phone_number": "+20 92 292 4780",
+      "website": "",
+      "email": "",
+      "address": "El Shoala Square, Kharga Center, New Valley",
+      "latitude": "25.442000",
+      "longitude": "30.553000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/egyptian_restaurant.jpg",
+      "created_at": "2026-01-25T22:03:33.366Z",
+      "updated_at": "2026-01-26T03:16:33.984Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 67,
+    "fields": {
+      "name": "Palm Valley",
+      "description": "Offers a modern dining experience.",
+      "category": 42,
+      "phone_number": "+20 92 292 5120",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/desert_cafe.jpg",
+      "created_at": "2026-01-25T22:03:33.374Z",
+      "updated_at": "2026-01-25T22:03:33.374Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 68,
+    "fields": {
+      "name": "Haneen Restaurant",
+      "description": "Traditional Egyptian street food (Foul, Falafel).",
+      "category": 42,
+      "phone_number": "+20 92 292 5340",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/egyptian_restaurant.jpg",
+      "created_at": "2026-01-25T22:03:33.381Z",
+      "updated_at": "2026-01-25T22:03:33.382Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 69,
+    "fields": {
+      "name": "Ahmed Hamdy Restaurant",
+      "description": "Famous tourist restaurant in Mut offering grills and vegetables.",
+      "category": 42,
+      "phone_number": "+20 92 782 2910",
+      "website": "",
+      "email": "",
+      "address": "Mut, Dakhla Center, New Valley Governorate",
+      "latitude": "25.487000",
+      "longitude": "28.970000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/ahmed_hamdy_restaurant.jpg",
+      "created_at": "2026-01-25T22:03:33.395Z",
+      "updated_at": "2026-01-26T03:16:33.995Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 70,
+    "fields": {
+      "name": "Dr. Montaser Awad Pharmacy",
+      "description": "Full-service community pharmacy in downtown Kharga supplying prescription medications, desert hydration electrolytes, and first-aid essentials.",
+      "category": 45,
+      "phone_number": "+20 92 292 6120",
+      "website": "",
+      "email": "",
+      "address": "El Souq St., Kharga Center, New Valley",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_pharmacy.jpg",
+      "created_at": "2026-01-25T22:03:33.408Z",
+      "updated_at": "2026-01-25T22:03:33.408Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 71,
+    "fields": {
+      "name": "Orabi Pharmacy",
+      "description": "Trusted downtown Kharga pharmacy stocking medications, travel sun protection, and emergency medical supplies.",
+      "category": 45,
+      "phone_number": "+20 92 292 6380",
+      "website": "",
+      "email": "",
+      "address": "El Nabawy El Mohandes St., Kharga Center",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_pharmacy.jpg",
+      "created_at": "2026-01-25T22:03:33.421Z",
+      "updated_at": "2026-01-25T22:03:33.421Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 72,
+    "fields": {
+      "name": "Creativa New Valley",
+      "description": "Innovation hub offering co-working spaces, labs, and entrepreneurship training.",
+      "category": 46,
+      "phone_number": "+20 100 245 7190",
+      "website": "",
+      "email": "",
+      "address": "Kharga Center, New Valley Governorate",
+      "latitude": "25.465000",
+      "longitude": "30.550000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/creativa_innovation_hub.jpg",
+      "created_at": "2026-01-25T22:03:33.492Z",
+      "updated_at": "2026-01-26T03:16:34.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 73,
+    "fields": {
+      "name": "White Desert & Western Desert Safari Permit Desk (Tourism Police & Border Guard Info)",
+      "description": "Official safari permit guidance desk for White Desert National Park, Djara Cave, and Gilf Kebir. Independent off-road entry is prohibited: licensed tour operators submit passport copies, 4x4 plates, itinerary, and licensed Bedouin guide credentials (fast-tracked for Farafra/White Desert; advance clearance required for Gilf Kebir).",
+      "category": 40,
+      "phone_number": "126",
+      "website": "",
+      "email": "",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley",
+      "latitude": "27.060200",
+      "longitude": "27.971500",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": "08:00:00",
+      "closing_time": "16:00:00",
+      "image": "/media/services/safari_permit_police.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 74,
+    "fields": {
+      "name": "New Valley Unified Emergency Network Center (NAS)",
+      "description": "Governorate-wide 24/7 National Emergency & Public Safety Network (NAS) command center in Kharga coordinating ambulance dispatch, police, traffic rescue, and civil protection across all five oasis centers.",
+      "category": 56,
+      "phone_number": "123",
+      "website": "",
+      "email": "",
+      "address": "Governorate Complex, Kharga Center, New Valley",
+      "latitude": "25.442000",
+      "longitude": "30.556000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/emergency_ambulance.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 75,
+    "fields": {
+      "name": "Desert Highway Ambulance & Relief Corridors (Abu Tartur / Asyut / Farafra)",
+      "description": "24/7 ambulance and highway rescue network covering New Valley's three main desert arteries: Kharga–Asyut (230 km), Kharga–Dakhla via Abu Tartur (190 km), and Dakhla–Farafra–Dairut (300 km with 4 ambulance points and 3 security checkpoints). Dial 123 (Ambulance) or 01221110000 (Highway Rescue).",
+      "category": 56,
+      "phone_number": "01221110000",
+      "website": "",
+      "email": "",
+      "address": "Abu Tartur Highway, Kharga–Dakhla Corridor",
+      "latitude": "25.448000",
+      "longitude": "29.750000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/emergency_ambulance.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 76,
+    "fields": {
+      "name": "New Valley Civil Protection & Fire Department",
+      "description": "24/7 Civil Protection, firefighting, and desert road rescue headquarters serving Kharga, Dakhla, and surrounding oasis towns. Emergency hotline: 180.",
+      "category": 57,
+      "phone_number": "180",
+      "website": "",
+      "email": "",
+      "address": "Downtown Kharga Center, New Valley Governorate",
+      "latitude": "25.441000",
+      "longitude": "30.553500",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/civil_defense_fire.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 77,
+    "fields": {
+      "name": "Farafra Central Hospital",
+      "description": "Primary 24/7 emergency and intensive-care hospital serving Farafra Oasis residents and travelers visiting White Desert National Park, Crystal Mountain, and Abu Minqar.",
+      "category": 39,
+      "phone_number": "+20 92 251 0200",
+      "website": "",
+      "email": "",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley",
+      "latitude": "27.058500",
+      "longitude": "27.971000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_hospital.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 78,
+    "fields": {
+      "name": "Baris Central Hospital",
+      "description": "24/7 emergency and primary care hospital on the Kharga–Baris desert highway serving Baris Center, New Baris, and Temple of Dush travelers.",
+      "category": 39,
+      "phone_number": "+20 92 271 0120",
+      "website": "",
+      "email": "",
+      "address": "Baris Town, Baris Center, New Valley Governorate",
+      "latitude": "24.658000",
+      "longitude": "30.598000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_hospital.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 79,
+    "fields": {
+      "name": "Balat Central Medical Center",
+      "description": "24/7 medical clinic and urgent care unit serving Balat, Bashendi, and Teneida along the eastern Dakhla highway with outpatient doctors and emergency triage.",
+      "category": 55,
+      "phone_number": "+20 92 275 0140",
+      "website": "",
+      "email": "",
+      "address": "Balat Center, New Valley Governorate",
+      "latitude": "25.567000",
+      "longitude": "29.271000",
+      "is_emergency": true,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/medical_clinic.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 80,
+    "fields": {
+      "name": "Mut Central Pharmacy (Dakhla) & Farafra Main Pharmacy",
+      "description": "24/7 central pharmacy in Mut (Dakhla) alongside sister service at Farafra Main Pharmacy (27.0600, 27.9715), stocking essential medications, heat-dehydration salts, and desert first-aid kits.",
+      "category": 45,
+      "phone_number": "+20 92 782 4110",
+      "website": "",
+      "email": "",
+      "address": "Mut Main St., Dakhla Center, New Valley",
+      "latitude": "25.492000",
+      "longitude": "28.976000",
+      "is_emergency": false,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/oasis_pharmacy.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 81,
+    "fields": {
+      "name": "El Kharga Airport (UVL / HEKG)",
+      "description": "Regional gateway airport 7 km north of Kharga city operating direct EgyptAir flights connecting New Valley Governorate with Cairo International Airport.",
+      "category": 43,
+      "phone_number": "+20 92 292 4800",
+      "website": "",
+      "email": "",
+      "address": "7 km North of Kharga, Kharga Center, New Valley",
+      "latitude": "25.473600",
+      "longitude": "30.590800",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": "06:00:00",
+      "closing_time": "22:00:00",
+      "image": "/media/services/kharga_airport.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 82,
+    "fields": {
+      "name": "Express El Wadi (EGYBUS) & Upper Egypt Bus Terminals — Dakhla & Farafra",
+      "description": "Scheduled long-distance coach terminals in Mut (Dakhla) and Qasr El-Farafra (27.0595, 27.9705) connecting the western oases with Kharga, Asyut, and Cairo.",
+      "category": 43,
+      "phone_number": "+20 92 782 3200",
+      "website": "",
+      "email": "",
+      "address": "Mut Bus Station, Dakhla Center, New Valley",
+      "latitude": "25.491000",
+      "longitude": "28.974000",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": "05:00:00",
+      "closing_time": "23:00:00",
+      "image": "/media/services/oasis_bus_transport.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 83,
+    "fields": {
+      "name": "Wataniya / Co-op Fuel & 4x4 Desert Recovery Hubs (Kharga Exit & Dakhla Mut)",
+      "description": "24/7 'last-chance refuel' stations at Kharga Exit (25.4550, 30.5540) and Dakhla Mut (25.4960, 28.9780) offering petrol, diesel, tire air, and 4x4 recovery before 190–300 km desert stretches. Advisory: EV fast chargers remain rare between oases.",
+      "category": 44,
+      "phone_number": "+20 92 292 6500",
+      "website": "",
+      "email": "",
+      "address": "Kharga–Dakhla Highway Exit, Kharga Center",
+      "latitude": "25.455000",
+      "longitude": "30.554000",
+      "is_emergency": false,
+      "is_24_hours": true,
+      "opening_time": null,
+      "closing_time": null,
+      "image": "/media/services/desert_fuel_station.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "services.service",
+    "pk": 84,
+    "fields": {
+      "name": "Kharga Main Post Office",
+      "description": "Central Egypt Post office in downtown Kharga providing domestic & international parcel shipping (ideal for shipping artisan pottery or kilims), money transfers, and government postal services.",
+      "category": 58,
+      "phone_number": "+20 92 292 1678",
+      "website": "",
+      "email": "",
+      "address": "Gamal Abdel Nasser St., Kharga Center, New Valley",
+      "latitude": "25.441500",
+      "longitude": "30.554500",
+      "is_emergency": false,
+      "is_24_hours": false,
+      "opening_time": "08:00:00",
+      "closing_time": "15:00:00",
+      "image": "/media/services/post_office_egypt.jpg",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 34,
+    "fields": {
+      "name": "Sol Y Mar Pioneers Hotel",
+      "description": "4-star accommodation with authentic desert hospitality and modern amenities.",
+      "image": "/media/hotels/sol_y_mar_pioneers.jpg",
+      "latitude": "25.462100",
+      "longitude": "30.548500",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:49.142Z",
+      "updated_at": "2026-01-28T03:10:09.141Z",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Sol+Y+Mar+Pioneers+Kharga+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/aKcUrRySvUgnnJSY6",
+      "contact_email": "",
+      "phone_number": "+20 92 292 7982",
+      "price_range": "$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 35,
+    "fields": {
+      "name": "Qasr El-Bagawat Hotel",
+      "description": "3-star accommodation with authentic desert hospitality and modern amenities.",
+      "image": "/media/hotels/qasr_el_bagawat_hotel.jpg",
+      "latitude": "25.482000",
+      "longitude": "30.541000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:49.148Z",
+      "updated_at": "2026-01-28T03:10:55.024Z",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Qasr+El+Bagawat+Kharga+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/NGzHs6q1P3VWn3aw9",
+      "contact_email": "",
+      "phone_number": "+20 92 292 6140",
+      "price_range": "$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 36,
+    "fields": {
+      "name": "Badawiya Hotel Farafra",
+      "description": "3-star accommodation with authentic desert hospitality and modern amenities.",
+      "image": "/media/hotels/badawiya_farafra.jpg",
+      "latitude": "27.059000",
+      "longitude": "27.968000",
+      "address": "Farafra Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:49.153Z",
+      "updated_at": "2026-01-28T03:10:12.979Z",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Badawiya+Hotel+Farafra+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/MPr838JB8XMiSCKv8",
+      "contact_email": "",
+      "phone_number": "+20 92 251 0060",
+      "price_range": "$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 37,
+    "fields": {
+      "name": "Desert Lodge Dakhla",
+      "description": "4-star accommodation with authentic desert hospitality and modern amenities.",
+      "image": "/media/hotels/desert_lodge_dakhla.jpg",
+      "latitude": "25.692000",
+      "longitude": "28.895000",
+      "address": "Al-Qasr, Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:49.158Z",
+      "updated_at": "2026-01-28T03:09:08.516Z",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Desert+Lodge+Dakhla+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/3P2WMYBrExM3VgTh8",
+      "contact_email": "",
+      "phone_number": "+20 92 282 1500",
+      "price_range": "$$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 38,
+    "fields": {
+      "name": "Al Tarfa Desert Sanctuary",
+      "description": "Egypt's flagship 5-star ultra-luxury eco-sanctuary in Dakhla Oasis, blending traditional mud-brick architecture, private suites, organic farm-to-table dining, and curated desert expeditions.",
+      "image": "/media/hotels/al_tarfa_sanctuary.jpg",
+      "latitude": "25.610000",
+      "longitude": "28.930000",
+      "address": "Dakhla Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:20:49.162Z",
+      "updated_at": "2026-01-28T03:07:19.464Z",
+      "stars": 5,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Al+Tarfa+Desert+Sanctuary+Dakhla+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/cE5iG4wsRwFChJmK9",
+      "contact_email": "",
+      "phone_number": "+20 92 282 8800",
+      "price_range": "$$$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 40,
+    "fields": {
+      "name": "Badr Hotel & Resort",
+      "description": "4-star oasis hotel and garden resort in Kharga featuring spacious rooms, swimming pool, desert dining, and convenient access to Temple of Hibis and Al-Bagawat Necropolis.",
+      "image": "/media/hotels/luxury_hotel.jpg",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.240Z",
+      "updated_at": "2026-01-28T03:08:47.582Z",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Badr+Hotel+Kharga+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/2gPh8Fpy9yHQMVUD6",
+      "contact_email": "",
+      "phone_number": "+20 92 292 4120",
+      "price_range": "$$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 41,
+    "fields": {
+      "name": "Pyramid's Secret Resort",
+      "description": "56-room 4-star desert resort in Kharga Oasis offering palm-shaded courtyards, swimming pool, traditional Egyptian hospitality, and guided heritage tours across Kharga and Baris.",
+      "image": "/media/hotels/boutique_hotel.jpg",
+      "latitude": "25.440000",
+      "longitude": "30.550000",
+      "address": "Kharga Center, New Valley Governorate, Egypt",
+      "created_at": "2026-01-25T21:51:32.267Z",
+      "updated_at": "2026-01-30T03:34:52.059Z",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Pyramids+Secret+Resort+Kharga+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/s4abSJEJdSgrXVvG7",
+      "contact_email": "",
+      "phone_number": "+20 92 292 1524",
+      "price_range": "$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 46,
+    "fields": {
+      "name": "Rahala Safari Hotel",
+      "description": "Comfortable stay for safari travelers.",
+      "image": "/media/hotels/rahala_safari_hotel.jpg",
+      "latitude": "27.060500",
+      "longitude": "27.972000",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley Governorate",
+      "created_at": "2026-01-25T22:03:33.437Z",
+      "updated_at": "2026-01-28T03:09:25.520Z",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Rahala+Safari+Hotel+Farafra+Egypt",
+      "google_map_url": "https://maps.app.goo.gl/biB8hGTzkX7u5Am86",
+      "contact_email": "",
+      "phone_number": "+20 92 251 0490",
+      "price_range": "$$"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 47,
+    "fields": {
+      "name": "Shanda Lodge Desert Resort",
+      "description": "4-star eco-resort nestled in Ezab El-Qasr (~20 km northwest of Mut) featuring traditional mud-brick bungalows, natural palm gardens, serene desert vistas, and eco-conscious hospitality near Al-Qasr and Deir El-Hagar.",
+      "image": "/media/hotels/shanda_lodge_dakhla.jpg",
+      "latitude": "25.671000",
+      "longitude": "28.932500",
+      "address": "Ezab El-Qasr, Dakhla Center, New Valley Governorate",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Shanda+Lodge+Dakhla+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.6710,28.9325",
+      "contact_email": "",
+      "phone_number": "+20 92 282 4100",
+      "price_range": "$$$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 48,
+    "fields": {
+      "name": "Sol Y Mar Mut Inn",
+      "description": "Renowned thermal wellness resort built around Dakhla's natural ~43°C iron-and-sulfur Mut hot springs, offering shaded chalets, therapeutic soaking pools, and palm-grove dining in the heart of Mut.",
+      "image": "/media/hotels/sol_y_mar_mut_inn.jpg",
+      "latitude": "25.475500",
+      "longitude": "28.984500",
+      "address": "Gamal Abdel Nasser St., Mut, Dakhla Center, New Valley",
+      "stars": 4,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Sol+Y+Mar+Mut+Inn+Dakhla+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.4755,28.9845",
+      "contact_email": "",
+      "phone_number": "+20 92 282 1950",
+      "price_range": "$$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 49,
+    "fields": {
+      "name": "Sosal Eco-Lodge (Sosal House)",
+      "description": "Intimate boutique mud-brick eco-lodge in peaceful El Rashdah Village, Dakhla, crafted with local earthen architecture, organic oasis meals, and quiet rooftop stargazing overlooking date palm groves.",
+      "image": "/media/hotels/sosal_eco_lodge.jpg",
+      "latitude": "25.581500",
+      "longitude": "28.947000",
+      "address": "El Rashdah Village, Dakhla Center, New Valley Governorate",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Sosal+Eco+Lodge+Dakhla+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.5815,28.9470",
+      "contact_email": "",
+      "phone_number": "+20 100 282 6310",
+      "price_range": "$$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 50,
+    "fields": {
+      "name": "Bedouin Camp Dakhla",
+      "description": "Warm family-run Bedouin eco-camp in El Dohous along the Mut–Al-Qasr road, offering cozy desert tents, earthen bungalows, campfire dinners, and authentic local desert excursions.",
+      "image": "/media/hotels/bedouin_camp_dakhla.jpg",
+      "latitude": "25.554000",
+      "longitude": "28.958000",
+      "address": "El Dohous, Mut–Al-Qasr Rd., Dakhla Center, New Valley",
+      "stars": 2,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Bedouin+Camp+Dakhla+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.5540,28.9580",
+      "contact_email": "",
+      "phone_number": "+20 100 282 7420",
+      "price_range": "$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 51,
+    "fields": {
+      "name": "Waha Safari Hotel & White Desert Eco-Camps",
+      "description": "3-star safari lodge and desert glamping operator in Qasr El-Farafra specializing in licensed White Desert National Park overnight camps, Crystal Mountain excursions, and dark-sky astronomy.",
+      "image": "/media/hotels/waha_safari_farafra.jpg",
+      "latitude": "27.061000",
+      "longitude": "27.970000",
+      "address": "Qasr El-Farafra, Farafra Center, New Valley Governorate",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Waha+Safari+Hotel+Farafra+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=27.0610,27.9700",
+      "contact_email": "",
+      "phone_number": "+20 92 251 0340",
+      "price_range": "$$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 52,
+    "fields": {
+      "name": "Amira Baris Tourist Resort",
+      "description": "Welcoming oasis resort and rest house in Baris Center serving travelers exploring Hassan Fathy's New Baris Village, Temple of Dush, Ain Manawir, and the historic Darb El-Arba'in gateway.",
+      "image": "/media/hotels/amira_baris_resort.jpg",
+      "latitude": "24.657000",
+      "longitude": "30.597000",
+      "address": "Kharga–Baris Rd., Baris Center, New Valley Governorate",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Baris+Oasis+New+Valley+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=24.6570,30.5970",
+      "contact_email": "",
+      "phone_number": "+20 92 271 0280",
+      "price_range": "$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 53,
+    "fields": {
+      "name": "Balat Heritage Mud-Brick Guesthouses",
+      "description": "Community-hosted cultural homestays in historic Balat and Bashendi villages offering restored mud-brick courtyards, home-cooked oasis meals, and direct immersion with local pottery and kilim artisans.",
+      "image": "/media/hotels/balat_heritage_guesthouse.jpg",
+      "latitude": "25.568500",
+      "longitude": "29.270000",
+      "address": "Balat & Bashendi Villages, Balat Center, New Valley",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=Balat+Dakhla+New+Valley+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.5685,29.2700",
+      "contact_email": "",
+      "phone_number": "+20 100 275 4190",
+      "price_range": "$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "hospitality.hotel",
+    "pk": 54,
+    "fields": {
+      "name": "El Kharga Oasis Hotel",
+      "description": "Central, budget-friendly hotel in downtown Kharga popular with archaeological researchers, eco-backpackers, and business visitors seeking easy access to New Valley Museum and Kharga's temples.",
+      "image": "/media/hotels/el_kharga_oasis_hotel.jpg",
+      "latitude": "25.448900",
+      "longitude": "30.540000",
+      "address": "Downtown Kharga, Kharga Center, New Valley Governorate",
+      "stars": 3,
+      "booking_url": "https://www.booking.com/searchresults.html?ss=El+Kharga+Oasis+Hotel+Egypt",
+      "google_map_url": "https://www.google.com/maps/search/?api=1&query=25.4489,30.5400",
+      "contact_email": "",
+      "phone_number": "+20 92 292 2450",
+      "price_range": "$",
+      "created_at": "2026-12-05T12:00:00.000Z",
+      "updated_at": "2026-12-05T16:30:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 24,
+    "fields": {
+      "name": "Organic Medjool Dates (1kg)",
+      "description": "Premium dates from the oasis farms",
+      "price": "240.00",
+      "image": "/media/products/medjool_dates.jpg",
+      "seller_name": "Kharga Farm Co-op",
+      "seller_contact": "+20 100 245 8101",
+      "created_at": "2026-01-25T21:20:49.179Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 25,
+    "fields": {
+      "name": "Handwoven Palm Basket",
+      "description": "Traditional palm leaf basket by local artisans",
+      "price": "320.00",
+      "image": "/media/products/palm_basket.jpg",
+      "seller_name": "Dakhla Crafts",
+      "seller_contact": "+20 100 245 8102",
+      "created_at": "2026-01-25T21:20:49.194Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 26,
+    "fields": {
+      "name": "Desert Honey (500g)",
+      "description": "Pure wildflower honey from desert blooms",
+      "price": "380.00",
+      "image": "/media/products/desert_honey.jpg",
+      "seller_name": "Oasis Apiary",
+      "seller_contact": "+20 100 245 8103",
+      "created_at": "2026-01-25T21:20:49.209Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 27,
+    "fields": {
+      "name": "Dakhla / Mut Oasis Pottery Set",
+      "description": "Hand-painted oasis ceramic plates and bowls wheel-thrown by master potters in Mut, Dakhla Center.",
+      "price": "550.00",
+      "image": "/media/products/dakhla_pottery_set.jpg",
+      "seller_name": "Mut Pottery Workshop (Dakhla)",
+      "seller_contact": "+20 100 245 8104",
+      "created_at": "2026-01-25T21:20:49.217Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 28,
+    "fields": {
+      "name": "Embroidered Bedouin Scarf",
+      "description": "Colorful traditional scarf with authentic patterns",
+      "price": "450.00",
+      "image": "/media/products/bedouin_scarf.jpg",
+      "seller_name": "Desert Textiles",
+      "seller_contact": "+20 100 245 8105",
+      "created_at": "2026-01-25T21:20:49.225Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 29,
+    "fields": {
+      "name": "New Valley Royal Medjool Dates Box (1 kg)",
+      "description": "Premium 1 kg gift box of hand-selected Kharga Royal Medjool dates, chocolate-dipped dates, and natural date syrup direct from the New Valley Dates Complex cooperative.",
+      "price": "290.00",
+      "image": "/media/products/royal_dates_box.jpg",
+      "seller_name": "New Valley Dates Complex Co-op",
+      "seller_contact": "+20 100 245 8106",
+      "created_at": "2026-01-25T21:51:32.489Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 30,
+    "fields": {
+      "name": "New Valley Natural Silk Scarf — Oasis Silk Project",
+      "description": "Pure hand-reeled natural silk scarf produced through the governorate's flagship 250-feddan solar-irrigated mulberry and sericulture initiative empowering New Valley women and youth artisans (SDG 8).",
+      "price": "1150.00",
+      "image": "/media/products/oasis_silk_scarf.jpg",
+      "seller_name": "New Valley Natural Silk Center (Kharga/Dakhla)",
+      "seller_contact": "+20 100 245 8107",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 31,
+    "fields": {
+      "name": "Bashendi Handwoven Wool & Silk Kilim Rug (120×180 cm)",
+      "description": "Authentic folkloric oasis kilim rug handwoven on wooden looms in Bashendi village (Balat Center) using natural wool and silk motifs—internationally exhibited in Paris and Rome.",
+      "price": "2200.00",
+      "image": "/media/products/bashendi_kilim_rug.jpg",
+      "seller_name": "Bashendi Community Development Co-op (Balat)",
+      "seller_contact": "+20 100 245 8108",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 32,
+    "fields": {
+      "name": "Saidi Stuffed Dates & Pure Date Molasses Gift Box (1 kg + 500 g)",
+      "description": "Signature New Valley Saidi dates stuffed with roasted almonds alongside pure slow-simmered Dibs date molasses—100% additive-free harvest from Kharga and Dakhla cooperatives.",
+      "price": "360.00",
+      "image": "/media/products/dates.jpg",
+      "seller_name": "Kharga & Dakhla Date Growers Co-op",
+      "seller_contact": "+20 100 245 8109",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 33,
+    "fields": {
+      "name": "Cold-Pressed Oasis Extra-Virgin Olive Oil (750 ml)",
+      "description": "Single-origin, first cold-pressed extra-virgin olive oil harvested from sun-drenched organic groves in Farafra and Dakhla oases with low acidity and rich desert aroma.",
+      "price": "480.00",
+      "image": "/media/products/oasis_olive_oil.jpg",
+      "seller_name": "Farafra & Dakhla Organic Groves",
+      "seller_contact": "+20 100 245 8110",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 34,
+    "fields": {
+      "name": "Al-Qasr & Balat Unglazed Red-Clay Tagine & Pitcher (Al-Fakhoura)",
+      "description": "Traditional wheel-thrown unglazed cooking tagine and cooling water pitcher (Qolla) crafted from iron-rich oasis Tafta clay at the historic Al-Fakhoura kilns of Al-Qasr and Balat.",
+      "price": "420.00",
+      "image": "/media/products/al_qasr_clay_tagine.jpg",
+      "seller_name": "Al-Qasr Al-Fakhoura Potters (Dakhla/Balat)",
+      "seller_contact": "+20 100 245 8111",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 35,
+    "fields": {
+      "name": "Palm-Frond & Arjoon Arabesque Serving Tray / Lantern",
+      "description": "Handcrafted eco-design Arabesque serving tray and lantern made from upcycled palm fronds (Jareed) and date-stalk Arjoon from New Valley's 5+ million palm trees (SDG 8 & SDG 12).",
+      "price": "540.00",
+      "image": "/media/products/palm_arabesque_lantern.jpg",
+      "seller_name": "New Valley Environmental Handicrafts Center",
+      "seller_contact": "+20 100 245 8112",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 36,
+    "fields": {
+      "name": "Oasis Medicinal & Aromatic Herbs Trio (4×100 g: Mint, Halfa Bar, Hibiscus, Moringa)",
+      "description": "Sun-dried organic desert herbal wellness pack featuring fragrant Oasis Mint, traditional Halfa Bar, ruby Karkadeh hibiscus, and nutrient-rich Baris Moringa leaves.",
+      "price": "260.00",
+      "image": "/media/products/oasis_medicinal_herbs.jpg",
+      "seller_name": "Baris & Kharga Botanical Growers",
+      "seller_contact": "+20 100 245 8113",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
+  },
+  {
+    "model": "marketplace.product",
+    "pk": 37,
+    "fields": {
+      "name": "Cold-Pressed New Valley Jojoba Oil — Desert Green Gold (100 ml)",
+      "description": "100% pure organic cold-pressed jojoba oil ('Desert Green Gold') cultivated in Baris and Kharga's sustainable water-efficient desert farms for natural skincare and hair nourishment.",
+      "price": "390.00",
+      "image": "/media/products/new_valley_jojoba_oil.jpg",
+      "seller_name": "Baris Green Gold Agro-Coop",
+      "seller_contact": "+20 100 245 8114",
+      "created_at": "2026-12-05T12:00:00.000Z"
+    }
   }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 75,
-  "fields": {
-    "name": "Temple of Hibis",
-    "description": "The most important temple in the oasis, representing the Saite and Persian periods (26th & 27th Dynasties). Contains reliefs of Darius I. Located 2-3 km north of Kharga. Unique preservation state.",
-    "image": "/media/locations/hibis_temple.jpg",
-    "latitude": "25.476400",
-    "longitude": "30.556200",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.827Z",
-    "updated_at": "2026-01-26T03:16:33.814Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "10.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 76,
-  "fields": {
-    "name": "Al-Qasr Islamic Village",
-    "description": "A living medieval village with narrow alleys, mud-brick houses, and historic mosques. Experience traditional Egyptian desert life frozen in time.",
-    "image": "/media/locations/dakhla_village.jpg",
-    "latitude": "25.698300",
-    "longitude": "28.887200",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.836Z",
-    "updated_at": "2026-01-26T03:16:33.851Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 120,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 77,
-  "fields": {
-    "name": "Farafra Oasis",
-    "description": "The smallest and most isolated oasis in the Western Desert. Known for its hot springs, palm groves, and as the gateway to the White Desert.",
-    "image": "https://jakadatoursegypt.com/wp-content/uploads/2020/12/Farafra-Oasis-Egypt.jpg",
-    "latitude": "27.060200",
-    "longitude": "27.971500",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.844Z",
-    "updated_at": "2026-01-26T00:42:45.952Z",
-    "attraction_type": "natural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 78,
-  "fields": {
-    "name": "Crystal Mountain",
-    "description": "A spectacular rock formation covered in quartz crystals that sparkle under the desert sun. Located between Bahareya and Farafra oases.",
-    "image": "https://media-cdn.tripadvisor.com/media/photo-s/19/fe/9e/56/108-title-crystal-20mountain.jpg",
-    "latitude": "27.266000",
-    "longitude": "28.232000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.851Z",
-    "updated_at": "2026-01-26T03:16:33.887Z",
-    "attraction_type": "natural",
-    "visit_duration_minutes": 60,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 79,
-  "fields": {
-    "name": "Dakhla Oasis",
-    "description": "Famous for its medieval mud-brick villages, hot springs, and ancient tombs. A perfect blend of history and nature.",
-    "image": "/media/locations/dakhla_village.jpg",
-    "latitude": "25.500000",
-    "longitude": "29.000000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.861Z",
-    "updated_at": "2026-01-26T00:42:45.936Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 240,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 80,
-  "fields": {
-    "name": "Necropolis of Al-Bagawat",
-    "description": "One of the oldest Christian cemeteries in the world, dating back to the 3rd-7th centuries AD. Features beautifully decorated mud-brick chapels.",
-    "image": "https://www.etltravel.com/wp-content/uploads/2021/08/el-bagawat-necropolis-kharga-oasis-00.jpg",
-    "latitude": "25.485700",
-    "longitude": "30.555000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.870Z",
-    "updated_at": "2026-01-28T02:10:11.963Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 75,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "8.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 81,
-  "fields": {
-    "name": "Kharga Oasis",
-    "description": "The largest and most developed of the Western Desert oases. Home to ancient fortresses, roman temples, and modern amenities.",
-    "image": "/media/locations/hibis.jpg",
-    "latitude": "25.439000",
-    "longitude": "30.558600",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.884Z",
-    "updated_at": "2026-01-28T02:22:59.860Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 180,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 82,
-  "fields": {
-    "name": "Mut Village",
-    "description": "The capital of Dakhla Oasis, known for its ethnographic museum, traditional crafts, and friendly locals.",
-    "image": "/media/locations/dakhla_village.jpg",
-    "latitude": "25.493600",
-    "longitude": "28.969900",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.897Z",
-    "updated_at": "2026-01-26T00:42:45.967Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 120,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 83,
-  "fields": {
-    "name": "Bir Sahara Desert Spring",
-    "description": "A natural hot spring in the middle of the desert providing a unique bathing experience surrounded by sand dunes.",
-    "image": "https://siwawi.com/media/catalog/bir-wahid-hot-spring/635755308002650045.jpg",
-    "latitude": "27.200000",
-    "longitude": "27.800000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.911Z",
-    "updated_at": "2026-01-26T03:16:33.901Z",
-    "attraction_type": "natural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "3.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 85,
-  "fields": {
-    "name": "Qasr El-Labeka",
-    "description": "Ancient Roman fortress ruins offering panoramic views of the surrounding oasis. A photographer's paradise at sunset.",
-    "image": "/media/locations/nadora_fortress.jpg",
-    "latitude": "25.564000",
-    "longitude": "30.575000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.935Z",
-    "updated_at": "2026-01-28T02:13:28.613Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 45,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "5.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 86,
-  "fields": {
-    "name": "Muzawaka Tombs",
-    "description": "Roman-era tombs with exceptionally well-preserved colorful paintings depicting ancient Egyptian mythology.",
-    "image": "https://www.etltravel.com/wp-content/uploads/2015/01/al-muzawaka-tombs-5-1.jpg",
-    "latitude": "25.659000",
-    "longitude": "28.811000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.944Z",
-    "updated_at": "2026-01-26T03:16:33.859Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 60,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "6.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 87,
-  "fields": {
-    "name": "Black Desert",
-    "description": "A unique landscape covered in black volcanic rocks contrasting sharply with golden sand. Perfect for off-road adventures.",
-    "image": "https://whitedesertegypttours.com/wp-content/uploads/2025/11/Black-Desert-4.png",
-    "latitude": "28.025000",
-    "longitude": "28.700000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.952Z",
-    "updated_at": "2026-01-26T03:16:33.884Z",
-    "attraction_type": "natural",
-    "visit_duration_minutes": 120,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 88,
-  "fields": {
-    "name": "Balat Village",
-    "description": "An ancient Islamic village with winding streets, traditional architecture, and authentic local pottery workshops.",
-    "image": "https://img.youm7.com/ArticleImgs/2018/3/21/634459-%D9%82%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B7.jpg",
-    "latitude": "25.568300",
-    "longitude": "29.270500",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.960Z",
-    "updated_at": "2026-01-26T03:16:33.863Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 89,
-  "fields": {
-    "name": "Date Palm Farms",
-    "description": "Experience traditional agriculture and taste the world-famous New Valley dates fresh from the tree.",
-    "image": "/media/locations/date_farm.jpg",
-    "latitude": "25.700000",
-    "longitude": "28.900000",
-    "address": "New Valley Governorate, Egypt",
-    "created_at": "2026-01-25T21:20:48.967Z",
-    "updated_at": "2026-02-17T18:40:29.448Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 60,
-    "opening_time": "08:00:00",
-    "closing_time": "18:00:00",
-    "ticket_price": "2.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 90,
-  "fields": {
-    "name": "Qasr Al-Ghuwayta",
-    "description": "A fortress temple from the 27th Dynasty dedicated to the Theban Triad. Located atop a hill, offering great views. 21 km south of Kharga. Contains reliefs of Ptolemy III & IV.",
-    "image": "/media/locations/qasr_ghuwayta.jpg",
-    "latitude": "25.323500",
-    "longitude": "30.552800",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.156Z",
-    "updated_at": "2026-01-26T03:16:33.836Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 91,
-  "fields": {
-    "name": "Qasr Al-Zayan",
-    "description": "Roman temple built under Emperor Antoninus Pius, dedicated to Amun-Hibis. Located south of Ghuwayta. Important stop on the southern route.",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmkR5tEFR5U8b1bNkKtMa27Gi4vYQEPIMGFQ&s",
-    "latitude": "25.228100",
-    "longitude": "30.563000",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.167Z",
-    "updated_at": "2026-01-26T03:16:33.839Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 92,
-  "fields": {
-    "name": "Al-Nadora Fortress",
-    "description": "Strategic lookout point used in Mamluk and Ottoman eras. Best panoramic view of Kharga. 1 km from the city. Ideal for sunset photography.",
-    "image": "/media/locations/nadora_fortress.jpg",
-    "latitude": "25.454200",
-    "longitude": "30.557400",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.180Z",
-    "updated_at": "2026-01-26T03:16:33.828Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 94,
-  "fields": {
-    "name": "Deir Mustafa Kashef",
-    "description": "Originally a Roman fortress turned into a Coptic monastery. Known for massive structures and vaulted ceilings. Near Al-Bagawat.",
-    "image": "/media/locations/mustafa_kashef.jpg",
-    "latitude": "25.487800",
-    "longitude": "30.554200",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.210Z",
-    "updated_at": "2026-01-26T00:42:45.948Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 95,
-  "fields": {
-    "name": "New Valley Museum",
-    "description": "Houses artifacts from Prehistoric to Islamic eras. Ideal starting point for tours. Located inside Kharga city.",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGxr-AblL8856_YJ3GXk3zZbTc2_UOLvJZbg&s",
-    "latitude": "25.438500",
-    "longitude": "30.554000",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.223Z",
-    "updated_at": "2026-01-26T03:16:33.832Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 96,
-  "fields": {
-    "name": "Deir El-Hagar",
-    "description": "Roman temple (1st Century AD) dedicated to the Theban Triad. Features reliefs of Nero and Vespasian.",
-    "image": "/media/locations/hibis_temple.jpg",
-    "latitude": "25.664400",
-    "longitude": "28.814700",
-    "address": "Dakhla Oasis, New Valley Governorate",
-    "created_at": "2026-01-25T21:51:32.393Z",
-    "updated_at": "2026-01-26T00:42:45.944Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 97,
-  "fields": {
-    "name": "Mut Hot Springs (Bir 3)",
-    "description": "Sulfuric therapeutic wells with temperatures up to 43°C.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/03/a7/a5/ca/sol-y-mar-mut-iii.jpg?w=600&h=400&s=1",
-    "latitude": "25.475000",
-    "longitude": "28.985000",
-    "address": "Dakhla Oasis",
-    "created_at": "2026-01-25T21:51:32.424Z",
-    "updated_at": "2026-01-26T03:16:33.872Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 98,
-  "fields": {
-    "name": "Bir Sitta",
-    "description": "Sulfuric hot spring 6km west of Farafra. Popular for relaxation.",
-    "image": "/media/locations/hot_spring.jpg",
-    "latitude": "27.091000",
-    "longitude": "27.962000",
-    "address": "Farafra Oasis",
-    "created_at": "2026-01-25T21:51:32.459Z",
-    "updated_at": "2026-01-26T03:16:33.897Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 99,
-  "fields": {
-    "name": "Temple of Dush",
-    "description": "Roman temple and fortress (Kysis) controlling caravan routes. Dedicated to Serapis.",
-    "image": "/media/locations/temple_of_dush.jpg",
-    "latitude": "24.575600",
-    "longitude": "30.697500",
-    "address": "Baris Oasis",
-    "created_at": "2026-01-25T21:51:32.480Z",
-    "updated_at": "2026-01-26T03:16:33.843Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 90,
-    "opening_time": "08:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 100,
-  "fields": {
-    "name": "Badr Museum",
-    "description": "Mud-brick museum by local artist Badr Abdel Moghny depicting oasis life.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/28/4d/14/badr-s-museum.jpg?w=2000&h=-1&s=1",
-    "latitude": "27.061500",
-    "longitude": "27.971200",
-    "address": "Farafra Oasis",
-    "created_at": "2026-01-25T22:03:33.466Z",
-    "updated_at": "2026-01-26T03:16:33.894Z",
-    "attraction_type": "cultural",
-    "visit_duration_minutes": 60,
-    "opening_time": "09:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 101,
-  "fields": {
-    "name": "Bashendi Village",
-    "description": "Model village for heritage preservation. Contains a carpet/kilim factory and Roman tombs.",
-    "image": "/media/locations/dakhla_village.jpg",
-    "latitude": "25.594400",
-    "longitude": "29.172200",
-    "address": "Dakhla Oasis",
-    "created_at": "2026-01-25T22:03:33.475Z",
-    "updated_at": "2026-01-26T03:16:33.867Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 60,
-    "opening_time": "09:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.attraction",
-  "pk": 102,
-  "fields": {
-    "name": "Mastaba of Khentika",
-    "description": "Old Kingdom tombs (6th Dynasty) for Oasis governors.",
-    "image": "/media/locations/necropolis.jpg",
-    "latitude": "25.563000",
-    "longitude": "29.266000",
-    "address": "Balat",
-    "created_at": "2026-01-25T22:03:33.483Z",
-    "updated_at": "2026-01-26T03:16:33.876Z",
-    "attraction_type": "historical",
-    "visit_duration_minutes": 60,
-    "opening_time": "09:00:00",
-    "closing_time": "17:00:00",
-    "ticket_price": "0.00"
-  }
-},
-{
-  "model": "tourism.museumartifact",
-  "pk": 1,
-  "fields": {
-    "name": "God Osiris",
-    "description": "\"The god Osiris of ancient Egyptian mythology is described as the King of the living and dead, responsible for judging the dead and welcoming those deemed righteous into the afterlife. He became a powerful symbol of death, resurrection, and immortality.\"\r\nPeriod: Ancient Egypt.\r\nCurrent Location: Minneapolis Institute of Art.",
-    "image": "museum/posters/msedge_PTqY5i10QU.png",
-    "image_url": null,
-    "model_3d_file": "museum/models/god_osiris.glb",
-    "related_attraction": 95,
-    "order": 1,
-    "created_at": "2026-02-17T18:34:18.932Z",
-    "updated_at": "2026-12-05T00:28:56.009Z"
-  }
-},
-{
-  "model": "tourism.museumartifact",
-  "pk": 2,
-  "fields": {
-    "name": "Scarab Statue",
-    "description": "An ancient Egyptian carved Scarab Statue dating to the 3rd–2nd century BC (Ptolemaic Period). Sacred to Khepri, the scarab beetle symbolized the rising sun, eternal renewal, protection, and rebirth. Carved in durable stone, monumental and amuletic scarabs were placed in temples and tombs across Egypt's Western Desert oases to safeguard travelers and commemorate divine cycles of life.\nPeriod: Ptolemaic Period (3rd–2nd Century BC).\nCollection: New Valley Heritage Archive.",
-    "image": "museum/posters/msedge_lFsVqGJTKZ.png",
-    "image_url": null,
-    "model_3d_file": "museum/models/scarab_statue__3rd_or_2nd_century_bc.glb",
-    "related_attraction": 95,
-    "order": 2,
-    "created_at": "2026-02-17T18:35:57.742Z",
-    "updated_at": "2026-12-05T00:28:55.995Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 2,
-  "fields": {
-    "name": "White Desert Chalk Formations",
-    "category": "background",
-    "image_file": "souvenir/assets/white_desert.jpg",
-    "image_url": null,
-    "is_premium": true,
-    "display_order": 1,
-    "created_at": "2026-12-05T00:28:56.144Z",
-    "updated_at": "2026-12-05T00:28:56.144Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 3,
-  "fields": {
-    "name": "Temple of Hibis",
-    "category": "background",
-    "image_file": "souvenir/assets/hibis_temple.jpg",
-    "image_url": null,
-    "is_premium": true,
-    "display_order": 2,
-    "created_at": "2026-12-05T00:28:56.153Z",
-    "updated_at": "2026-12-05T00:28:56.153Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 4,
-  "fields": {
-    "name": "Farafra Oasis Palms",
-    "category": "background",
-    "image_file": "souvenir/assets/farafra_oasis.jpg",
-    "image_url": null,
-    "is_premium": false,
-    "display_order": 3,
-    "created_at": "2026-12-05T00:28:56.162Z",
-    "updated_at": "2026-12-05T00:28:56.162Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 5,
-  "fields": {
-    "name": "Crystal Mountain",
-    "category": "background",
-    "image_file": "souvenir/assets/crystal_mountain.jpg",
-    "image_url": null,
-    "is_premium": false,
-    "display_order": 4,
-    "created_at": "2026-12-05T00:28:56.169Z",
-    "updated_at": "2026-12-05T00:28:56.170Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 6,
-  "fields": {
-    "name": "Al-Qasr Islamic Village",
-    "category": "background",
-    "image_file": "souvenir/assets/dakhla_village.jpg",
-    "image_url": null,
-    "is_premium": false,
-    "display_order": 5,
-    "created_at": "2026-12-05T00:28:56.178Z",
-    "updated_at": "2026-12-05T00:28:56.178Z"
-  }
-},
-{
-  "model": "tourism.souvenirasset",
-  "pk": 7,
-  "fields": {
-    "name": "Black Desert Dunes",
-    "category": "background",
-    "image_file": "souvenir/assets/black_desert.jpg",
-    "image_url": null,
-    "is_premium": false,
-    "display_order": 6,
-    "created_at": "2026-12-05T00:28:56.186Z",
-    "updated_at": "2026-12-05T00:28:56.186Z"
-  }
-},
-{
-  "model": "tourism.teammember",
-  "pk": 1,
-  "fields": {
-    "name": "Kareem Mas3ud",
-    "role": "Electrical and Communication Engineer",
-    "photo": "team_photos/Kareem_Pick_seZnYF2.jpg",
-    "photo_url": null,
-    "profile_url": "https://linktr.ee/Kareem_Mas3ud"
-  }
-},
-{
-  "model": "tourism.teammember",
-  "pk": 5,
-  "fields": {
-    "name": "Amr Mohsen",
-    "role": "Computer Science Engineer",
-    "photo": "team_photos/1729028410725.jpg",
-    "photo_url": null,
-    "profile_url": "https://www.linkedin.com/in/amr-mohsen-676500318/"
-  }
-},
-{
-  "model": "tourism.teammember",
-  "pk": 8,
-  "fields": {
-    "name": "Amr Mas3ud",
-    "role": "Mechatronics Engineer",
-    "photo": "team_photos/amr_mas3ud-20260128-0001_Eq8jIid.jpg",
-    "photo_url": null,
-    "profile_url": "https://www.instagram.com/amr_mas3ud"
-  }
-},
-{
-  "model": "tourism.governorprofile",
-  "pk": 1,
-  "fields": {
-    "name": "الدكتورة / حنان مجدي نور الدين",
-    "title": "محافظ الوادي الجديد",
-    "photo": "governor_photos/governor_FBVihIL.jpg",
-    "welcome_heading": "كلمة السيد المحافظ",
-    "welcome_message": "أعتز بثقة القيادة السياسية التي تمثل تكليفًا ومسؤولية كبيرة لتحمّل أعباء العمل التنفيذي والتنمية على مستوى المحافظة. هذه المرحلة تتطلب مواصلة العمل بجهدٍ وإخلاص لخدمة المواطنين وتحقيق تطلعاتهم. وباعتباري ابنة من أبناء الوادي الجديد، فإن هدفي الأول هو استكمال مسيرة التنمية وتوفير أفضل الخدمات لأهالينا، وتعظيم مواردنا الطبيعية والسياحية، معتمدين على الكفاءات والعمل بروح الفريق الواحد لرفعة محافظتنا العريقة.",
-    "career_highlights": "بيانات عامة:\r\n• محل الميلاد: محافظة الوادي الجديد - مركز الداخلة - قرية بدخلو.\r\n• تاريخ الميلاد: سبتمبر 1988.\r\n\r\nالمؤهلات العلمية:\r\n• بكالوريوس العلوم (تخصص كيمياء ونبات) من جامعة القاهرة.\r\n• ماجستير الهندسة الوراثية والتكنولوجيا الحيوية من جامعة القاهرة.\r\n• ماجستير إدارة الأعمال (MBA) من الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري.\r\n• باحثة دكتوراة في إدارة الأعمال.\r\n• باحثة دكتوراة في القيادة الاستراتيجية والدراسات الإدارية من جامعة ماريوود الأمريكية.\r\n\r\nالتأهيل القيادي والبرامج الدولية:\r\n• خريجة الدفعة الأولى من البرنامج الرئاسي لتأهيل الشباب للقيادة (PLP) التابع لرئاسة الجمهورية.\r\n• خريجة الدفعة الأولى لبرنامج قيادات حكومات المستقبل بكلية محمد بن راشد للإدارة الحكومية.\r\n\r\nالمسيرة المهنية والخبرات:\r\n• عملت كيميائية ومراقبة جودة في عدة مؤسسات صناعية وطبية كبرى.\r\n• عُينت نائباً لمحافظ الوادي الجديد في عام 2018 كأصغر سيدة تشغل هذا المنصب في ذلك الوقت.\r\n• جددت القيادة السياسية الثقة فيها نائباً للمحافظ في عام 2019.\r\n• أدت اليمين الدستورية أمام السيد رئيس الجمهورية في فبراير 2026 لتولي منصب محافظ الوادي الجديد.\r\n• تُعد أول سيدة في تاريخ مصر تتولى منصب \"محافظ\" لإحدى المحافظات الحدودية."
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 39,
-  "fields": {
-    "name": "Hospital",
-    "icon": "",
-    "slug": "hospital",
-    "parent": 48,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 40,
-  "fields": {
-    "name": "Police",
-    "icon": "",
-    "slug": "police",
-    "parent": 49,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 41,
-  "fields": {
-    "name": "Bank",
-    "icon": "",
-    "slug": "bank",
-    "parent": 50,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 42,
-  "fields": {
-    "name": "Restaurant",
-    "icon": "",
-    "slug": "restaurant",
-    "parent": 47,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 43,
-  "fields": {
-    "name": "Transportation",
-    "icon": "",
-    "slug": "transport",
-    "parent": 50,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 44,
-  "fields": {
-    "name": "Gas Station",
-    "icon": "",
-    "slug": "fuel",
-    "parent": 50,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 45,
-  "fields": {
-    "name": "Pharmacy",
-    "icon": "",
-    "slug": "pharmacy",
-    "parent": 48,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 46,
-  "fields": {
-    "name": "Innovation Hub",
-    "icon": "",
-    "slug": "innovation-hub",
-    "parent": 50,
-    "order": 0,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 47,
-  "fields": {
-    "name": "Dining & Restaurants",
-    "icon": "",
-    "slug": "dining-restaurants",
-    "parent": null,
-    "order": 1,
-    "description": "Restaurants, cafés, and food services across the New Valley"
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 48,
-  "fields": {
-    "name": "Medical Infrastructure",
-    "icon": "",
-    "slug": "medical",
-    "parent": null,
-    "order": 2,
-    "description": "Hospitals, clinics, pharmacies, and healthcare services"
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 49,
-  "fields": {
-    "name": "Emergency Services",
-    "icon": "",
-    "slug": "emergency",
-    "parent": null,
-    "order": 3,
-    "description": "Police, fire, ambulance, and emergency hotlines"
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 50,
-  "fields": {
-    "name": "General Services",
-    "icon": "",
-    "slug": "general-services",
-    "parent": null,
-    "order": 4,
-    "description": "Banks, transport, fuel stations, and other essential services"
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 51,
-  "fields": {
-    "name": "Fine Dining",
-    "icon": "",
-    "slug": "fine-dining",
-    "parent": 47,
-    "order": 1,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 52,
-  "fields": {
-    "name": "Fast Food",
-    "icon": "",
-    "slug": "fast-food",
-    "parent": 47,
-    "order": 2,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 53,
-  "fields": {
-    "name": "Local Cuisine",
-    "icon": "",
-    "slug": "local-cuisine",
-    "parent": 47,
-    "order": 3,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 54,
-  "fields": {
-    "name": "Cafés & Bakeries",
-    "icon": "",
-    "slug": "cafes-bakeries",
-    "parent": 47,
-    "order": 4,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 55,
-  "fields": {
-    "name": "Clinics",
-    "icon": "",
-    "slug": "clinics",
-    "parent": 48,
-    "order": 2,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 56,
-  "fields": {
-    "name": "Ambulance",
-    "icon": "",
-    "slug": "ambulance",
-    "parent": 49,
-    "order": 2,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 57,
-  "fields": {
-    "name": "Fire Department",
-    "icon": "",
-    "slug": "fire",
-    "parent": 49,
-    "order": 3,
-    "description": ""
-  }
-},
-{
-  "model": "services.servicecategory",
-  "pk": 58,
-  "fields": {
-    "name": "Post Office",
-    "icon": "",
-    "slug": "post-office",
-    "parent": 50,
-    "order": 5,
-    "description": ""
-  }
-},
-{
-  "model": "services.service",
-  "pk": 51,
-  "fields": {
-    "name": "Kharga General Hospital",
-    "description": "Main central hospital with emergency and surgery units.",
-    "category": 39,
-    "phone_number": "+20 92 792 0011",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.436000",
-    "longitude": "30.551000",
-    "is_emergency": true,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://media.elbalad.news/2024/10/large/1059/9/591.jpeg",
-    "created_at": "2026-01-25T21:20:49.032Z",
-    "updated_at": "2026-01-26T03:16:33.951Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 52,
-  "fields": {
-    "name": "Dakhla Hospital",
-    "description": "Essential service: hospital. Contact: +20 92 782 1234",
-    "category": 39,
-    "phone_number": "+20 92 782 1234",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.495000",
-    "longitude": "28.995000",
-    "is_emergency": true,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.038Z",
-    "updated_at": "2026-01-26T03:16:33.956Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 53,
-  "fields": {
-    "name": "Tourism Police Kharga",
-    "description": "Essential service: police. Contact: 126",
-    "category": 40,
-    "phone_number": "126",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.435000",
-    "longitude": "30.548000",
-    "is_emergency": true,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.043Z",
-    "updated_at": "2026-01-26T03:16:33.979Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 54,
-  "fields": {
-    "name": "Dakhla Police Station",
-    "description": "Essential service: police. Contact: 122",
-    "category": 40,
-    "phone_number": "122",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.489000",
-    "longitude": "28.972000",
-    "is_emergency": true,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.071Z",
-    "updated_at": "2026-01-26T03:16:33.973Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 55,
-  "fields": {
-    "name": "National Bank of Egypt - Kharga",
-    "description": "Essential service: bank. Contact: +20 92 792 3456",
-    "category": 41,
-    "phone_number": "+20 92 792 3456",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.442000",
-    "longitude": "30.555000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.076Z",
-    "updated_at": "2026-01-25T21:20:49.076Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 56,
-  "fields": {
-    "name": "Banque Misr - Dakhla",
-    "description": "Essential service: bank. Contact: +20 92 782 5678",
-    "category": 41,
-    "phone_number": "+20 92 782 5678",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.490000",
-    "longitude": "28.975000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://waya.media/wp-content/uploads/sites/3/2024/06/website-39.jpeg",
-    "created_at": "2026-01-25T21:20:49.087Z",
-    "updated_at": "2026-01-26T03:16:33.963Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 57,
-  "fields": {
-    "name": "Oasis Bedouin Restaurant",
-    "description": "Essential service: restaurant. Contact: +20 100 123 4567",
-    "category": 42,
-    "phone_number": "+20 100 123 4567",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.438000",
-    "longitude": "30.560000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.095Z",
-    "updated_at": "2026-01-25T21:20:49.095Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 58,
-  "fields": {
-    "name": "Desert Rose Café",
-    "description": "Essential service: restaurant. Contact: +20 100 234 5678",
-    "category": 42,
-    "phone_number": "+20 100 234 5678",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.495000",
-    "longitude": "28.973000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.108Z",
-    "updated_at": "2026-01-25T21:20:49.108Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 59,
-  "fields": {
-    "name": "Kharga Bus Station",
-    "description": "Essential service: transport. Contact: +20 92 792 7890",
-    "category": 43,
-    "phone_number": "+20 92 792 7890",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "25.446500",
-    "longitude": "30.548000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.108Z",
-    "updated_at": "2026-01-26T03:16:33.945Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 60,
-  "fields": {
-    "name": "Farafra Gas Station",
-    "description": "Essential service: fuel. Contact: +20 100 345 6789",
-    "category": 44,
-    "phone_number": "+20 100 345 6789",
-    "website": "",
-    "email": "",
-    "address": "New Valley, Egypt",
-    "latitude": "27.062000",
-    "longitude": "27.973000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T21:20:49.132Z",
-    "updated_at": "2026-01-26T03:16:33.968Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 61,
-  "fields": {
-    "name": "Wimpy El Basatin",
-    "description": "Historic restaurant (est. 1995) offering grills and oriental food. Social landmark.",
-    "category": 42,
-    "phone_number": "N/A",
-    "website": "",
-    "email": "",
-    "address": "El Basatin Square",
-    "latitude": "25.440500",
-    "longitude": "30.551000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgtVpRsIqbOXLx4ofaAbPdJ0JNgG5M_71Mvg&s",
-    "created_at": "2026-01-25T21:51:32.306Z",
-    "updated_at": "2026-01-26T03:16:33.989Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 62,
-  "fields": {
-    "name": "Astakoza",
-    "description": "Specialized in Red Sea fish and seafood.",
-    "category": 42,
-    "phone_number": "N/A",
-    "website": "",
-    "email": "",
-    "address": "Gamal Abdel Nasser St.",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjbXTLtJgtTEJZRt0csd6K6n3Qz5_M9ePiNN9_08wfETUqXMT-xnR01Bp2QW6I7xxZKMYmHUA1PtoPBpfNsEK0xCu4FwCgElL7y6GXmEyrrz-8Upfeq18KIf7Z9VNWC4LEEKgOPIOUiIk6G/s16000-rw/%25D9%2585%25D8%25B7%25D8%25B9%25D9%2585-%25D8%25A7%25D8%25B3%25D8%25AA%25D8%25A7%25D9%2583%25D9%2588%25D8%25B2%25D8%25A7.jpg",
-    "created_at": "2026-01-25T21:51:32.335Z",
-    "updated_at": "2026-01-26T00:42:46.022Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 63,
-  "fields": {
-    "name": "National Bank of Egypt (NBE)",
-    "description": "Main branch with ATMs.",
-    "category": 41,
-    "phone_number": "N/A",
-    "website": "",
-    "email": "",
-    "address": "Kharga-Asyut Rd.",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://blogs.realestate.gov.eg/wp-content/uploads/2024/10/The-National-Bank-of-Egypt4.jpg",
-    "created_at": "2026-01-25T21:51:32.362Z",
-    "updated_at": "2026-01-26T00:42:46.031Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 64,
-  "fields": {
-    "name": "Al-Sayyad Restaurant",
-    "description": "Take-away sandwiches (Shawerma, Burger). Popular with students.",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Next to Faculty of Education",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.351Z",
-    "updated_at": "2026-01-25T22:03:33.351Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 65,
-  "fields": {
-    "name": "Bondoka (Crepiano)",
-    "description": "Popular chain for Koshary, Crepes, and Pastries. Very economic.",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Kharga Oasis",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://s3-eu-west-1.amazonaws.com/elmenusv5-stg/Normal/b02386f9-d7a8-4d7d-ad6a-2eef92544d1e.jpg",
-    "created_at": "2026-01-25T22:03:33.359Z",
-    "updated_at": "2026-01-26T00:42:46.026Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 66,
-  "fields": {
-    "name": "Pizza Ibn Al-Balad",
-    "description": "Specializes in Pizza and Pies (Feteer).",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "El Shoala Square",
-    "latitude": "25.442000",
-    "longitude": "30.553000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.366Z",
-    "updated_at": "2026-01-26T03:16:33.984Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 67,
-  "fields": {
-    "name": "Palm Valley",
-    "description": "Offers a modern dining experience.",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Kharga Oasis",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.374Z",
-    "updated_at": "2026-01-25T22:03:33.374Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 68,
-  "fields": {
-    "name": "Haneen Restaurant",
-    "description": "Traditional Egyptian street food (Foul, Falafel).",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Kharga Oasis",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.381Z",
-    "updated_at": "2026-01-25T22:03:33.382Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 69,
-  "fields": {
-    "name": "Ahmed Hamdy Restaurant",
-    "description": "Famous tourist restaurant in Mut offering grills and vegetables.",
-    "category": 42,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Dakhla Oasis",
-    "latitude": "25.487000",
-    "longitude": "28.970000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoq60wwEKNRuvR_SPEqm6e7Vi6cGc5Zw8osA&s",
-    "created_at": "2026-01-25T22:03:33.395Z",
-    "updated_at": "2026-01-26T03:16:33.995Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 70,
-  "fields": {
-    "name": "Dr. Montaser Awad Pharmacy",
-    "description": "Pharmacy services",
-    "category": 45,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "El Souq St., near Moaz Mosque",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.408Z",
-    "updated_at": "2026-01-25T22:03:33.408Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 71,
-  "fields": {
-    "name": "Orabi Pharmacy",
-    "description": "Pharmacy services",
-    "category": 45,
-    "phone_number": "+20 92 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "El Nabawy El Mohandes St.",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.421Z",
-    "updated_at": "2026-01-25T22:03:33.421Z"
-  }
-},
-{
-  "model": "services.service",
-  "pk": 72,
-  "fields": {
-    "name": "Creativa New Valley",
-    "description": "Innovation hub offering co-working spaces, labs, and entrepreneurship training.",
-    "category": 46,
-    "phone_number": "+20 100 XXX XXXX",
-    "website": "",
-    "email": "",
-    "address": "Kharga Oasis",
-    "latitude": "25.465000",
-    "longitude": "30.550000",
-    "is_emergency": false,
-    "is_24_hours": false,
-    "opening_time": null,
-    "closing_time": null,
-    "image": "",
-    "created_at": "2026-01-25T22:03:33.492Z",
-    "updated_at": "2026-01-26T03:16:34.000Z"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 34,
-  "fields": {
-    "name": "Sol Y Mar Pioneers Hotel",
-    "description": "4-star accommodation with authentic desert hospitality and modern amenities.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/39/43/0c/solymar-pioneers.jpg?w=1400&h=-1&s=1",
-    "latitude": "25.462100",
-    "longitude": "30.548500",
-    "address": "New Valley, Egypt",
-    "created_at": "2026-01-25T21:20:49.142Z",
-    "updated_at": "2026-01-28T03:10:09.141Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Sol+Y+Mar+Pioneers+Kharga+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/aKcUrRySvUgnnJSY6",
-    "contact_email": "",
-    "phone_number": "+20 92 292 7982",
-    "price_range": "$$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 35,
-  "fields": {
-    "name": "Qasr El-Bagawat Hotel",
-    "description": "3-star accommodation with authentic desert hospitality and modern amenities.",
-    "image": "https://media-cdn.tripadvisor.com/media/photo-s/0f/5f/f5/fd/reception-entrance-11.jpg",
-    "latitude": "25.482000",
-    "longitude": "30.541000",
-    "address": "New Valley, Egypt",
-    "created_at": "2026-01-25T21:20:49.148Z",
-    "updated_at": "2026-01-28T03:10:55.024Z",
-    "stars": 3,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Qasr+El+Bagawat+Kharga+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/NGzHs6q1P3VWn3aw9",
-    "contact_email": "",
-    "phone_number": "+20 92 292 6140",
-    "price_range": "$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 36,
-  "fields": {
-    "name": "Badawiya Hotel Farafra",
-    "description": "3-star accommodation with authentic desert hospitality and modern amenities.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-s/03/12/f3/c3/el-badawiya-hotel.jpg?w=600&h=-1&s=1",
-    "latitude": "27.059000",
-    "longitude": "27.968000",
-    "address": "New Valley, Egypt",
-    "created_at": "2026-01-25T21:20:49.153Z",
-    "updated_at": "2026-01-28T03:10:12.979Z",
-    "stars": 3,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Badawiya+Hotel+Farafra+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/MPr838JB8XMiSCKv8",
-    "contact_email": "",
-    "phone_number": "+20 92 251 0060",
-    "price_range": "$$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 37,
-  "fields": {
-    "name": "Desert Lodge Dakhla",
-    "description": "4-star accommodation with authentic desert hospitality and modern amenities.",
-    "image": "https://desertlodge.net/wp-content/uploads/2024/01/Hotel-1.jpg",
-    "latitude": "25.692000",
-    "longitude": "28.895000",
-    "address": "New Valley, Egypt",
-    "created_at": "2026-01-25T21:20:49.158Z",
-    "updated_at": "2026-01-28T03:09:08.516Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Desert+Lodge+Dakhla+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/3P2WMYBrExM3VgTh8",
-    "contact_email": "",
-    "phone_number": "+20 92 282 1500",
-    "price_range": "$$$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 38,
-  "fields": {
-    "name": "Al Tarfa Desert Sanctuary",
-    "description": "5-star accommodation with authentic desert hospitality and modern amenities.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/06/96/dc/0b/al-tarfa-desert-sanctuary.jpg?w=800&h=-1&s=1",
-    "latitude": "25.610000",
-    "longitude": "28.930000",
-    "address": "New Valley, Egypt",
-    "created_at": "2026-01-25T21:20:49.162Z",
-    "updated_at": "2026-01-28T03:07:19.464Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Al+Tarfa+Desert+Sanctuary+Dakhla+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/cE5iG4wsRwFChJmK9",
-    "contact_email": "",
-    "phone_number": "+20 92 282 8800",
-    "price_range": "$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 40,
-  "fields": {
-    "name": "Badr Hotel & Resort",
-    "description": "4-star",
-    "image": "/media/hotels/luxury_hotel.jpg",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.240Z",
-    "updated_at": "2026-01-28T03:08:47.582Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Badr+Hotel+Farafra+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/2gPh8Fpy9yHQMVUD6",
-    "contact_email": "",
-    "phone_number": "+20 92 251 0120",
-    "price_range": "$$$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 41,
-  "fields": {
-    "name": "Pyramid’s secret resort",
-    "description": "56 Rooms",
-    "image": "/media/hotels/boutique_hotel.jpg",
-    "latitude": "25.440000",
-    "longitude": "30.550000",
-    "address": "Kharga Oasis",
-    "created_at": "2026-01-25T21:51:32.267Z",
-    "updated_at": "2026-01-30T03:34:52.059Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Kharga+Oasis+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/s4abSJEJdSgrXVvG7",
-    "contact_email": "",
-    "phone_number": "+20 92 292 1524",
-    "price_range": "$"
-  }
-},
-{
-  "model": "hospitality.hotel",
-  "pk": 46,
-  "fields": {
-    "name": "Rahala Safari Hotel",
-    "description": "Comfortable stay for safari travelers.",
-    "image": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/67/56/40/zimmer.jpg?w=900&h=500&s=1",
-    "latitude": "27.060500",
-    "longitude": "27.972000",
-    "address": "Farafra Oasis",
-    "created_at": "2026-01-25T22:03:33.437Z",
-    "updated_at": "2026-01-28T03:09:25.520Z",
-    "stars": 4,
-    "booking_url": "https://www.booking.com/searchresults.html?ss=Rahala+Safari+Hotel+Farafra+Egypt",
-    "google_map_url": "https://maps.app.goo.gl/biB8hGTzkX7u5Am86",
-    "contact_email": "",
-    "phone_number": "+20 92 251 0490",
-    "price_range": "$$"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 24,
-  "fields": {
-    "name": "Organic Medjool Dates (1kg)",
-    "description": "Premium dates from the oasis farms",
-    "price": "240.00",
-    "image": "https://emoshasorganicfood.com/cdn/shop/products/images-2022-12-13T000412.725_c2d270cd-5a30-49e6-b9ca-785111030987.jpg?v=1677147734",
-    "seller_name": "Kharga Farm Co-op",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:20:49.179Z"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 25,
-  "fields": {
-    "name": "Handwoven Palm Basket",
-    "description": "Traditional palm leaf basket by local artisans",
-    "price": "320.00",
-    "image": "https://cdn11.bigcommerce.com/s-3y1hjx24/images/stencil/1280x1280/products/19751/80105/5__30448.1739224607.JPG?c=2",
-    "seller_name": "Dakhla Crafts",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:20:49.194Z"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 26,
-  "fields": {
-    "name": "Desert Honey (500g)",
-    "description": "Pure wildflower honey from desert blooms",
-    "price": "380.00",
-    "image": "https://ik.imagekit.io/tijarahub/images/detailed/38/TijaraHub_A.png",
-    "seller_name": "Oasis Apiary",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:20:49.209Z"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 27,
-  "fields": {
-    "name": "Siwi Pottery Set",
-    "description": "Hand-painted ceramic plates and bowls",
-    "price": "550.00",
-    "image": "https://rs.wescover.com/c_limit,f_auto,q_auto:eco,w_1000/v1/wescover-imported/dfhntmxs4b71q82nbvqb",
-    "seller_name": "Mut Pottery",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:20:49.217Z"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 28,
-  "fields": {
-    "name": "Embroidered Bedouin Scarf",
-    "description": "Colorful traditional scarf with authentic patterns",
-    "price": "450.00",
-    "image": "https://omarembroidery.com/cdn/shop/products/il_1140xN.2921789417_2k6h.jpg?v=1637518378&width=1024",
-    "seller_name": "Desert Textiles",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:20:49.225Z"
-  }
-},
-{
-  "model": "marketplace.product",
-  "pk": 29,
-  "fields": {
-    "name": "The Date Complex",
-    "description": "Largest date factory (14 acres). Produces raw dates, chocolate dates, and syrup.",
-    "price": "290.00",
-    "image": "https://th-thumbnailer.cdn-si-edu.com/rxGiFcYufzD8w06XVYkaCysv74I=/750x500/filters:focal(1225x1843:1226x1844)/https://tf-cmsv2-smithsonianmag-media.s3.amazonaws.com/filer_public/7c/b2/7cb2e5b3-9461-4c3f-9dec-a7bc21bf225d/novdec2022_k17_dates.jpg",
-    "seller_name": "New Valley Artisans",
-    "seller_contact": "+20 100 XXX XXXX",
-    "created_at": "2026-01-25T21:51:32.489Z"
-  }
-}
 ]

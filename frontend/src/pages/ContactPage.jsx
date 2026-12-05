@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { MapPin, Headphones, Clock, CheckCircle2, AlertTriangle, Send, Loader2 } from 'lucide-react';
 import TeamSection from '../components/TeamSection';
 import { sendContactMessage } from '../services/api';
+import { useLanguage } from '../context/LanguageContext';
 
 const ContactPage = () => {
+    const { t } = useLanguage();
     const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
     const [status, setStatus] = useState('idle'); // idle | sending | sent | error
     const [feedback, setFeedback] = useState('');
@@ -18,15 +21,67 @@ const ContactPage = () => {
         try {
             const res = await sendContactMessage(form);
             setStatus('sent');
-            setFeedback(res.data?.message || 'Thank you! Your message has been received.');
+            setFeedback(
+                res.data?.message ||
+                    t(
+                        'Thank you! Your message has been received.',
+                        'شكراً لتواصلك! تم استلام رسالتك بنجاح.'
+                    )
+            );
             setForm({ name: '', email: '', subject: '', message: '' });
         } catch (err) {
             setStatus('error');
             setFeedback(
-                err?.response?.data?.error || 'Could not send your message right now. Please try again.'
+                err?.response?.data?.error ||
+                    t(
+                        'Could not send your message right now. Please try again.',
+                        'تعذر إرسال رسالتك حالياً. يرجى المحاولة مرة أخرى.'
+                    )
             );
         }
     };
+
+    const infoCards = [
+        {
+            key: 'location',
+            Icon: MapPin,
+            title: t('Governorate Tourism Hub', 'مركز سياحة محافظة الوادي الجديد'),
+            line1: t(
+                'Al-Kharga Oasis, New Valley Governorate, Egypt',
+                'واحة الخارجة، محافظة الوادي الجديد، مصر'
+            ),
+            line2: t(
+                'Gateway to Dakhla, Farafra, Balat, Baris & Gilf Kebir',
+                'بوابة الداخلة والفرافرة وبلاط وباريس ومحمية الجلف الكبير'
+            ),
+        },
+        {
+            key: 'support',
+            Icon: Headphones,
+            title: t('24/7 Visitor & Emergency Assistance', 'مساعدة الزوار والطوارئ على مدار الساعة'),
+            line1: t(
+                'Tourism Police: 126 • Highway Rescue: 01221110000',
+                'شرطة السياحة: 126 • إغاثة الطرق: 01221110000'
+            ),
+            line2: t(
+                'Ambulance: 123 • Police: 122 • Fire: 180',
+                'الإسعاف: 123 • النجدة: 122 • الإطفاء: 180'
+            ),
+        },
+        {
+            key: 'hours',
+            Icon: Clock,
+            title: t('Visitor Information Desk', 'مكتب استعلامات الزوار'),
+            line1: t(
+                'Daily: 08:00 AM – 08:00 PM (EET)',
+                'يومياً: 08:00 صباحاً – 08:00 مساءً (توقيت القاهرة)'
+            ),
+            line2: t(
+                'AI Guide Am Sa3eed available 24/7 in Arabic & English',
+                'المرشد الذكي «عم سعيد» متاح 24/7 بالعربية والإنجليزية'
+            ),
+        },
+    ];
 
     return (
         <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
@@ -42,61 +97,50 @@ const ContactPage = () => {
                                 color: 'var(--accent)',
                             }}
                         >
-                            Get In Touch
+                            {t('Get In Touch', 'تواصل معنا')}
                         </span>
                         <h1 className="text-4xl md:text-5xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>
-                            Contact New Valley Hub
+                            {t('Contact New Valley Hub', 'تواصل مع بوابة الوادي الجديد')}
                         </h1>
                         <p className="text-base" style={{ color: 'var(--text-secondary)' }}>
-                            Have questions about planning your trip, partnering as a local artisan, or feedback on the platform? Send us a message below.
+                            {t(
+                                'Have questions about planning your trip, partnering as a local artisan, or feedback on the platform? Send us a message below.',
+                                'هل لديك استفسار حول تخطيط رحلتك، أو الشراكة كحرفي محلي، أو ملاحظات لتطوير المنصة؟ أرسل لنا رسالتك أدناه.'
+                            )}
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                         {/* Info Column */}
                         <div className="lg:col-span-5 space-y-4">
-                            {[
-                                {
-                                    icon: 'location_on',
-                                    title: 'Governorate Tourism Hub',
-                                    line1: 'Al-Kharga Oasis, New Valley Governorate, Egypt',
-                                    line2: 'Gateway to Dakhla, Farafra, Baris & White Desert',
-                                },
-                                {
-                                    icon: 'support_agent',
-                                    title: '24/7 Visitor & Emergency Assistance',
-                                    line1: 'Tourism Police Hotline: 126',
-                                    line2: 'Ambulance: 123 • Emergency Police: 122',
-                                },
-                                {
-                                    icon: 'schedule',
-                                    title: 'Visitor Information Desk',
-                                    line1: 'Daily: 08:00 AM – 08:00 PM (EET)',
-                                    line2: 'AI Guide Am Sa3eed available 24/7',
-                                },
-                            ].map((card) => (
+                            {infoCards.map((card) => {
+                                const CardIcon = card.Icon;
+                                return (
                                 <div
-                                    key={card.title}
+                                    key={card.key}
                                     className="p-5 rounded-2xl border flex items-start gap-4 shadow-sm"
                                     style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
                                 >
                                     <div
                                         className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
-                                        style={{ backgroundColor: 'var(--bg-secondary)' }}
+                                        style={{ backgroundColor: 'rgba(245, 158, 11, 0.14)', color: 'var(--accent)' }}
                                     >
-                                        <span className="material-symbols-outlined" style={{ color: 'var(--accent)' }}>
-                                            {card.icon}
-                                        </span>
+                                        <CardIcon className="w-5 h-5" />
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-base mb-1" style={{ color: 'var(--text-primary)' }}>
                                             {card.title}
                                         </h3>
-                                        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{card.line1}</p>
-                                        <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>{card.line2}</p>
+                                        <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+                                            {card.line1}
+                                        </p>
+                                        <p className="text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                                            {card.line2}
+                                        </p>
                                     </div>
                                 </div>
-                            ))}
+                                );
+                            })}
                         </div>
 
                         {/* Form Column */}
@@ -105,7 +149,7 @@ const ContactPage = () => {
                             style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
                         >
                             <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--text-primary)' }}>
-                                Send Us a Message
+                                {t('Send Us a Message', 'أرسل لنا رسالة')}
                             </h2>
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -115,7 +159,7 @@ const ContactPage = () => {
                                             className="block text-xs font-bold uppercase tracking-wider mb-1.5"
                                             style={{ color: 'var(--text-secondary)' }}
                                         >
-                                            Full Name
+                                            {t('Full Name', 'الاسم الكامل')}
                                         </label>
                                         <input
                                             id="contact-name"
@@ -123,8 +167,8 @@ const ContactPage = () => {
                                             required
                                             value={form.name}
                                             onChange={handleChange('name')}
-                                            placeholder="Your name"
-                                            className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2"
+                                            placeholder={t('Your name', 'اسمك الكامل')}
+                                            className="w-full px-4 py-2.5 rounded-xl border text-base sm:text-sm focus:outline-none focus:ring-2"
                                             style={{
                                                 backgroundColor: 'var(--bg-secondary)',
                                                 borderColor: 'var(--border-color)',
@@ -138,7 +182,7 @@ const ContactPage = () => {
                                             className="block text-xs font-bold uppercase tracking-wider mb-1.5"
                                             style={{ color: 'var(--text-secondary)' }}
                                         >
-                                            Email Address
+                                            {t('Email Address', 'البريد الإلكتروني')}
                                         </label>
                                         <input
                                             id="contact-email"
@@ -147,7 +191,7 @@ const ContactPage = () => {
                                             value={form.email}
                                             onChange={handleChange('email')}
                                             placeholder="you@example.com"
-                                            className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2"
+                                            className="w-full px-4 py-2.5 rounded-xl border text-base sm:text-sm focus:outline-none focus:ring-2"
                                             style={{
                                                 backgroundColor: 'var(--bg-secondary)',
                                                 borderColor: 'var(--border-color)',
@@ -163,15 +207,18 @@ const ContactPage = () => {
                                         className="block text-xs font-bold uppercase tracking-wider mb-1.5"
                                         style={{ color: 'var(--text-secondary)' }}
                                     >
-                                        Subject
+                                        {t('Subject', 'الموضوع')}
                                     </label>
                                     <input
                                         id="contact-subject"
                                         type="text"
                                         value={form.subject}
                                         onChange={handleChange('subject')}
-                                        placeholder="Trip inquiry, artisan partnership, feedback..."
-                                        className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2"
+                                        placeholder={t(
+                                            'Trip inquiry, artisan partnership, feedback...',
+                                            'استفسار رحلة، شراكة حرفي محلي، مقترحات...'
+                                        )}
+                                        className="w-full px-4 py-2.5 rounded-xl border text-base sm:text-sm focus:outline-none focus:ring-2"
                                         style={{
                                             backgroundColor: 'var(--bg-secondary)',
                                             borderColor: 'var(--border-color)',
@@ -186,17 +233,20 @@ const ContactPage = () => {
                                         className="block text-xs font-bold uppercase tracking-wider mb-1.5"
                                         style={{ color: 'var(--text-secondary)' }}
                                     >
-                                        Message
+                                        {t('Message', 'الرسالة')}
                                     </label>
                                     <textarea
                                         id="contact-message"
                                         rows={4}
                                         required
-                                        minLength={5}
+                                        minLength={10}
                                         value={form.message}
                                         onChange={handleChange('message')}
-                                        placeholder="How can we help you explore the New Valley?"
-                                        className="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 resize-y"
+                                        placeholder={t(
+                                            'How can we help you explore the New Valley? (at least 10 characters)',
+                                            'كيف يمكننا مساعدتك في استكشاف الوادي الجديد؟ (10 أحرف على الأقل)'
+                                        )}
+                                        className="w-full px-4 py-2.5 rounded-xl border text-base sm:text-sm focus:outline-none focus:ring-2 resize-y"
                                         style={{
                                             backgroundColor: 'var(--bg-secondary)',
                                             borderColor: 'var(--border-color)',
@@ -206,13 +256,29 @@ const ContactPage = () => {
                                 </div>
 
                                 {status === 'sent' && (
-                                    <div className="px-4 py-3 rounded-xl border text-sm font-semibold bg-emerald-500/10 border-emerald-500/40 text-emerald-700 dark:text-emerald-300">
-                                        ✓ {feedback}
+                                    <div
+                                        className="px-4 py-3 rounded-xl border text-sm font-semibold flex items-center gap-2"
+                                        style={{
+                                            backgroundColor: 'rgba(245, 158, 11, 0.12)',
+                                            borderColor: 'rgba(245, 158, 11, 0.4)',
+                                            color: 'var(--accent)',
+                                        }}
+                                    >
+                                        <CheckCircle2 className="w-4 h-4 shrink-0" />
+                                        <span>{feedback}</span>
                                     </div>
                                 )}
                                 {status === 'error' && (
-                                    <div className="px-4 py-3 rounded-xl border text-sm font-semibold bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-300">
-                                        ⚠️ {feedback}
+                                    <div
+                                        className="px-4 py-3 rounded-xl border text-sm font-semibold flex items-center gap-2"
+                                        style={{
+                                            backgroundColor: 'var(--error-light)',
+                                            borderColor: 'var(--terracotta-warm)',
+                                            color: 'var(--terracotta-warm)',
+                                        }}
+                                    >
+                                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                                        <span>{feedback}</span>
                                     </div>
                                 )}
 
@@ -222,10 +288,16 @@ const ContactPage = () => {
                                     className="w-full sm:w-auto px-8 py-3 rounded-full font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                                     style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
                                 >
-                                    <span className="material-symbols-outlined text-lg">
-                                        {status === 'sending' ? 'hourglass_top' : 'send'}
+                                    {status === 'sending' ? (
+                                        <Loader2 className="w-4 h-4 animate-spin" />
+                                    ) : (
+                                        <Send className="w-4 h-4" />
+                                    )}
+                                    <span>
+                                        {status === 'sending'
+                                            ? t('Sending...', 'جارٍ الإرسال...')
+                                            : t('Send Message', 'إرسال الرسالة')}
                                     </span>
-                                    <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
                                 </button>
                             </form>
                         </div>

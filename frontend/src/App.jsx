@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
@@ -25,30 +26,33 @@ import Breadcrumbs from './components/Breadcrumbs';
 
 import './index.css';
 
-const NotFoundPage = () => (
-  <div
-    className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 py-20"
-    style={{ backgroundColor: 'var(--bg-primary)' }}
-  >
-    <span className="material-symbols-outlined text-7xl mb-4 opacity-50" style={{ color: 'var(--accent)' }}>
-      explore_off
-    </span>
-    <h1 className="text-display-md mb-3" style={{ color: 'var(--text-primary)' }}>
-      404 — Lost in the Desert
-    </h1>
-    <p className="text-body-lg max-w-md mb-8" style={{ color: 'var(--text-secondary)' }}>
-      The oasis path you are looking for does not exist. Let us guide you back to New Valley Hub.
-    </p>
-    <Link
-      to="/"
-      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-label-sm uppercase tracking-widest font-bold shadow-md hover:opacity-90"
-      style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
+const NotFoundPage = () => {
+  const { t } = useLanguage();
+  return (
+    <div
+      className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 py-20"
+      style={{ backgroundColor: 'var(--bg-primary)' }}
     >
-      <span className="material-symbols-outlined text-[18px]">home</span>
-      Return Home
-    </Link>
-  </div>
-);
+      <span className="material-symbols-outlined text-7xl mb-4 opacity-50" style={{ color: 'var(--accent)' }}>
+        explore_off
+      </span>
+      <h1 className="text-display-md mb-3" style={{ color: 'var(--text-primary)' }}>
+        {t('notFound.title')}
+      </h1>
+      <p className="text-body-lg max-w-md mb-8" style={{ color: 'var(--text-secondary)' }}>
+        {t('notFound.desc')}
+      </p>
+      <Link
+        to="/"
+        className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-label-sm uppercase tracking-widest font-bold shadow-md hover:opacity-90"
+        style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
+      >
+        <span className="material-symbols-outlined text-[18px]">home</span>
+        {t('notFound.cta')}
+      </Link>
+    </div>
+  );
+};
 
 const AppLayout = () => {
   const location = useLocation();
@@ -91,11 +95,13 @@ const AppLayout = () => {
 function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <Router>
-          <AppLayout />
-        </Router>
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <Router>
+            <AppLayout />
+          </Router>
+        </AuthProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

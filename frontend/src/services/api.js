@@ -13,6 +13,7 @@ export const resolveMediaUrl = (url) => {
 
 const api = axios.create({
     baseURL: `${BASE}/api/`,
+    timeout: 15000,
     headers: { 'Content-Type': 'application/json' },
 });
 
@@ -63,7 +64,11 @@ api.interceptors.response.use(
             isRefreshing = true;
 
             try {
-                const res = await axios.post(`${BASE}/api/auth/token/refresh/`, { refresh });
+                const res = await axios.post(
+                    `${BASE}/api/auth/token/refresh/`,
+                    { refresh },
+                    { timeout: 15000 }
+                );
                 const newAccess = res.data.access;
                 localStorage.setItem('nvh_access', newAccess);
                 if (res.data.refresh) {
@@ -75,10 +80,13 @@ api.interceptors.response.use(
                 return api(originalRequest);
             } catch (refreshError) {
                 processQueue(refreshError, null);
-                localStorage.removeItem('nvh_access');
-                localStorage.removeItem('nvh_refresh');
-                localStorage.removeItem('nvh_user');
-                window.dispatchEvent(new Event('nvh-auth-logout'));
+                const refreshStatus = refreshError?.response?.status;
+                if (refreshStatus === 400 || refreshStatus === 401) {
+                    localStorage.removeItem('nvh_access');
+                    localStorage.removeItem('nvh_refresh');
+                    localStorage.removeItem('nvh_user');
+                    window.dispatchEvent(new Event('nvh-auth-logout'));
+                }
                 return Promise.reject(refreshError);
             } finally {
                 isRefreshing = false;
@@ -111,10 +119,18 @@ export const sendContactMessage = (data) => api.post('tourism/contact/', data);
 
 // Auth helpers
 export const loginUser = (email, password) =>
-    axios.post(`${BASE}/api/auth/token/`, { username: String(email || '').trim().toLowerCase(), password });
+    axios.post(
+        `${BASE}/api/auth/token/`,
+        { username: String(email || '').trim().toLowerCase(), password },
+        { timeout: 15000 }
+    );
 
 export const registerUser = (email, password) =>
-    axios.post(`${BASE}/api/auth/register/`, { email: String(email || '').trim().toLowerCase(), password });
+    axios.post(
+        `${BASE}/api/auth/register/`,
+        { email: String(email || '').trim().toLowerCase(), password },
+        { timeout: 15000 }
+    );
 
 const authHeaders = (token) => (
     token ? { headers: { Authorization: `Bearer ${token}` } } : {}

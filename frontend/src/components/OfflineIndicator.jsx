@@ -1,11 +1,31 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { useState, useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
-const OfflineIndicator = () => {
-    const [isOffline, setIsOffline] = useState(!navigator.onLine);
+export const useOfflineStatus = () => {
+    const [isOffline, setIsOffline] = useState(
+        typeof navigator !== 'undefined' ? !navigator.onLine : false
+    );
 
     useEffect(() => {
-        const handleOnline = () => setIsOffline(false);
-        const handleOffline = () => setIsOffline(true);
+        const update = (offline) => {
+            setIsOffline(offline);
+            if (typeof document !== 'undefined') {
+                document.documentElement.dataset.network = offline ? 'offline' : 'online';
+            }
+            window.dispatchEvent(
+                new CustomEvent('nvh-network-status', {
+                    detail: { isOffline: offline, isOnline: !offline },
+                })
+            );
+        };
+
+        const handleOnline = () => update(false);
+        const handleOffline = () => update(true);
+
+        if (typeof document !== 'undefined') {
+            document.documentElement.dataset.network = !navigator.onLine ? 'offline' : 'online';
+        }
 
         window.addEventListener('online', handleOnline);
         window.addEventListener('offline', handleOffline);
@@ -16,21 +36,41 @@ const OfflineIndicator = () => {
         };
     }, []);
 
+    return isOffline;
+};
+
+const OfflineIndicator = () => {
+    const isOffline = useOfflineStatus();
+    const { t } = useLanguage();
+
     if (!isOffline) return null;
 
     return (
         <div
-            className="fixed bottom-0 left-0 right-0 z-[100] px-4 py-3 shadow-md animate-slide-up"
-            style={{ backgroundColor: 'var(--bg-secondary)', borderTop: '4px solid var(--warning)', color: 'var(--text-primary)' }}
+            role="status"
+            aria-live="polite"
+            data-offline-banner="true"
+            className="fixed bottom-0 left-0 right-0 z-[65] px-4 py-3 shadow-xl animate-slide-up no-print"
+            style={{
+                backgroundColor: 'var(--bg-secondary)',
+                borderTop: '3px solid var(--warning)',
+                color: 'var(--text-primary)',
+            }}
         >
-            <div className="flex items-center justify-center">
-                <div className="py-1">
-                    <svg className="fill-current h-6 w-6 mr-4" style={{ color: 'var(--warning)' }} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                        <path d="M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zm12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32zM9 11V9h2v6H9v-4zm0-6h2v2H9V5z" />
-                    </svg>
-                </div>
-                <div>
-                    <p className="font-bold">📡 You are offline. Browsing in Oasis Mode.</p>
+            <div className="max-w-5xl mx-auto flex items-center justify-center gap-3 text-center sm:text-start">
+                <span
+                    className="material-symbols-outlined text-[22px] flex-shrink-0"
+                    style={{ color: 'var(--warning)' }}
+                >
+                    wifi_off
+                </span>
+                <div className="leading-snug">
+                    <p className="font-bold text-sm">
+                        {t('offline.banner')}
+                    </p>
+                    <p className="text-xs opacity-80 hidden sm:block" style={{ color: 'var(--text-secondary)' }}>
+                        {t('offline.sub')}
+                    </p>
                 </div>
             </div>
         </div>

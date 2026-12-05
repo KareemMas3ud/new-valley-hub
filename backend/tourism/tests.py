@@ -207,3 +207,267 @@ class SecurityAndAPITests(TestCase):
             format="json",
         )
         self.assertEqual(ok.status_code, 200)
+
+    def test_health_endpoint_returns_200(self):
+        res = self.client.get("/api/health/")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data, {"status": "ok"})
+
+    def test_media_serve_sets_cache_control_header(self):
+        import os
+        import tempfile
+        from django.test import RequestFactory
+        from django.urls import resolve
+
+        match = resolve("/media/sample.txt")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sample_path = os.path.join(tmpdir, "sample.txt")
+            with open(sample_path, "w", encoding="utf-8") as fh:
+                fh.write("ok")
+            req = RequestFactory().get("/media/sample.txt")
+            res = match.func(req, path="sample.txt", document_root=tmpdir)
+            self.assertEqual(res.status_code, 200)
+            self.assertIn("max-age=86400", res.headers.get("Cache-Control", ""))
+            res.close()
+
+    def test_attractions_ordered_by_featured_and_popularity_rank(self):
+        # Update setUp attraction so ordering assertions are deterministic
+        self.attraction.is_featured = False
+        self.attraction.popularity_rank = 40
+        self.attraction.oasis_center = "farafra"
+        self.attraction.save()
+
+        hibis = Attraction.objects.create(
+            name="Temple of Hibis",
+            description="Iconic Persian-era temple in Kharga",
+            attraction_type="historical",
+            visit_duration_minutes=90,
+            opening_time="08:00:00",
+            closing_time="17:00:00",
+            ticket_price=100.00,
+            latitude=25.4764,
+            longitude=30.5558,
+            address="Kharga Oasis, New Valley",
+            popularity_rank=1,
+            is_featured=True,
+            oasis_center="kharga",
+        )
+        bagawat = Attraction.objects.create(
+            name="Necropolis of Al-Bagawat",
+            description="Ancient Christian cemetery in Kharga",
+            attraction_type="historical",
+            visit_duration_minutes=90,
+            opening_time="08:00:00",
+            closing_time="17:00:00",
+            ticket_price=80.00,
+            latitude=25.4850,
+            longitude=30.5560,
+            address="Kharga Oasis, New Valley",
+            popularity_rank=3,
+            is_featured=True,
+            oasis_center="kharga",
+        )
+        minor = Attraction.objects.create(
+            name="Local Oasis Garden",
+            description="Quiet palm garden",
+            attraction_type="natural",
+            visit_duration_minutes=45,
+            opening_time="08:00:00",
+            closing_time="18:00:00",
+            ticket_price=0.00,
+            latitude=25.4500,
+            longitude=30.5400,
+            address="Kharga Oasis, New Valley",
+            popularity_rank=15,
+            is_featured=False,
+            oasis_center="kharga",
+        )
+
+        res = self.client.get("/api/tourism/attractions/")
+        self.assertEqual(res.status_code, 200)
+        names = [item["name"] for item in res.data]
+        self.assertEqual(
+            names,
+            [
+                hibis.name,
+                bagawat.name,
+                minor.name,
+                self.attraction.name,
+            ],
+        )
+        # Verify serializer exposes new fields
+        self.assertEqual(res.data[0]["popularity_rank"], 1)
+        self.assertTrue(res.data[0]["is_featured"])
+        self.assertEqual(res.data[0]["oasis_center"], "kharga")
+
+    def test_service_serializer_exposes_category_and_parent_slugs(self):
+        parent = ServiceCategory.objects.create(name="Medical Infrastructure", slug="medical")
+        child = ServiceCategory.objects.create(name="Hospitals", slug="hospitals", parent=parent)
+        root_only = ServiceCategory.objects.create(name="Banks", slug="banks")
+
+        Service.objects.create(
+            name="Kharga General Hospital",
+            description="24/7 emergency hospital",
+            category=child,
+            address="Kharga Center",
+            latitude=25.4400,
+            longitude=30.5500,
+            is_emergency=True,
+            is_24_hours=True,
+        )
+        Service.objects.create(
+            name="National Bank Kharga",
+            description="Main bank branch",
+            category=root_only,
+            address="Kharga Center",
+            latitude=25.4410,
+            longitude=30.5510,
+            is_emergency=False,
+        )
+
+        res = self.client.get("/api/services/items/")
+        self.assertEqual(res.status_code, 200)
+        by_name = {item["name"]: item for item in res.data}
+
+        self.assertEqual(by_name["Kharga General Hospital"]["category_slug"], "hospitals")
+        self.assertEqual(by_name["Kharga General Hospital"]["parent_category_slug"], "medical")
+        self.assertEqual(by_name["National Bank Kharga"]["category_slug"], "banks")
+        self.assertIsNone(by_name["National Bank Kharga"]["parent_category_slug"])
+
+    def test_hotel_supports_ultra_luxury_price_range(self):
+        from decimal import Decimal
+
+        luxury = Hotel.objects.create(
+            name="Al Tarfa Desert Sanctuary",
+            description="Eco-luxury desert lodge",
+            stars=5,
+            price_range="$$$$",
+            booking_url="https://www.altarfa.net",
+            latitude=Decimal("25.520000"),
+            longitude=Decimal("28.980000"),
+            address="Dakhla Oasis",
+        )
+        luxury.full_clean()
+        self.assertEqual(luxury.price_range, "$$$$")
+
+    def test_deterministic_planner_includes_oasis_center_and_popularity_ordering(self):
+        from unittest.mock import patch
+
+        Attraction.objects.create(
+            name="Kharga Lesser Site",
+            description="Less famous Kharga stop",
+            attraction_type="historical",
+            visit_duration_minutes=45,
+            opening_time="08:00:00",
+            closing_time="17:00:00",
+            ticket_price=10.00,
+            latitude=25.4500,
+            longitude=30.5500,
+            address="Kharga Oasis",
+            popularity_rank=45,
+            is_featured=False,
+            oasis_center="kharga",
+        )
+        Attraction.objects.create(
+            name="Temple of Hibis",
+            description="Most iconic Kharga temple",
+            attraction_type="historical",
+            visit_duration_minutes=90,
+            opening_time="08:00:00",
+            closing_time="17:00:00",
+            ticket_price=100.00,
+            latitude=25.4764,
+            longitude=30.5558,
+            address="Kharga Oasis",
+            popularity_rank=1,
+            is_featured=True,
+            oasis_center="kharga",
+        )
+
+        with patch("tourism.ai_planner._build_gemini_itinerary", return_value=None):
+            res = self.client.post(
+                "/api/tourism/attractions/generate_plan/",
+                {"days": 1, "budget": "medium", "interests": []},
+                format="json",
+            )
+        self.assertEqual(res.status_code, 200)
+        activities = res.data["itinerary"][0]["activities"]
+        self.assertEqual(activities[0]["name"], "Temple of Hibis")
+        self.assertEqual(activities[0]["oasis_center"], "kharga")
+        self.assertEqual(activities[0]["popularity_rank"], 1)
+
+    def test_chat_api_grounded_english_and_arabic_fallback_on_gemini_failure(self):
+        import os
+        from unittest.mock import MagicMock, patch
+        from .models import GovernorProfile, TeamMember
+
+        TeamMember.objects.create(name="Kareem Masoud", role="Full-Stack Lead")
+        GovernorProfile.load()
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = RuntimeError("429 Resource Exhausted")
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "fake-key-for-test"}):
+            with patch("tourism.views.genai.Client", return_value=mock_client):
+                # English query -> HTTP 200 grounded fallback
+                en_res = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "Tell me about White Desert and why New Valley Hub should win the hackathon?"},
+                    format="json",
+                )
+                self.assertEqual(en_res.status_code, 200)
+                self.assertTrue(en_res.data.get("fallback"))
+                self.assertIn("• **", en_res.data["response"])
+                self.assertIn("not won yet", en_res.data["response"].lower())
+
+                # Arabic query -> HTTP 200 grounded Arabic fallback
+                ar_res = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "ليه مشروع بوابة الوادي الجديد يستحق يفوز في هاكاثون الوادي الجديد؟"},
+                    format="json",
+                )
+                self.assertEqual(ar_res.status_code, 200)
+                self.assertTrue(ar_res.data.get("fallback"))
+                self.assertIn("• **", ar_res.data["response"])
+                self.assertIn("هاكاثون الوادي الجديد", ar_res.data["response"])
+                self.assertIn("لسه ما فازتش", ar_res.data["response"])
+
+                # Arabic DB entity query -> grounded attraction/product reply
+                ar_dates = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "إيه أسعار البلح والمنتجات في السوق؟"},
+                    format="json",
+                )
+                self.assertEqual(ar_dates.status_code, 200)
+                self.assertTrue(ar_dates.data.get("fallback"))
+                self.assertIn("Organic Medjool Dates", ar_dates.data["response"])
+
+        # Missing API key must also return HTTP 200 fallback (never 500/503)
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            no_key_res = self.client.post(
+                "/api/tourism/chat/",
+                {"message": "Where can I stay in Dakhla?"},
+                format="json",
+            )
+            self.assertEqual(no_key_res.status_code, 200)
+            self.assertTrue(no_key_res.data.get("fallback"))
+            self.assertIn("Desert Lodge Dakhla", no_key_res.data["response"])
+
+    def test_chat_api_skips_fallback_model_on_401_403_auth_error(self):
+        import os
+        from unittest.mock import MagicMock, patch
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = RuntimeError("403 PERMISSION_DENIED: API key not valid")
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "bad-key", "GEMINI_MODEL": "gemini-3.5-flash-lite"}):
+            with patch("tourism.views.genai.Client", return_value=mock_client):
+                res = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "Best places in Kharga"},
+                    format="json",
+                )
+        self.assertEqual(res.status_code, 200)
+        self.assertTrue(res.data.get("fallback"))
+        # Must NOT retry a second model after 403 auth error
+        self.assertEqual(mock_client.models.generate_content.call_count, 1)

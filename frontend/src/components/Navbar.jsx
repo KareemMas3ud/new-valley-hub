@@ -2,31 +2,35 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useLanguage } from '../context/LanguageContext';
 import LoginModal from './LoginModal';
 import logo from '../assets/Logo.png';
 
-const navCategories = [
+const NAV_CATEGORIES = [
     {
-        title: 'Explore',
+        id: 'explore',
+        titleKey: 'nav.explore',
         links: [
-            { path: '/attractions', label: 'Attractions' },
-            { path: '/map', label: 'Interactive Map' },
-            { path: '/hotels', label: 'Hotels' },
+            { path: '/attractions', labelKey: 'nav.attractions' },
+            { path: '/map', labelKey: 'nav.map' },
+            { path: '/hotels', labelKey: 'nav.hotels' },
         ],
     },
     {
-        title: 'Discover',
+        id: 'discover',
+        titleKey: 'nav.discover',
         links: [
-            { path: '/museum', label: 'Museum 🏛️' },
-            { path: '/souvenir', label: 'Souvenir 📸' },
-            { path: '/marketplace', label: 'Marketplace' },
+            { path: '/museum', labelKey: 'nav.museum' },
+            { path: '/souvenir', labelKey: 'nav.souvenir' },
+            { path: '/marketplace', labelKey: 'nav.marketplace' },
         ],
     },
     {
-        title: 'More',
+        id: 'more',
+        titleKey: 'nav.more',
         links: [
-            { path: '/services', label: 'Services' },
-            { path: '/contact', label: 'Contact Us' },
+            { path: '/services', labelKey: 'nav.services' },
+            { path: '/contact', labelKey: 'nav.contact' },
         ],
     },
 ];
@@ -40,6 +44,7 @@ const Navbar = () => {
     const [openCategory, setOpenCategory] = useState(null);
     const { user, logout } = useAuth();
     const { theme, toggleTheme } = useTheme();
+    const { lang, toggleLang, t } = useLanguage();
     const location = useLocation();
 
     const closeMenus = () => {
@@ -79,16 +84,55 @@ const Navbar = () => {
         setShowInstallBtn(false);
     };
 
-    const userLabel = user?.email ? user.email.split('@')[0] : 'Explorer';
+    const userLabel = user?.email ? user.email.split('@')[0] : t('Explorer', 'مستكشف');
     const isHomeTop = location.pathname === '/' && !isScrolled;
+
+    const langToggleButton = (compact = false) => (
+        <button
+            type="button"
+            onClick={toggleLang}
+            className={`flex-shrink-0 inline-flex items-center gap-1 rounded-full font-bold transition-all duration-300 hover:scale-105 cursor-pointer ${
+                compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs'
+            }`}
+            style={{
+                backgroundColor: isHomeTop ? 'rgba(255,255,255,0.14)' : 'var(--bg-elevated)',
+                border: `1px solid ${isHomeTop ? 'rgba(255,255,255,0.34)' : 'var(--border-color)'}`,
+                color: isHomeTop ? '#ffffff' : 'var(--text-primary)',
+            }}
+            aria-label={lang === 'ar' ? 'Switch language to English' : 'التبديل إلى اللغة العربية'}
+            title={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
+        >
+            <span
+                className="font-arabic px-1.5 py-0.5 rounded-full transition-colors"
+                style={
+                    lang === 'ar'
+                        ? { backgroundColor: 'var(--accent-hover)', color: 'var(--on-accent-hover)' }
+                        : { opacity: 0.78 }
+                }
+            >
+                عربي
+            </span>
+            <span className="opacity-40">/</span>
+            <span
+                className="px-1.5 py-0.5 rounded-full transition-colors"
+                style={
+                    lang === 'en'
+                        ? { backgroundColor: 'var(--accent-hover)', color: 'var(--on-accent-hover)' }
+                        : { opacity: 0.78 }
+                }
+            >
+                EN
+            </span>
+        </button>
+    );
 
     return (
         <>
         <nav
             className={`
-                fixed left-0 right-0 z-50 transition-all duration-300 ease-in-out mx-auto
+                fixed left-0 right-0 z-50 transition-all duration-300 ease-in-out mx-auto no-print
                 ${isScrolled
-                    ? 'top-4 w-[calc(100%-2rem)] max-w-7xl rounded-full bg-white/90 dark:bg-[#1A1814]/90 backdrop-blur-md shadow-lg border border-black/5 dark:border-white/10'
+                    ? `top-4 w-[calc(100%-2rem)] max-w-7xl ${isMobileMenuOpen ? 'rounded-3xl overflow-hidden' : 'rounded-full'} bg-white/90 dark:bg-[#1A1814]/90 backdrop-blur-md shadow-lg border border-black/5 dark:border-white/10`
                     : 'top-0 w-full border-b border-white/10 backdrop-blur-md'
                 }
             `}
@@ -104,18 +148,18 @@ const Navbar = () => {
                     : {}
             }
         >
-            <div className="flex justify-between items-center w-full px-5 md:px-12 py-3 mx-auto" style={{ maxWidth: '1280px' }}>
+            <div className="flex justify-between items-center w-full px-5 md:px-10 py-3 mx-auto gap-3" style={{ maxWidth: '1280px' }}>
                 {/* Logo */}
                 <Link to="/" onClick={closeMenus} className="hover:opacity-90 transition-opacity flex-shrink-0">
                     <img
                         src={logo}
-                        alt="New Valley Hub Logo"
+                        alt={t('brand.name')}
                         className={`w-auto object-contain transition-all duration-500 ${isScrolled ? 'h-11' : 'h-13'}`}
                     />
                 </Link>
 
                 {/* Desktop Nav */}
-                <div className="hidden lg:flex items-center gap-6 flex-1 justify-end min-w-0">
+                <div className="hidden lg:flex items-center gap-5 flex-1 justify-end min-w-0">
                     <Link
                         to="/"
                         onClick={closeMenus}
@@ -133,23 +177,23 @@ const Navbar = () => {
                                 : 'transparent',
                         }}
                     >
-                        Home
+                        {t('nav.home')}
                     </Link>
 
                     {/* Category Dropdowns */}
-                    {navCategories.map((category) => (
-                        <div key={category.title} className="relative group">
+                    {NAV_CATEGORIES.map((category) => (
+                        <div key={category.id} className="relative group">
                             <button
                                 type="button"
-                                className="text-body-md transition-colors py-3 whitespace-nowrap flex items-center gap-1 font-medium"
+                                className="text-body-md transition-colors py-3 whitespace-nowrap flex items-center gap-1 font-medium cursor-pointer"
                                 style={{ color: isHomeTop ? '#ffffff' : 'var(--text-primary)' }}
                             >
-                                {category.title}
+                                {t(category.titleKey)}
                                 <svg className="w-3 h-3 opacity-70 group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </button>
-                            <div className="absolute top-full left-0 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 pt-2 min-w-[190px] z-50">
+                            <div className="absolute top-full start-0 invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 pt-2 min-w-[205px] z-50">
                                 <div
                                     className="rounded-xl py-2 shadow-xl backdrop-blur-md"
                                     style={{
@@ -163,7 +207,7 @@ const Navbar = () => {
                                             key={link.path}
                                             to={link.path}
                                             onClick={closeMenus}
-                                            className="block px-4 py-2.5 text-body-md transition-colors hover:opacity-90"
+                                            className="block px-4 py-2.5 text-body-md transition-colors hover:opacity-90 whitespace-nowrap"
                                             style={{
                                                 color: location.pathname === link.path ? 'var(--accent)' : 'var(--text-primary)',
                                                 fontWeight: location.pathname === link.path ? 700 : 400,
@@ -172,7 +216,7 @@ const Navbar = () => {
                                             onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--bg-secondary)'; }}
                                             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'transparent'; }}
                                         >
-                                            {link.label}
+                                            {t(link.labelKey)}
                                         </Link>
                                     ))}
                                 </div>
@@ -180,17 +224,21 @@ const Navbar = () => {
                         </div>
                     ))}
 
+                    {/* Language Toggle Pill */}
+                    {langToggleButton(false)}
+
                     {/* Theme Toggle */}
                     <button
+                        type="button"
                         onClick={toggleTheme}
-                        className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110"
+                        className="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-110 cursor-pointer"
                         style={{
                             backgroundColor: 'var(--bg-elevated)',
                             color: 'var(--accent)',
                             border: '1px solid var(--border-color)',
                         }}
-                        aria-label="Toggle theme"
-                        title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                        aria-label={theme === 'light' ? t('nav.switchDark') : t('nav.switchLight')}
+                        title={theme === 'light' ? t('nav.switchDark') : t('nav.switchLight')}
                     >
                         <span className="material-symbols-outlined text-[20px]">
                             {theme === 'light' ? 'dark_mode' : 'light_mode'}
@@ -200,20 +248,22 @@ const Navbar = () => {
                     {/* Install App Button */}
                     {showInstallBtn && (
                         <button
+                            type="button"
                             onClick={handleInstallClick}
-                            className="flex-shrink-0 flex items-center gap-2 border font-bold px-4 py-2 rounded-full transition-colors text-label-sm uppercase tracking-widest"
+                            className="flex-shrink-0 flex items-center gap-2 border font-bold px-4 py-2 rounded-full transition-colors text-label-sm uppercase tracking-widest cursor-pointer"
                             style={{ borderColor: 'var(--accent)', color: isHomeTop ? '#e9c349' : 'var(--accent)' }}
                         >
                             <span className="material-symbols-outlined text-[18px]">download</span>
-                            Install
+                            {t('nav.install')}
                         </button>
                     )}
 
                     {/* Login Button */}
                     {!user && (
                         <button
+                            type="button"
                             onClick={() => setShowLoginModal(true)}
-                            className="flex-shrink-0 flex items-center gap-2 px-5 py-2 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg whitespace-nowrap"
+                            className="flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg whitespace-nowrap cursor-pointer"
                             style={{
                                 backgroundColor: isHomeTop ? 'rgba(255,255,255,0.12)' : 'transparent',
                                 color: isHomeTop ? '#ffffff' : 'var(--accent)',
@@ -221,7 +271,7 @@ const Navbar = () => {
                             }}
                         >
                             <span className="material-symbols-outlined text-[20px]">person</span>
-                            <span className="text-body-md font-semibold">Sign In</span>
+                            <span className="text-body-md font-semibold">{t('nav.signIn')}</span>
                         </button>
                     )}
 
@@ -229,57 +279,61 @@ const Navbar = () => {
                     <Link
                         to="/planner"
                         onClick={closeMenus}
-                        className="flex-shrink-0 flex items-center gap-2 px-6 py-2.5 rounded-full shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap font-bold"
+                        className="flex-shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-full shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md whitespace-nowrap font-bold"
                         style={{
                             backgroundColor: 'var(--accent-hover)',
                             color: 'var(--on-accent-hover)',
                         }}
                     >
                         <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
-                        <span className="text-label-sm uppercase tracking-widest">Trip Planner</span>
+                        <span className="text-label-sm uppercase tracking-widest">{t('nav.planner')}</span>
                     </Link>
 
                     {/* Auth pill + Logout */}
                     {user && (
-                        <div className="flex-shrink-0 flex items-center gap-3">
+                        <div className="flex-shrink-0 flex items-center gap-2.5">
                             <Link
                                 to="/my-trips"
                                 onClick={closeMenus}
-                                className="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap max-w-[140px] overflow-hidden text-ellipsis"
+                                className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors whitespace-nowrap max-w-[140px] overflow-hidden text-ellipsis"
                                 style={{ color: 'var(--text-primary)', backgroundColor: 'var(--bg-elevated)', borderColor: 'var(--border-color)' }}
-                                title={`${user.email || ''} — My Trips`}
+                                title={`${user.email || ''} — ${t('nav.myTrips')}`}
                             >
                                 <span className="material-symbols-outlined text-[16px]">person</span>
-                                {userLabel}
+                                <span className="truncate">{userLabel}</span>
                             </Link>
                             <button
+                                type="button"
                                 onClick={logout}
-                                className="flex-shrink-0 text-xs font-extrabold px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap shadow-sm hover:-translate-y-0.5"
+                                className="flex-shrink-0 text-xs font-extrabold px-4 py-2 rounded-full transition-all duration-300 whitespace-nowrap shadow-sm hover:-translate-y-0.5 cursor-pointer"
                                 style={{ backgroundColor: 'var(--terracotta)', color: 'var(--on-terracotta)' }}
                             >
-                                Logout
+                                {t('nav.logout')}
                             </button>
                         </div>
                     )}
                 </div>
 
-                {/* Mobile: Theme Toggle + Menu Button */}
-                <div className="lg:hidden flex items-center gap-3">
+                {/* Mobile: Language Toggle + Theme Toggle + Menu Button */}
+                <div className="lg:hidden flex items-center gap-2">
+                    {langToggleButton(true)}
                     <button
+                        type="button"
                         onClick={toggleTheme}
-                        className="w-10 h-10 rounded-full flex items-center justify-center transition-all"
+                        className="w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer"
                         style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--accent)', border: '1px solid var(--border-color)' }}
-                        aria-label="Toggle theme"
+                        aria-label={theme === 'light' ? t('nav.switchDark') : t('nav.switchLight')}
                     >
-                        <span className="material-symbols-outlined text-[20px]">
+                        <span className="material-symbols-outlined text-[19px]">
                             {theme === 'light' ? 'dark_mode' : 'light_mode'}
                         </span>
                     </button>
                     <button
+                        type="button"
                         onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                        className="p-2 focus:outline-none"
+                        className="p-1.5 focus:outline-none cursor-pointer"
                         style={{ color: isHomeTop ? '#ffffff' : 'var(--text-primary)' }}
-                        aria-label="Toggle menu"
+                        aria-label={t('nav.toggleMenu')}
                     >
                         <span className="material-symbols-outlined text-[28px]">
                             {isMobileMenuOpen ? 'close' : 'menu'}
@@ -303,33 +357,33 @@ const Navbar = () => {
                         className="block text-body-md font-semibold px-4 py-2"
                         style={{ color: 'var(--text-primary)' }}
                     >
-                        Home
+                        {t('nav.home')}
                     </Link>
 
-                    {navCategories.map((category) => (
-                        <div key={category.title}>
+                    {NAV_CATEGORIES.map((category) => (
+                        <div key={category.id}>
                             <button
                                 type="button"
-                                onClick={() => setOpenCategory(openCategory === category.title ? null : category.title)}
-                                className="w-full flex items-center justify-between px-4 py-2 text-label-sm uppercase tracking-widest"
+                                onClick={() => setOpenCategory(openCategory === category.id ? null : category.id)}
+                                className="w-full flex items-center justify-between px-4 py-2 text-label-sm uppercase tracking-widest cursor-pointer"
                                 style={{ color: 'var(--text-muted)' }}
                             >
-                                {category.title}
-                                <span className={`material-symbols-outlined text-[18px] transition-transform duration-200 ${openCategory === category.title ? 'rotate-180' : ''}`}>
+                                {t(category.titleKey)}
+                                <span className={`material-symbols-outlined text-[18px] transition-transform duration-200 ${openCategory === category.id ? 'rotate-180' : ''}`}>
                                     expand_more
                                 </span>
                             </button>
-                            <div className={`overflow-hidden transition-all duration-200 ${openCategory === category.title ? 'max-h-48' : 'max-h-0'}`}>
-                                <div className="pl-6 space-y-1 pb-2" style={{ borderLeft: '2px solid var(--border-color)' }}>
+                            <div className={`overflow-hidden transition-all duration-200 ${openCategory === category.id ? 'max-h-56' : 'max-h-0'}`}>
+                                <div className="ps-6 space-y-1 pb-2 border-s-2" style={{ borderColor: 'var(--border-color)' }}>
                                     {category.links.map((link) => (
                                         <Link
                                             key={link.path}
                                             to={link.path}
                                             onClick={closeMenus}
                                             className="block text-body-md font-medium py-2 px-2 rounded-lg"
-                                            style={{ color: 'var(--text-primary)' }}
+                                            style={{ color: location.pathname === link.path ? 'var(--accent)' : 'var(--text-primary)' }}
                                         >
-                                            {link.label}
+                                            {t(link.labelKey)}
                                         </Link>
                                     ))}
                                 </div>
@@ -345,17 +399,18 @@ const Navbar = () => {
                             style={{ backgroundColor: 'var(--accent-hover)', color: 'var(--on-accent-hover)' }}
                         >
                             <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
-                            Trip Planner
+                            {t('nav.planner')}
                         </Link>
 
                         {!user && (
                             <button
+                                type="button"
                                 onClick={() => { setShowLoginModal(true); closeMenus(); }}
-                                className="w-full flex items-center justify-center gap-2 border px-6 py-3 rounded-full text-body-md font-semibold text-center"
+                                className="w-full flex items-center justify-center gap-2 border px-6 py-3 rounded-full text-body-md font-semibold text-center cursor-pointer"
                                 style={{ borderColor: 'var(--border-color)', color: 'var(--accent)' }}
                             >
                                 <span className="material-symbols-outlined text-[20px]">person</span>
-                                Sign In / Register
+                                {t('nav.signInRegister')}
                             </button>
                         )}
 
@@ -368,26 +423,28 @@ const Navbar = () => {
                                     style={{ color: 'var(--text-primary)' }}
                                 >
                                     <span className="material-symbols-outlined text-[16px]">person</span>
-                                    {user.email} · My Trips →
+                                    <span className="truncate">{user.email} · {t('nav.myTrips')}</span>
                                 </Link>
                                 <button
+                                    type="button"
                                     onClick={() => { logout(); closeMenus(); }}
-                                    className="w-full text-sm font-bold px-5 py-3 rounded-xl"
+                                    className="w-full text-sm font-bold px-5 py-3 rounded-xl cursor-pointer"
                                     style={{ color: 'var(--on-terracotta)', backgroundColor: 'var(--terracotta)' }}
                                 >
-                                    Logout
+                                    {t('nav.logout')}
                                 </button>
                             </div>
                         )}
 
                         {showInstallBtn && (
                             <button
+                                type="button"
                                 onClick={() => { handleInstallClick(); closeMenus(); }}
-                                className="w-full flex items-center justify-center gap-2 border font-bold px-5 py-3 rounded-full text-label-sm uppercase tracking-widest"
+                                className="w-full flex items-center justify-center gap-2 border font-bold px-5 py-3 rounded-full text-label-sm uppercase tracking-widest cursor-pointer"
                                 style={{ borderColor: 'var(--accent)', color: 'var(--accent)' }}
                             >
                                 <span className="material-symbols-outlined text-[18px]">download</span>
-                                Install App
+                                {t('nav.installApp')}
                             </button>
                         )}
                     </div>
