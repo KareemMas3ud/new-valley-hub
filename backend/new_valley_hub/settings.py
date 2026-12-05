@@ -28,12 +28,14 @@ if not SECRET_KEY:
         raise ImproperlyConfigured('SECRET_KEY environment variable is required when DEBUG=False.')
 
 # Allowed hosts (comma-separated via ALLOWED_HOSTS env var)
-_default_hosts = 'localhost,127.0.0.1,api.newvalley.kareemmas3ud.me,new-valley-hub-production.up.railway.app'
+_default_hosts = 'localhost,127.0.0.1,.hf.space,api.newvalley.kareemmas3ud.me,new-valley-hub-production.up.railway.app'
 ALLOWED_HOSTS = [
     h.strip().replace('https://', '').replace('http://', '').rstrip('/')
     for h in os.environ.get('ALLOWED_HOSTS', _default_hosts).split(',')
     if h.strip()
 ]
+if os.environ.get('SPACE_ID') and '.hf.space' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('.hf.space')
 
 # Trust Railway / reverse-proxy HTTPS headers so media & API URLs build as https://
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -178,6 +180,7 @@ CORS_ALLOW_HEADERS = [
 
 # CSRF trusted origins (comma-separated via CSRF_TRUSTED_ORIGINS env var)
 _default_csrf = [
+    'https://*.hf.space',
     'https://newvalley.kareemmas3ud.me',
     'https://api.newvalley.kareemmas3ud.me',
     'https://new-valley-hub-production.up.railway.app',
@@ -194,6 +197,8 @@ if _env_csrf:
     CSRF_TRUSTED_ORIGINS = list(dict.fromkeys(_env_csrf + (['http://localhost:5173', 'http://127.0.0.1:5173'] if DEBUG else [])))
 else:
     CSRF_TRUSTED_ORIGINS = _default_csrf
+if os.environ.get('SPACE_ID') and 'https://*.hf.space' not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append('https://*.hf.space')
 
 # Django REST Framework
 REST_FRAMEWORK = {
