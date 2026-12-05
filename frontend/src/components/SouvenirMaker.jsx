@@ -1,33 +1,44 @@
 import React, { useState, useRef, useEffect } from 'react';
-import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
-import { saveSouvenir, BASE } from '../services/api';
+import { getSouvenirAssets, resolveMediaUrl, saveSouvenir } from '../services/api';
+import LoginModal from './LoginModal';
 import './SouvenirMaker.css';
+
+const TEXT_COLORS = [
+    { name: 'Pure White', value: '#FFFFFF' },
+    { name: 'Desert Gold', value: '#F5D08A' },
+    { name: 'Warm Sand', value: '#FFF4E2' },
+    { name: 'Terracotta', value: '#F08A65' },
+    { name: 'Deep Umber', value: '#2A1A14' },
+];
 
 const SouvenirMaker = () => {
     const canvasRef = useRef(null);
     const [text, setText] = useState('New Valley Hub');
     const [font, setFont] = useState('Ancient');
+    const [textColor, setTextColor] = useState('#FFFFFF');
+    const [fontSize, setFontSize] = useState(56);
     const [bgImage, setBgImage] = useState(null);
     const [customUrl, setCustomUrl] = useState('');
     const [apiBackgrounds, setApiBackgrounds] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [canvasError, setCanvasError] = useState('');
     const [saveStatus, setSaveStatus] = useState(null); // null | 'saving' | 'saved' | 'error'
+    const [showLogin, setShowLogin] = useState(false);
 
     const { user, accessToken } = useAuth();
 
     useEffect(() => {
-        // Fetch Souvenir Assets from API (backgrounds ONLY)
         const fetchSouvenirBackgrounds = async () => {
             try {
-                const response = await axios.get(`${BASE}/api/tourism/souvenir-assets/by_category/?category=background`);
-                setApiBackgrounds(response.data);
-                // Automatically select first background if available
-                if (response.data.length > 0) {
-                    setBgImage(response.data[0]);
+                const response = await getSouvenirAssets('background');
+                const assets = response.data || [];
+                setApiBackgrounds(assets);
+                if (assets.length > 0) {
+                    setBgImage(assets[0]);
                 }
             } catch (error) {
-                console.error("Error fetching souvenir backgrounds:", error);
+                console.error('Error fetching souvenir backgrounds:', error);
             } finally {
                 setLoading(false);
             }
@@ -39,295 +50,456 @@ const SouvenirMaker = () => {
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
-
         const ctx = canvas.getContext('2d');
 
-        // Define canvas dimensions
         canvas.width = 800;
         canvas.height = 600;
 
-        // If no background image selected yet
-        if (!bgImage) {
-            ctx.fillStyle = '#f3f4f6';
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = '#6b7280';
-            ctx.font = "20px 'Inter', sans-serif";
+        const drawTextOverlay = () => {
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText("Select a background to start", canvas.width / 2, canvas.height / 2);
+            ctx.fillStyle = textColor;
+
+            let fontFamily = "'Inter', sans-serif";
+            if (font === 'Ancient') fontFamily = "'Ancient', Georgia, serif";
+            else if (font === 'Hieroglyphs') fontFamily = "'Hieroglyphs', cursive";
+
+            ctx.font = `bold ${fontSize}px ${fontFamily}`;
+
+            // Use light halo for dark umber text, dark drop shadow for light text
+            ctx.shadowColor = textColor === '#2A1A14' ? 'rgba(255, 255, 255, 0.75)' : 'rgba(0, 0, 0, 0.8)';
+            ctx.shadowBlur = 12;
+            ctx.fillText(text || 'New Valley Hub', canvas.width / 2, canvas.height / 2);
+
+            // Subtle corner watermark
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+            ctx.shadowBlur = 6;
+            ctx.font = "600 18px 'Inter', sans-serif";
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+            ctx.textAlign = 'right';
+            ctx.fillText('New Valley Hub · Egypt', canvas.width - 28, canvas.height - 26);
+            ctx.shadowBlur = 0;
+        };
+
+        if (!bgImage) {
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#3D2B1F');
+            grad.addColorStop(1, '#8C6239');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#FFF4E2';
+            ctx.font = "600 22px 'Inter', sans-serif";
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Select a New Valley background to begin', canvas.width / 2, canvas.height / 2);
             return;
         }
 
+        const rawUrl = bgImage.display_image || bgImage.image_file || bgImage.url || '';
+        const imageUrl = resolveMediaUrl(rawUrl);
+
+        let isCancelled = false;
         const image = new Image();
-        image.crossOrigin = "Anonymous";
-
-        // Use display_image from backend (URL takes priority) or custom URL
-        const imageUrl = bgImage.display_image || bgImage.url || '';
-
+        image.crossOrigin = 'anonymous';
         image.src = imageUrl;
 
         image.onload = () => {
-            // Draw Background
-            ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+            if (isCancelled) return;
+            setCanvasError('');
 
-            // Overlay styling
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
+            // Center-crop cover fill so aspect ratios never stretch
+            const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+            const drawW = image.width * scale;
+            const drawH = image.height * scale;
+            const offsetX = (canvas.width - drawW) / 2;
+            const offsetY = (canvas.height - drawH) / 2;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(image, offsetX, offsetY, drawW, drawH);
+
+            // Subtle warm gradient vignette
+            const vignette = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            vignette.addColorStop(0, 'rgba(0, 0, 0, 0.22)');
+            vignette.addColorStop(0.5, 'rgba(0, 0, 0, 0.32)');
+            vignette.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
+            ctx.fillStyle = vignette;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Text Styling
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#ffffff';
-
-            // Set Font
-            let fontStr = "bold 60px ";
-            if (font === 'Ancient') fontStr += "'Ancient', serif";
-            else if (font === 'Hieroglyphs') fontStr += "'Hieroglyphs', cursive";
-            else fontStr += "'Inter', sans-serif";
-
-            ctx.font = fontStr;
-
-            // Add Text
-            ctx.shadowColor = "rgba(0,0,0,0.8)";
-            ctx.shadowBlur = 10;
-            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
-
-            // Branding
-            ctx.font = "20px 'Inter', sans-serif";
-            ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
-            ctx.fillText("New Valley Hub", canvas.width - 100, canvas.height - 30);
+            drawTextOverlay();
         };
 
         image.onerror = () => {
-            console.error("Failed to load image:", imageUrl);
-        }
-    }, [text, font, bgImage]);
+            if (isCancelled) return;
+            setCanvasError('Could not load this image URL. Pick a local New Valley background or upload a photo.');
+            const fallbackGrad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            fallbackGrad.addColorStop(0, '#5C3A21');
+            fallbackGrad.addColorStop(1, '#B37A4C');
+            ctx.fillStyle = fallbackGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            drawTextOverlay();
+        };
+
+        return () => {
+            isCancelled = true;
+        };
+    }, [text, font, textColor, fontSize, bgImage]);
 
     const handleDownload = () => {
         const canvas = canvasRef.current;
-        if (!bgImage) return;
-        const link = document.createElement('a');
-        link.download = `new-valley-souvenir-${Date.now()}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+        if (!bgImage || !canvas) return;
+        try {
+            const dataUrl = canvas.toDataURL('image/png');
+            const link = document.createElement('a');
+            link.download = `new-valley-souvenir-${Date.now()}.png`;
+            link.href = dataUrl;
+            link.click();
+            setCanvasError('');
+        } catch {
+            setCanvasError('This external URL blocks image export (CORS). Choose a local preset or upload an image file.');
+        }
     };
 
     const handleSaveToProfile = async () => {
         const canvas = canvasRef.current;
         if (!bgImage || !canvas) return;
         const token = accessToken || localStorage.getItem('nvh_access');
-        if (!token) return;
+        if (!token) {
+            setShowLogin(true);
+            return;
+        }
 
         setSaveStatus('saving');
         try {
             const imageData = canvas.toDataURL('image/png');
             await saveSouvenir(imageData, text, token);
             setSaveStatus('saved');
-            setTimeout(() => setSaveStatus(null), 3000);
+            setCanvasError('');
+            setTimeout(() => setSaveStatus(null), 3500);
         } catch (err) {
             console.error('[SouvenirMaker] save error:', err?.response?.data ?? err.message);
+            if (err?.name === 'SecurityError') {
+                setCanvasError('External image URL blocks saving (CORS). Select a preset background or upload a file.');
+            }
             setSaveStatus('error');
-            setTimeout(() => setSaveStatus(null), 3000);
+            setTimeout(() => setSaveStatus(null), 3500);
         }
     };
 
     const handleCustomUrlChange = (e) => {
         const url = e.target.value;
         setCustomUrl(url);
-        if (url) {
-            setBgImage({ id: 'custom-url', name: 'Custom URL', url: url });
+        if (url.trim()) {
+            setBgImage({ id: 'custom-url', name: 'Custom URL', url: url.trim() });
         }
     };
 
     const handleFileUpload = (e) => {
-        const file = e.target.files[0];
+        const file = e.target.files?.[0];
         if (file) {
             const objectUrl = URL.createObjectURL(file);
-            setBgImage({ id: 'custom-file', name: 'Custom File', url: objectUrl });
+            setBgImage({ id: 'custom-file', name: file.name, url: objectUrl });
             setCustomUrl('');
         }
     };
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Controls */}
-            <div className="md:col-span-1 bg-[#FEF7EC] dark:bg-[#2A2621] p-6 rounded-lg shadow-md h-fit">
-                <h3 className="text-xl font-bold mb-4 text-[#D3AB80] dark:text-[#D3AB80]">Customize Souvenir</h3>
+        <>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                {/* Controls Panel */}
+                <div
+                    className="lg:col-span-1 p-6 rounded-2xl shadow-md border h-fit space-y-5"
+                    style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                >
+                    <h3 className="text-xl font-bold" style={{ color: 'var(--text-primary)' }}>
+                        Customize Souvenir
+                    </h3>
 
-                <div className="mb-4">
-                    <label className="block text-gray-900 dark:text-gray-200 font-bold mb-2">Message</label>
-                    <input
-                        type="text"
-                        value={text}
-                        onChange={(e) => setText(e.target.value)}
-                        className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded focus:ring-2 focus:ring-[#D3AB80] bg-white dark:bg-[#3A352F] text-gray-900 dark:text-white"
-                        maxLength="30"
-                    />
-                </div>
-
-                <div className="mb-4">
-                    <label className="block text-gray-900 dark:text-gray-200 font-bold mb-2">Font Style</label>
-                    <div className="grid grid-cols-1 gap-2">
-                        {['Ancient', 'Hieroglyphs', 'Default'].map((f) => (
-                            <button
-                                key={f}
-                                onClick={() => setFont(f)}
-                                className={`p-2 border rounded text-left px-4 transition-all ${font === f ? 'bg-[#D3AB80]/30 border-[#D3AB80] text-gray-900 dark:text-gray-200' : 'bg-white hover:bg-[#FEF7EC] text-gray-900 dark:bg-[#3A352F] dark:hover:bg-[#4A453F] dark:text-gray-300'
-                                    }`}
-                            >
-                                <span className={`text-lg ${f === 'Ancient' ? 'souvenir-font-ancient' :
-                                    f === 'Hieroglyphs' ? 'souvenir-font-hieroglyphs' : 'souvenir-font-default'
-                                    }`}>
-                                    {f} Style
-                                </span>
-                            </button>
-                        ))}
+                    {/* Message Input */}
+                    <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                            Message
+                        </label>
+                        <input
+                            type="text"
+                            value={text}
+                            onChange={(e) => setText(e.target.value)}
+                            className="w-full border px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2"
+                            style={{
+                                backgroundColor: 'var(--bg-secondary)',
+                                borderColor: 'var(--border-color)',
+                                color: 'var(--text-primary)',
+                            }}
+                            maxLength={32}
+                            placeholder="Write your desert memory..."
+                        />
                     </div>
-                </div>
 
-                <div className="mb-6">
-                    <label className="block text-gray-900 dark:text-gray-200 font-bold mb-2">Background</label>
-
-                    <p className="text-xs text-gray-600 dark:text-gray-400 mb-2">Select a Background:</p>
-
-                    {loading ? (
-                        <p className="text-sm text-gray-500 italic mb-4">Loading backgrounds...</p>
-                    ) : apiBackgrounds.length === 0 ? (
-                        <div className="text-sm text-red-500 italic mb-4 border-2 border-red-300 p-3 rounded bg-red-50">
-                            <p className="font-bold mb-1">⚠️ No backgrounds available</p>
-                            <p className="text-xs">Please add Souvenir Assets (category: background) in the admin panel at:</p>
-                            <code className="text-xs bg-white px-2 py-1 rounded block mt-1">/admin/tourism/souvenirasset/</code>
-                        </div>
-                    ) : (
-                        <div className="grid grid-cols-4 gap-2 mb-4 max-h-40 overflow-y-auto">
-                            {apiBackgrounds.map((asset) => {
-                                // Use display_image from backend (URL takes priority)
-                                const thumbnailSrc = asset.display_image || '';
-
+                    {/* Font Style */}
+                    <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                            Font Style
+                        </label>
+                        <div className="grid grid-cols-1 gap-2">
+                            {['Ancient', 'Hieroglyphs', 'Default'].map((f) => {
+                                const isActive = font === f;
                                 return (
                                     <button
-                                        key={asset.id}
-                                        onClick={() => {
-                                            setBgImage(asset);
-                                            setCustomUrl('');
-                                        }}
-                                        className={`relative h-12 rounded overflow-hidden border-2 transition-all ${bgImage && bgImage.id === asset.id ? 'border-[#D3AB80] ring-2 ring-[#D3AB80]/20' : 'border-transparent opacity-70 hover:opacity-100'
-                                            }`}
-                                        title={asset.name}
+                                        key={f}
+                                        type="button"
+                                        onClick={() => setFont(f)}
+                                        className="p-2.5 border rounded-xl text-left px-4 transition-all cursor-pointer"
+                                        style={
+                                            isActive
+                                                ? {
+                                                    backgroundColor: 'var(--accent)',
+                                                    borderColor: 'var(--accent)',
+                                                    color: 'var(--on-accent)',
+                                                }
+                                                : {
+                                                    backgroundColor: 'var(--bg-secondary)',
+                                                    borderColor: 'var(--border-color)',
+                                                    color: 'var(--text-primary)',
+                                                }
+                                        }
                                     >
-                                        <img
-                                            src={thumbnailSrc}
-                                            alt={asset.name}
-                                            className="w-full h-full object-cover"
-                                        />
-                                        {asset.is_premium && (
-                                            <span className="absolute top-0 right-0 bg-[#D3AB80] text-white text-xs px-1 rounded-bl">⭐</span>
-                                        )}
+                                        <span
+                                            className={`text-lg ${
+                                                f === 'Ancient'
+                                                    ? 'souvenir-font-ancient'
+                                                    : f === 'Hieroglyphs'
+                                                        ? 'souvenir-font-hieroglyphs'
+                                                        : 'souvenir-font-default'
+                                            }`}
+                                        >
+                                            {f} Style
+                                        </span>
                                     </button>
                                 );
                             })}
                         </div>
-                    )}
+                    </div>
 
-                    {/* Custom URL or File */}
-                    <div className="bg-white dark:bg-[#3A352F] p-3 rounded border border-gray-300 dark:border-gray-600">
-                        <p className="text-xs text-gray-700 dark:text-gray-300 mb-2 font-bold">Or use your own:</p>
-
-                        <input
-                            type="text"
-                            placeholder="Paste Image URL..."
-                            value={customUrl}
-                            onChange={handleCustomUrlChange}
-                            className="w-full border border-gray-300 dark:border-gray-600 p-2 rounded text-sm mb-2 focus:ring-2 focus:ring-[#D3AB80] bg-white dark:bg-[#2A2621] text-gray-900 dark:text-white"
-                        />
-
-                        <div className="flex items-center my-2">
-                            <div className="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
-                            <span className="flex-shrink-0 mx-2 text-xs text-gray-400">OR</span>
-                            <div className="flex-grow border-t border-gray-300 dark:border-gray-600"></div>
+                    {/* Text Color & Size */}
+                    <div className="grid grid-cols-1 gap-4">
+                        <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                                Text Color
+                            </label>
+                            <div className="flex items-center gap-2.5">
+                                {TEXT_COLORS.map((swatch) => {
+                                    const selected = textColor === swatch.value;
+                                    return (
+                                        <button
+                                            key={swatch.value}
+                                            type="button"
+                                            title={swatch.name}
+                                            aria-label={`Set text color to ${swatch.name}`}
+                                            onClick={() => setTextColor(swatch.value)}
+                                            className="w-8 h-8 rounded-full border-2 transition-transform cursor-pointer"
+                                            style={{
+                                                backgroundColor: swatch.value,
+                                                borderColor: selected ? 'var(--accent)' : 'var(--border-color)',
+                                                transform: selected ? 'scale(1.15)' : 'scale(1)',
+                                                boxShadow: selected ? '0 0 0 2px var(--bg-card), 0 0 0 4px var(--accent)' : 'none',
+                                            }}
+                                        />
+                                    );
+                                })}
+                            </div>
                         </div>
 
-                        <label className="flex items-center justify-center w-full px-4 py-2 bg-white dark:bg-[#2A2621] text-[#D3AB80] rounded-lg shadow-sm tracking-wide uppercase border border-[#D3AB80] cursor-pointer hover:bg-gray-50 dark:hover:bg-[#3A352F] transition-colors">
-                            <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                <path d="M16.88 9.1A4 4 0 0 1 16 17H5a5 5 0 0 1-1-9.9V7a3 3 0 0 1 4.52-2.59A4.98 4.98 0 0 1 17 8c0 0 0 1 0 1 0 0 0 0-4.88-3.9z" />
-                            </svg>
-                            <span className="text-xs font-bold">Upload File</span>
-                            <input type='file' className="hidden" accept="image/*" onChange={handleFileUpload} />
+                        <div>
+                            <div className="flex items-center justify-between mb-1.5">
+                                <label className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-secondary)' }}>
+                                    Text Size
+                                </label>
+                                <span className="text-xs font-bold" style={{ color: 'var(--accent)' }}>
+                                    {fontSize}px
+                                </span>
+                            </div>
+                            <input
+                                type="range"
+                                min={28}
+                                max={84}
+                                value={fontSize}
+                                onChange={(e) => setFontSize(Number(e.target.value))}
+                                className="w-full accent-[var(--accent)] cursor-pointer"
+                            />
+                        </div>
+                    </div>
+
+                    {/* Background Selector */}
+                    <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-secondary)' }}>
+                            New Valley Background
                         </label>
+
+                        {loading ? (
+                            <p className="text-sm italic mb-3" style={{ color: 'var(--text-muted)' }}>
+                                Loading backgrounds...
+                            </p>
+                        ) : apiBackgrounds.length === 0 ? (
+                            <div
+                                className="text-xs mb-3 border p-3 rounded-xl"
+                                style={{
+                                    backgroundColor: 'var(--bg-secondary)',
+                                    borderColor: 'var(--border-color)',
+                                    color: 'var(--text-secondary)',
+                                }}
+                            >
+                                No preset backgrounds found. Upload your own photo below!
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-3 gap-2 mb-3">
+                                {apiBackgrounds.map((asset) => {
+                                    const thumbSrc = resolveMediaUrl(asset.display_image || asset.image_file || '');
+                                    const selected = bgImage && bgImage.id === asset.id;
+                                    return (
+                                        <button
+                                            key={asset.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setBgImage(asset);
+                                                setCustomUrl('');
+                                            }}
+                                            className="relative h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer"
+                                            style={{
+                                                borderColor: selected ? 'var(--accent)' : 'transparent',
+                                                opacity: selected ? 1 : 0.78,
+                                            }}
+                                            title={asset.name}
+                                        >
+                                            <img
+                                                src={thumbSrc}
+                                                alt={asset.name}
+                                                className="w-full h-full object-cover"
+                                            />
+                                            <span className="absolute bottom-0 inset-x-0 bg-black/55 text-white text-[9px] font-semibold px-1 py-0.5 truncate">
+                                                {asset.name}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+
+                        {/* Custom URL or File Upload */}
+                        <div
+                            className="p-3 rounded-xl border space-y-2.5"
+                            style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }}
+                        >
+                            <p className="text-xs font-bold" style={{ color: 'var(--text-secondary)' }}>
+                                Or use your own photo:
+                            </p>
+                            <input
+                                type="url"
+                                placeholder="Paste image URL..."
+                                value={customUrl}
+                                onChange={handleCustomUrlChange}
+                                className="w-full border px-3 py-2 rounded-lg text-xs focus:outline-none focus:ring-2"
+                                style={{
+                                    backgroundColor: 'var(--bg-card)',
+                                    borderColor: 'var(--border-color)',
+                                    color: 'var(--text-primary)',
+                                }}
+                            />
+                            <label
+                                className="flex items-center justify-center w-full px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border cursor-pointer transition-colors"
+                                style={{
+                                    backgroundColor: 'var(--bg-card)',
+                                    borderColor: 'var(--accent)',
+                                    color: 'var(--accent)',
+                                }}
+                            >
+                                <span className="material-symbols-outlined text-base mr-1.5">upload_file</span>
+                                Upload Local Photo
+                                <input type="file" className="hidden" accept="image/*" onChange={handleFileUpload} />
+                            </label>
+                        </div>
+                    </div>
+
+                    {/* Download Button */}
+                    <div className="space-y-3 pt-1">
+                        <button
+                            type="button"
+                            onClick={handleDownload}
+                            disabled={!bgImage}
+                            className="w-full font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+                            style={{ backgroundColor: 'var(--accent)', color: 'var(--on-accent)' }}
+                        >
+                            <span className="material-symbols-outlined text-lg">download</span>
+                            <span>Download PNG</span>
+                        </button>
+
+                        {user ? (
+                            <>
+                                <button
+                                    type="button"
+                                    onClick={handleSaveToProfile}
+                                    disabled={!bgImage || saveStatus === 'saving'}
+                                    className="w-full font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 border"
+                                    style={{
+                                        backgroundColor: 'var(--bg-secondary)',
+                                        borderColor: 'var(--accent)',
+                                        color: 'var(--text-primary)',
+                                    }}
+                                >
+                                    <span className="material-symbols-outlined text-lg" style={{ color: 'var(--accent)' }}>
+                                        {saveStatus === 'saving' ? 'hourglass_top' : 'bookmark_added'}
+                                    </span>
+                                    <span>{saveStatus === 'saving' ? 'Saving...' : 'Save to Profile'}</span>
+                                </button>
+
+                                {saveStatus === 'saved' && (
+                                    <div className="text-xs font-semibold px-3 py-2.5 rounded-xl border bg-emerald-500/10 border-emerald-500/40 text-emerald-700 dark:text-emerald-300">
+                                        ✓ Souvenir saved to your profile!
+                                    </div>
+                                )}
+                                {saveStatus === 'error' && (
+                                    <div className="text-xs font-semibold px-3 py-2.5 rounded-xl border bg-red-500/10 border-red-500/40 text-red-700 dark:text-red-300">
+                                        Could not save right now. Please try again.
+                                    </div>
+                                )}
+                            </>
+                        ) : (
+                            bgImage && (
+                                <p className="text-xs text-center" style={{ color: 'var(--text-muted)' }}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowLogin(true)}
+                                        className="font-bold underline cursor-pointer"
+                                        style={{ color: 'var(--accent)' }}
+                                    >
+                                        Sign in
+                                    </button>{' '}
+                                    to save souvenirs to your profile
+                                </p>
+                            )
+                        )}
                     </div>
                 </div>
 
-                {/* ── Download button ──────────────────────────────────── */}
-                <button
-                    onClick={handleDownload}
-                    disabled={!bgImage}
-                    className={`w-full text-white font-bold py-3 rounded-lg transition flex items-center justify-center space-x-2 ${bgImage ? 'bg-[#D3AB80] hover:bg-[#96786F]' : 'bg-[#96786F]/50 cursor-not-allowed'
-                        }`}
-                >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
-                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                    </svg>
-                    <span>Download Image</span>
-                </button>
-
-                {/* ── OR divider (matches Trip Planner style) ──────────── */}
-                {user && bgImage && (
-                    <div className="relative my-5 flex items-center gap-3">
-                        <div className="flex-1 h-px bg-[#96786F]/25" />
-                        <span className="text-[10px] font-bold uppercase tracking-widest text-[#96786F]/70">or</span>
-                        <div className="flex-1 h-px bg-[#96786F]/25" />
+                {/* Live Canvas Preview */}
+                <div className="lg:col-span-2 flex flex-col gap-3">
+                    {canvasError && (
+                        <div className="text-xs font-semibold px-4 py-3 rounded-xl border bg-amber-500/10 border-amber-500/40 text-amber-800 dark:text-amber-200">
+                            ⚠️ {canvasError}
+                        </div>
+                    )}
+                    <div
+                        className="flex-1 flex items-center justify-center rounded-2xl p-4 sm:p-6 border shadow-inner"
+                        style={{ backgroundColor: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
+                    >
+                        <canvas
+                            ref={canvasRef}
+                            className="max-w-full h-auto shadow-2xl rounded-xl border border-black/10"
+                        />
                     </div>
-                )}
-
-                {/* ── Save to Profile — logged-in users only ───────────── */}
-                {user && (
-                    <>
-                        <button
-                            onClick={handleSaveToProfile}
-                            disabled={!bgImage || saveStatus === 'saving'}
-                            className={`w-full font-bold py-3 rounded-full flex items-center justify-center gap-2 transition-all duration-300 ${bgImage && saveStatus !== 'saving'
-                                    ? 'bg-gradient-to-r from-[#D3AB80] to-[#C49A6A] text-[#472825] shadow-lg hover:shadow-[#D3AB80]/40 hover:-translate-y-0.5 hover:from-[#C49A6A] hover:to-[#96786F] hover:text-white'
-                                    : 'bg-[#D3AB80]/30 text-[#96786F] cursor-not-allowed'
-                                }`}
-                        >
-                            {saveStatus === 'saving' ? (
-                                <><span className="animate-spin">⏳</span> Saving…</>
-                            ) : (
-                                <><span>👤</span> Save to Profile ✨</>
-                            )}
-                        </button>
-
-                        {/* Toast feedback */}
-                        {saveStatus === 'saved' && (
-                            <div className="flex items-center gap-2 text-xs font-semibold text-green-700 bg-green-50 border border-green-200 px-3 py-2.5 rounded-xl animate-pulse">
-                                ✅ Souvenir saved to your profile!
-                            </div>
-                        )}
-                        {saveStatus === 'error' && (
-                            <div className="flex items-center gap-2 text-xs font-semibold text-red-600 bg-red-50 border border-red-200 px-3 py-2.5 rounded-xl">
-                                ❌ Couldn't save. Try again.
-                            </div>
-                        )}
-                    </>
-                )}
-
-                {/* ── Guest hint ────────────────────────────────────────── */}
-                {!user && bgImage && (
-                    <p className="text-[10px] text-center text-[#96786F]/80 italic mt-1">
-                        <a href="/planner" className="underline hover:text-[#D3AB80] transition-colors">Sign in</a> to save souvenirs to your profile
-                    </p>
-                )}
+                </div>
             </div>
 
-            {/* Preview */}
-            <div className="md:col-span-2 flex items-center justify-center bg-[#FEF7EC] dark:bg-[#2A2621] rounded-lg p-4 border border-gray-300 dark:border-gray-700">
-                <canvas
-                    ref={canvasRef}
-                    className="max-w-full h-auto shadow-lg rounded"
-                />
-            </div>
-        </div>
+            <LoginModal open={showLogin} onClose={() => setShowLogin(false)} />
+        </>
     );
 };
 

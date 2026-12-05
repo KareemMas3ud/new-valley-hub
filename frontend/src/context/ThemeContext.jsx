@@ -1,12 +1,12 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 const ThemeContext = createContext(null);
 
 export const ThemeProvider = ({ children }) => {
     const [theme, setTheme] = useState(() => {
-        // Check localStorage first, then system preference
         const stored = localStorage.getItem('nvh_theme');
-        if (stored) return stored;
+        if (stored === 'light' || stored === 'dark') return stored;
         if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
         return 'light';
     });
@@ -22,7 +22,7 @@ export const ThemeProvider = ({ children }) => {
     }, [theme]);
 
     const toggleTheme = useCallback(() => {
-        setTheme(prev => prev === 'light' ? 'dark' : 'light');
+        setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
     }, []);
 
     return (

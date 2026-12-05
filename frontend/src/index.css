@@ -6,8 +6,7 @@
 
 @theme {
   /* ================================================
-     BRAND TOKENS → mapped to CSS variables
-     so bg-brand-*, text-brand-* auto-switch in dark mode
+     BRAND TOKENS -> mapped to CSS variables
      ================================================ */
   --color-brand-dark: var(--text-primary);
   --color-brand-taupe: var(--text-muted);
@@ -29,11 +28,11 @@
   --color-outline-variant: var(--border-color);
   --color-primary: var(--accent);
   --color-primary-container: var(--accent-hover);
-  --color-on-primary: var(--text-on-dark);
-  --color-on-primary-container: var(--accent-dark);
+  --color-on-primary: var(--on-accent);
+  --color-on-primary-container: var(--on-accent-hover);
   --color-secondary: var(--teal);
   --color-secondary-container: var(--teal-light);
-  --color-on-secondary: #ffffff;
+  --color-on-secondary: var(--on-teal);
   --color-tertiary: var(--tertiary);
   --color-tertiary-container: var(--tertiary-light);
   --color-error: var(--terracotta);
@@ -50,58 +49,59 @@
 }
 
 /* ================================================
-   LIGHT MODE — MD3 "Luxury Earthy" Palette
-   Mapped from Google Stitch design system
+   LIGHT MODE — "Luxury Earthy" Palette (WCAG AA+)
    ================================================ */
 :root {
-  /* Surfaces — layered warmth */
+  /* Surfaces */
   --bg-primary: #fdf9f4;
   --bg-secondary: #f7f3ee;
   --bg-card: #f1ede8;
   --bg-elevated: #ebe8e3;
   --bg-muted: #e6e2dd;
-  --bg-nav: rgba(253, 249, 244, 0.85);
+  --bg-nav: rgba(253, 249, 244, 0.88);
   --bg-footer: #31302d;
   --bg-dark-fixed: #31302d;
 
   /* Text */
   --text-primary: #1c1c19;
   --text-secondary: #4d4635;
-  --text-muted: #7f7663;
+  --text-muted: #6b4430;
   --text-on-dark: #ffffff;
 
-  /* Accents — MD3 primary = rich dark gold */
+  /* Semantic Accents + High-Contrast Foreground Pairs */
   --accent: #735c00;
+  --on-accent: #ffffff;
   --accent-hover: #d4af37;
-  --accent-dark: #554300;
-  --gold: #e9c349;
-  --teal: #2d666f;
-  --teal-light: #b0e9f4;
-  --terracotta: #ba1a1a;
+  --on-accent-hover: #1c1c19;
+  --accent-dark: #3b2e00;
+  --gold: #d4af37;
+  --teal: #2A7B6F;
+  --on-teal: #ffffff;
+  --teal-light: rgba(42, 123, 111, 0.14);
+  --terracotta: #C4573A;
+  --on-terracotta: #ffffff;
   --tertiary: #725a42;
   --tertiary-light: #ccad91;
   --warning: #C08B2D;
   --error-light: #ffdad6;
 
   /* Borders & Shadows */
-  --border: rgba(208, 197, 175, 0.35);
+  --border: rgba(208, 197, 175, 0.45);
   --border-color: #d0c5af;
-  --border-strong: rgba(208, 197, 175, 0.55);
+  --border-strong: rgba(140, 120, 95, 0.55);
   --shadow: rgba(28, 28, 25, 0.06);
-  --shadow-strong: rgba(28, 28, 25, 0.12);
+  --shadow-strong: rgba(28, 28, 25, 0.14);
 
   /* Inputs & Overlays */
-  --input-bg: rgba(255, 255, 255, 0.55);
+  --input-bg: rgba(255, 255, 255, 0.8);
   --overlay: rgba(28, 28, 25, 0.55);
 }
 
 /* ================================================
-   DARK MODE — "Desert Night"
-   Deep warm umber ground, soft parchment text,
-   muted gold accents — zero harsh whites
+   DARK MODE — "Desert Night" (WCAG AA+)
    ================================================ */
 .dark {
-  /* Surfaces — layered warm umber, darkest → lightest */
+  /* Surfaces */
   --bg-primary: #110E0C;
   --bg-secondary: #1B1512;
   --bg-card: #211A16;
@@ -111,34 +111,38 @@
   --bg-footer: #0A0807;
   --bg-dark-fixed: #110E0C;
 
-  /* Text — soft, warm, never pure white */
-  --text-primary: #E2CEAF;
-  --text-secondary: #B69A78;
-  --text-muted: #7A6454;
-  --text-on-dark: #E2CEAF;
+  /* Text */
+  --text-primary: #F2E4CE;
+  --text-secondary: #CBB394;
+  --text-muted: #A98B6F;
+  --text-on-dark: #F2E4CE;
 
-  /* Accents — muted so they don't glow on dark bg */
+  /* Semantic Accents + High-Contrast Foreground Pairs */
   --accent: #e9c349;
+  --on-accent: #18130e;
   --accent-hover: #d4af37;
-  --accent-dark: #C09A68;
+  --on-accent-hover: #18130e;
+  --accent-dark: #18130e;
   --gold: #e9c349;
-  --teal: #97d0da;
-  --teal-light: rgba(45, 102, 111, 0.25);
-  --terracotta: #ffb4ab;
+  --teal: #58b8a8;
+  --on-teal: #0b1c19;
+  --teal-light: rgba(88, 184, 168, 0.18);
+  --terracotta: #e06d4f;
+  --on-terracotta: #ffffff;
   --tertiary: #e1c1a4;
-  --tertiary-light: rgba(114, 90, 66, 0.3);
-  --warning: #A8802E;
-  --error-light: rgba(186, 26, 26, 0.2);
+  --tertiary-light: rgba(114, 90, 66, 0.35);
+  --warning: #d4a345;
+  --error-light: rgba(224, 109, 79, 0.18);
 
   /* Borders & Shadows */
-  --border: rgba(192, 154, 104, 0.10);
-  --border-color: rgba(192, 154, 104, 0.2);
-  --border-strong: rgba(192, 154, 104, 0.18);
+  --border: rgba(192, 154, 104, 0.16);
+  --border-color: rgba(192, 154, 104, 0.28);
+  --border-strong: rgba(192, 154, 104, 0.38);
   --shadow: rgba(0, 0, 0, 0.35);
   --shadow-strong: rgba(0, 0, 0, 0.55);
 
   /* Inputs & Overlays */
-  --input-bg: rgba(33, 26, 22, 0.85);
+  --input-bg: rgba(33, 26, 22, 0.9);
   --overlay: rgba(10, 8, 7, 0.80);
 }
 
@@ -158,6 +162,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+select option {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
 .font-arabic {
   font-family: var(--font-arabic);
 }
@@ -171,18 +180,32 @@ body {
 }
 
 /* ================================================
+   LEAFLET POPUP THEME OVERRIDES (Light & Dark Mode)
+   ================================================ */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--text-muted) !important;
+}
+
+/* ================================================
    MD3 GLASSMORPHISM UTILITIES
    ================================================ */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .dark .glass-panel {
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .glass-nav {
@@ -191,11 +214,11 @@ body {
 }
 
 .text-shadow-sm {
-  text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .text-shadow-lg {
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 
 /* ================================================
@@ -206,6 +229,14 @@ body {
   font-size: 64px;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.text-display-md {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   font-weight: 700;
 }
 
@@ -228,6 +259,13 @@ body {
   font-size: 24px;
   line-height: 1.4;
   font-weight: 600;
+}
+
+.text-title-lg {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
 }
 
 .text-body-lg {
@@ -253,13 +291,39 @@ body {
 }
 
 /* ================================================
-   GLOBAL MICRO-INTERACTIONS
+   ANIMATIONS & ACCESSIBILITY
    ================================================ */
-button, a {
-  transition: all 0.2s ease-in-out;
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
-/* Focus accessibility */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.25s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out both;
+}
+
+button, a {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -282,22 +346,17 @@ button, a {
   background: linear-gradient(180deg, var(--accent-hover) 0%, var(--tertiary) 100%);
   border-radius: 10px;
   border: 2px solid var(--bg-primary);
-  transition: all 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, var(--accent) 0%, var(--tertiary) 100%);
 }
 
-/* Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--accent-hover) var(--bg-primary);
 }
 
-/* ================================================
-   THEME TRANSITION HELPERS
-   ================================================ */
 .theme-transition {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }

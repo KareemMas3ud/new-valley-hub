@@ -76,12 +76,12 @@ class Service(models.Model):
     closing_time = models.TimeField(null=True, blank=True)
     
     # Metadata
-    image = models.URLField(max_length=500, blank=True, help_text="URL to external image (HTTPS)")
+    image = models.CharField(max_length=500, blank=True, help_text="External HTTPS URL or local /media/... path")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ['category', 'name']
+        ordering = ['-is_emergency', 'category', 'name']
 
     def __str__(self):
         return f"{self.name} ({self.category.name})"

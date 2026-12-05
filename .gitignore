@@ -22,7 +22,8 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Virtual Environment
+# Virtual Environments
+.venv/
 venv/
 env/
 ENV/
@@ -34,13 +35,10 @@ db.sqlite3-journal
 
 # Environment Variables
 .env
+*.env
 .env.local
 .env.*
-
-# Media (Optional - usually good to ignore user uploads locally)
-# media/
-# If you want to commit some initial media, keep it commented out.
-# backend/media/
+!.env.example
 
 # --- React / Node ---
 node_modules/
@@ -49,8 +47,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Production Build
+# Production & Dev Builds
 frontend/dist/
+frontend/dev-dist/
 frontend/build/
 
 # Editor / IDE

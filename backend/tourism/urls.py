@@ -8,14 +8,15 @@ from .views import (
     TeamMemberViewSet,
     GovernorProfileViewSet,
     ChatAPIView,
-    SearchAPIView
+    SearchAPIView,
+    ContactMessageAPIView,
 )
 
 router = DefaultRouter()
 router.register(r'attractions', AttractionViewSet)
-router.register(r'artifacts', DigitalArtifactViewSet)  # Legacy
-router.register(r'museum-artifacts', MuseumArtifactViewSet)  # 🏛️ Virtual Museum
-router.register(r'souvenir-assets', SouvenirAssetViewSet)  # 📸 Souvenir Maker
+router.register(r'artifacts', DigitalArtifactViewSet)
+router.register(r'museum-artifacts', MuseumArtifactViewSet)
+router.register(r'souvenir-assets', SouvenirAssetViewSet)
 router.register(r'team', TeamMemberViewSet)
 router.register(r'governor', GovernorProfileViewSet)
 
@@ -23,4 +24,5 @@ urlpatterns = [
     path('', include(router.urls)),
     path('chat/', ChatAPIView.as_view(), name='chat'),
     path('search/', SearchAPIView.as_view(), name='global-search'),
+    path('contact/', ContactMessageAPIView.as_view(), name='contact'),
 ]

@@ -123,37 +123,37 @@ Built for the **"New Valley Innovates" Hackathon 2026**, this Progressive Web Ap
 ## 🔥 Key Features
 
 ### 🤖 "Am Sa3eed" (عم سعيد) — RAG-Powered AI Chatbot
-Your personal AI local guide, powered by **Google Gemini** with Retrieval-Augmented Generation. Am Sa3eed searches the live database — attractions, hotels, and products — before every response, grounding answers in real platform data with a warm Egyptian personality.
+Your personal AI local guide, powered by **Google Gemini (`google-genai` / `gemini-3.5-flash-lite`)** with Retrieval-Augmented Generation. Am Sa3eed searches the live database — attractions, hotels, local services, and marketplace products — before every response, grounding answers in real platform data in English or Arabic.
 
 ### ✨ AI-Powered Trip Planner
-Intelligent itinerary generator with interest-based filtering (Natural / Historical / Cultural), budget tiers, smart 2-per-day scheduling, and automatic cost calculation including ticket prices.
+Gemini-powered itinerary generator that groups attractions geographically by oasis cluster (Kharga & Baris, Dakhla & Balat, Farafra & White Desert), respects interest filters (Natural / Historical / Cultural), budget tiers, optional "Must Include" landmarks, and calculates estimated trip costs in EGP with a deterministic fallback.
 
 ### 🌿 Eco-Trip Analyzer — CO₂ Carbon Footprint Calculator
-SDG 13 sustainability flagship. Uses a hardcoded triangular distance matrix (15 key New Valley locations) to calculate trip CO₂ emissions across transport modes (Walking / Electric Bus / Car), with personalized Net-Zero badges and progress visualization.
+SDG 13 sustainability flagship. Uses a comprehensive triangular road-distance matrix covering all 27 New Valley landmarks to calculate trip CO₂ emissions across transport modes (Walking / Electric Eco-Bus / Standard Gas Car), saving real transport mode and CO₂ metrics to the user's profile.
 
 ### 🏺 3D Virtual Museum with Augmented Reality
-Interactive 3D artifact gallery using `@google/model-viewer` Web Components. View ancient New Valley relics in 3D, or tap the AR button on mobile to place them in your real environment through your camera.
+Interactive 3D artifact gallery using `@google/model-viewer` Web Components and offline-safe local QR codes (`react-qr-code`). Inspect ancient New Valley relics in 3D, preview via desktop webcam AR simulator, or place them in your real space on mobile.
 
 ### 📸 Digital Souvenir Maker
-Canvas-based photo editor with Egyptian-themed backgrounds, ancient typography fonts (Hieroglyphs), stickers, and frames. Upload a personal photo, customize it, and download as PNG or save to your dashboard.
+Canvas-based postcard studio with curated New Valley photography, ancient Egyptian & hieroglyphic typography, text color swatches, font size controls, and local photo uploads. Download crisp PNG keepsakes or save them directly to your profile.
 
 ### 🛍️ Artisan Marketplace — SDG 8
-A direct economic lifeline connecting New Valley artisans to global tourists. Product cards display details, pricing, and seller contact info for peer-to-peer purchasing. Impact badges featured in the hero section.
+A direct economic lifeline connecting New Valley artisans to visitors. Product cards display authentic crafts and dates priced in **EGP**, complete with an interactive order modal, quantity/subtotal calculator, and direct seller phone & WhatsApp contact.
 
 ### 🔐 JWT Authentication & Personal Dashboard
-Secure registration/login with `djangorestframework-simplejwt`. Personal **My Trips** dashboard to save AI-generated eco-trips and custom souvenirs in a premium card layout.
+Secure registration/login with `djangorestframework-simplejwt` and automatic silent token refresh. Personal **My Trips** dashboard to manage saved eco-itineraries and custom souvenirs.
 
 ### 🗺️ Interactive Map
-Leaflet.js-powered map with clickable markers for all attractions, hotels, and services. Full offline fallback via PWA service worker.
+Leaflet.js-powered map with CartoDB Voyager desert tiles, category filters (Attractions, Hotels, Services), deep-link focus support from detail pages, and an offline fallback map via PWA service worker.
 
 ### 🔍 Global Search
-Unified search across all content types — attractions, hotels, and marketplace products — via a single API endpoint with grouped results.
+Unified search across attractions, hotels, and marketplace products via a single API endpoint with clickable detail cards and EGP pricing.
 
 ### 🆘 Emergency SOS Button
-Always-visible pulse-animated button with direct `tel:` links to local Ambulance, Police, and Tourist Police. Works offline.
+Always-visible emergency drawer with direct `tel:` links to Ambulance (123), Police (122), Tourist Police (126), and Fire Brigade (180). Works offline.
 
 ### 📴 Progressive Web App (PWA)
-Installable, offline-first architecture with `vite-plugin-pwa`. Service Worker caching, Add to Home Screen, and native-like experience on all devices.
+Installable, offline-first architecture with `vite-plugin-pwa`, Workbox caching, and responsive Light & Dark theme support.
 
 ---
 
@@ -163,42 +163,42 @@ Installable, offline-first architecture with `vite-plugin-pwa`. Service Worker c
 
 | Technology | Version | Purpose |
 |:-----------|:--------|:--------|
-| **React** | 19.2.0 | Component-based SPA with hooks |
-| **Vite** | 7.2.4 | Dev server & production bundler |
-| **Tailwind CSS** | 4.1.18 | Utility-first CSS with custom brand palette |
+| **React** | 19.2 | Component-based SPA with hooks |
+| **Vite** | 7.3 | Dev server & production bundler |
+| **Tailwind CSS** | 4.1 | Utility-first CSS with Light & Dark theme tokens |
 | **Framer Motion** | 12.x | Scroll-reveal animations & transitions |
-| **React Router DOM** | 7.13.0 | Client-side SPA routing |
-| **Axios** | 1.13.3 | HTTP client for REST API calls |
-| **React Leaflet** | 5.0.0 | Interactive map components |
-| **@google/model-viewer** | 4.1.0 | 3D/AR artifact viewing |
-| **vite-plugin-pwa** | 1.2.0 | Service Worker & offline caching |
-| **react-qr-code** | 2.0.18 | QR code generation |
-| **react-icons** | 5.5.0 | Icon library |
+| **React Router DOM** | 7.13 | Client-side SPA routing |
+| **Axios** | 1.13 | HTTP client with JWT auto-refresh interceptors |
+| **React Leaflet** | 5.0 | Interactive map components |
+| **@google/model-viewer** | 4.1 | 3D/AR artifact viewing |
+| **vite-plugin-pwa** | 1.2 | Service Worker & offline caching |
+| **react-qr-code** | 2.0 | Local offline-safe QR code generation |
+| **react-icons** | 5.5 | Icon library |
 
 ### Backend
 
 | Technology | Version | Purpose |
 |:-----------|:--------|:--------|
-| **Django** | 5.2.10 | Python web framework with ORM |
-| **Django REST Framework** | 3.16.1 | RESTful API (ViewSets & Serializers) |
-| **djangorestframework-simplejwt** | 5.5.1 | JWT access & refresh token auth |
-| **django-cors-headers** | 4.9.0 | CORS for React ↔ Django communication |
-| **google-generativeai** | 0.8.6 | Google Gemini AI SDK (Am Sa3eed chatbot) |
-| **WhiteNoise** | 6.12.0 | Static file serving in production |
-| **Pillow** | 12.1.0 | Image field handling |
-| **Gunicorn** | 23.0.0 | Production WSGI server |
-| **psycopg2-binary** | 2.9.11 | PostgreSQL adapter |
-| **dj-database-url** | 3.1.2 | DATABASE_URL parsing for deployment |
-| **python-dotenv** | 1.2.1 | `.env` file loading |
+| **Django** | 5.2 | Python web framework with ORM |
+| **Django REST Framework** | 3.16+ | RESTful API (ViewSets, Permissions & Serializers) |
+| **djangorestframework-simplejwt** | 5.5 | JWT access & refresh token auth |
+| **django-cors-headers** | 4.9 | CORS for React ↔ Django communication |
+| **google-genai** | 3.x | Official Google Gemini AI SDK (`gemini-3.5-flash-lite`) |
+| **WhiteNoise** | 6.12 | Static file serving in production |
+| **Pillow** | 12.1 | Image field handling |
+| **Gunicorn** | 23+ | Production WSGI server |
+| **psycopg2-binary** | 2.9 | PostgreSQL adapter |
+| **dj-database-url** | 3.1 | `DATABASE_URL` parsing for deployment |
+| **python-dotenv** | 1.2 | `.env` file loading |
 
 ### AI & External Services
 
 | Service | Purpose |
 |:--------|:--------|
-| **Google Gemini API** | RAG-powered chatbot & trip planning |
-| **OpenWeatherMap** | Live weather data for New Valley |
-| **OpenStreetMap / Leaflet** | Interactive map tiles |
-| **Booking.com** | Hotel reservation deep links |
+| **Google Gemini API (`google-genai`)** | RAG-powered Am Sa3eed chatbot & AI trip planner |
+| **Open-Meteo API** | Live keyless weather data for New Valley oases |
+| **OpenStreetMap / Leaflet** | Interactive geographic map tiles & desert pins |
+| **Booking.com** | Hotel reservation search links |
 
 ---
 
@@ -208,15 +208,14 @@ Installable, offline-first architecture with `vite-plugin-pwa`. Service Worker c
 new-valley-hub/
 ├── backend/                          # Django REST API
 │   ├── new_valley_hub/               # Project config (settings, urls, wsgi)
-│   ├── core/                         # Shared abstract models (BaseLocationModel)
-│   ├── tourism/                      # Main app: Attractions, Museum, Chatbot, Search, Auth
+│   ├── core/                         # Shared abstract models & permissions (IsAdminOrReadOnly)
+│   ├── tourism/                      # Main app: Attractions, Museum, Chatbot, Search, Contact, Auth
 │   │   ├── models.py                 # Attraction, MuseumArtifact, SouvenirAsset,
 │   │   │                             #   TeamMember, GovernorProfile, UserSavedTrip/Souvenir
-│   │   ├── views.py                  # Tourism ViewSets + SearchAPIView
-│   │   ├── chat_view.py              # Gemini AI chatbot (Am Sa3eed)
-│   │   ├── ai_planner.py             # AI itinerary generation
+│   │   ├── views.py                  # Tourism ViewSets, ChatAPIView, SearchAPIView, ContactMessageAPIView
+│   │   ├── ai_planner.py             # Gemini AI + geographic cluster itinerary generator
 │   │   ├── auth_views.py             # Register, SaveTrip, Souvenir (JWT-gated)
-│   │   └── serializers.py            # DRF serializers
+│   │   └── serializers.py            # DRF serializers with absolute media URL resolution
 │   ├── hospitality/                  # Hotel management app
 │   ├── services/                     # Local services directory app
 │   ├── marketplace/                  # Products marketplace app
@@ -261,7 +260,6 @@ new-valley-hub/
 │   └── package.json                  # Node.js dependencies
 │
 ├── screenshots/                      # Project screenshots for docs
-├── Technical_Documentation.md        # Full technical documentation
 ├── Feasibility_Study.md              # Engineering economics report
 └── README.md                         # This file
 ```
@@ -286,7 +284,7 @@ You will also need a **Google Gemini API Key** — [Get one free here](https://a
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/karim238253/new-valley-hub.git
+git clone https://github.com/KareemMas3ud/new-valley-hub.git
 cd new-valley-hub
 ```
 
@@ -363,8 +361,9 @@ SECRET_KEY=your-django-secret-key
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 
-# Google Gemini AI (required for chatbot)
+# Google Gemini AI (required for Am Sa3eed chatbot & AI trip planner)
 GEMINI_API_KEY=your-google-gemini-api-key
+GEMINI_MODEL=gemini-3.5-flash-lite
 
 # Database (optional — defaults to SQLite for local dev)
 # DATABASE_URL=postgresql://user:password@host:port/dbname
@@ -405,12 +404,15 @@ GEMINI_API_KEY=your-google-gemini-api-key
 | Method | Endpoint | Description | Auth |
 |--------|---------|-------------|------|
 | `GET` | `/api/tourism/attractions/` | List all tourist attractions | No |
+| `GET` | `/api/tourism/attractions/{id}/` | Retrieve a single attraction's details | No |
+| `POST` | `/api/tourism/attractions/generate_plan/` | Generate a Gemini AI oasis itinerary | No |
 | `GET` | `/api/tourism/museum-artifacts/` | List 3D museum artifacts | No |
 | `GET` | `/api/tourism/souvenir-assets/` | List souvenir maker assets | No |
 | `GET` | `/api/tourism/team/` | List team members | No |
 | `GET` | `/api/tourism/governor/` | Governor profile data | No |
 | `GET` | `/api/tourism/search/?q=...` | Global cross-model search | No |
-| `POST` | `/api/tourism/chat/` | Send message to AI chatbot | No |
+| `POST` | `/api/tourism/chat/` | Send message to Am Sa3eed AI chatbot | No |
+| `POST` | `/api/tourism/contact/` | Submit a visitor contact message | No |
 
 ### Hospitality, Services & Marketplace
 
@@ -496,6 +498,6 @@ This project is developed for educational and hackathon purposes.
 
   <br>
 
-  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/karim238253/new-valley-hub)
+  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KareemMas3ud/new-valley-hub)
   
 </div>

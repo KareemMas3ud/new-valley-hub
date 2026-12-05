@@ -1,29 +1,54 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import { BASE } from '../services/api';
+
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);   // { email, user_id }
-    const [accessToken, setAccessToken] = useState(null);
-    const [loading, setLoading] = useState(true);
+function readStoredUser() {
+    try {
+        const raw = localStorage.getItem('nvh_user');
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        localStorage.removeItem('nvh_user');
+        return null;
+    }
+}
 
-    // Restore session from localStorage on mount
-    useEffect(() => {
-        const token = localStorage.getItem('nvh_access');
-        const userData = localStorage.getItem('nvh_user');
-        if (token && userData) {
-            setAccessToken(token);
-            setUser(JSON.parse(userData));
-        }
-        setLoading(false);
-    }, []);
+export const AuthProvider = ({ children }) => {
+    const [accessToken, setAccessToken] = useState(() => localStorage.getItem('nvh_access'));
+    const [user, setUser] = useState(() => (localStorage.getItem('nvh_access') ? readStoredUser() : null));
+    const loading = false;
 
     const persist = useCallback((token, userData) => {
         localStorage.setItem('nvh_access', token);
         localStorage.setItem('nvh_user', JSON.stringify(userData));
         setAccessToken(token);
         setUser(userData);
+    }, []);
+
+    const logout = useCallback(() => {
+        localStorage.removeItem('nvh_access');
+        localStorage.removeItem('nvh_refresh');
+        localStorage.removeItem('nvh_user');
+        setAccessToken(null);
+        setUser(null);
+    }, []);
+
+    useEffect(() => {
+        const onRefreshed = (e) => {
+            if (e?.detail?.access) setAccessToken(e.detail.access);
+        };
+        const onForcedLogout = () => {
+            setAccessToken(null);
+            setUser(null);
+        };
+        window.addEventListener('nvh-auth-refreshed', onRefreshed);
+        window.addEventListener('nvh-auth-logout', onForcedLogout);
+        return () => {
+            window.removeEventListener('nvh-auth-refreshed', onRefreshed);
+            window.removeEventListener('nvh-auth-logout', onForcedLogout);
+        };
     }, []);
 
     const login = useCallback(async (email, password) => {
@@ -44,14 +69,6 @@ export const AuthProvider = ({ children }) => {
         persist(access, userData);
         return { user: userData, accessToken: access };
     }, [persist]);
-
-    const logout = useCallback(() => {
-        localStorage.removeItem('nvh_access');
-        localStorage.removeItem('nvh_refresh');
-        localStorage.removeItem('nvh_user');
-        setAccessToken(null);
-        setUser(null);
-    }, []);
 
     return (
         <AuthContext.Provider value={{ user, accessToken, loading, login, register, logout }}>

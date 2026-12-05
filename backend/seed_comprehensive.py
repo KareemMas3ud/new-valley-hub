@@ -1,8 +1,8 @@
 import os
-import django
+import shutil
 import sys
 from pathlib import Path
-from django.core.files import File
+import django
 
 # Setup Django environment
 BASE_DIR = Path(__file__).resolve().parent
@@ -10,35 +10,27 @@ sys.path.append(str(BASE_DIR))
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'new_valley_hub.settings')
 django.setup()
 
-from tourism.models import Attraction, DigitalArtifact
+from tourism.models import Attraction, GovernorProfile, SouvenirAsset
 from services.models import Service, ServiceCategory
 from hospitality.models import Hotel
 from marketplace.models import Product
 
-def seed_comprehensive_data():
-    print("🌴 Seeding COMPREHENSIVE data for New Valley Hub...")
 
-    # Clear existing data
-    print("Clearing old data...")
+def seed_comprehensive_data():
+    print("Seeding comprehensive data for New Valley Hub...")
+
+    # Clear existing catalog data (preserves auth_user, saved trips, souvenirs, team, museum 3D)
     Attraction.objects.all().delete()
-    DigitalArtifact.objects.all().delete()
     Service.objects.all().delete()
     ServiceCategory.objects.all().delete()
     Hotel.objects.all().delete()
     Product.objects.all().delete()
+    SouvenirAsset.objects.all().delete()
 
-    # Image helper
-    def attach_image(obj, filename, field_name='image'):
-        img_path = BASE_DIR / "media" / "locations" / filename
-        if img_path.exists():
-            with open(img_path, 'rb') as f:
-                getattr(obj, field_name).save(filename, File(f), save=False)
-            return True
-        return False
+    # Ensure GovernorProfile singleton exists with current defaults
+    GovernorProfile.load()
 
-    # ========== ATTRACTIONS (15+ items) ==========
-    print("\n📍 Creating Attractions...")
-    
+    # ========== ATTRACTIONS ==========
     attractions_data = [
         {
             "name": "White Desert National Park",
@@ -47,28 +39,31 @@ def seed_comprehensive_data():
             "lat": 27.3292,
             "lon": 28.1362,
             "duration": 180,
-            "price": 5.00,
-            "img": "white_desert.jpg"
+            "price": 100.00,
+            "img": "/media/locations/white_desert.jpg",
+            "addr": "Farafra Oasis, New Valley Governorate",
         },
         {
             "name": "Temple of Hibis",
             "desc": "The largest and best-preserved temple of the Persian period in Egypt. Built during the 6th century BC, it showcases stunning hieroglyphics and ancient architecture.",
             "type": "historical",
-            "lat": 25.4678,
-            "lon": 30.5516,
+            "lat": 25.4764,
+            "lon": 30.5562,
             "duration": 90,
-            "price": 10.00,
-            "img": "hibis_temple.jpg"
+            "price": 80.00,
+            "img": "/media/locations/hibis_temple.jpg",
+            "addr": "Kharga Oasis, New Valley Governorate",
         },
         {
             "name": "Al-Qasr Islamic Village",
             "desc": "A living medieval village with narrow alleys, mud-brick houses, and historic mosques. Experience traditional Egyptian desert life frozen in time.",
             "type": "cultural",
-            "lat": 25.6942,
-            "lon": 28.8920,
+            "lat": 25.6983,
+            "lon": 28.8872,
             "duration": 120,
-            "price": 0.00,
-            "img": "dakhla_village.jpg"
+            "price": 40.00,
+            "img": "/media/locations/dakhla_village.jpg",
+            "addr": "Dakhla Oasis, New Valley Governorate",
         },
         {
             "name": "Farafra Oasis",
@@ -78,17 +73,19 @@ def seed_comprehensive_data():
             "lon": 27.9715,
             "duration": 90,
             "price": 0.00,
-            "img": "farafra_oasis.jpg"
+            "img": "/media/locations/farafra_oasis.jpg",
+            "addr": "Farafra Oasis, New Valley Governorate",
         },
         {
             "name": "Crystal Mountain",
-            "desc": "A spectacular rock formation covered in quartz crystals that sparkle under the desert sun. Located between Bahareya and Farafra oases.",
+            "desc": "A spectacular rock formation covered in quartz crystals that sparkle under the desert sun. Located between Bahariya and Farafra oases.",
             "type": "natural",
-            "lat": 27.1500,
-            "lon": 28.3000,
+            "lat": 27.2660,
+            "lon": 28.2320,
             "duration": 60,
             "price": 0.00,
-            "img": "crystal_mountain.jpg"
+            "img": "/media/locations/crystal_mountain.jpg",
+            "addr": "White Desert Road, Farafra",
         },
         {
             "name": "Dakhla Oasis",
@@ -98,226 +95,243 @@ def seed_comprehensive_data():
             "lon": 29.0000,
             "duration": 240,
             "price": 0.00,
-            "img": "farafra_oasis.jpg"
+            "img": "/media/locations/dakhla_village.jpg",
+            "addr": "Dakhla Oasis, New Valley Governorate",
         },
         {
             "name": "Necropolis of Al-Bagawat",
             "desc": "One of the oldest Christian cemeteries in the world, dating back to the 3rd-7th centuries AD. Features beautifully decorated mud-brick chapels.",
             "type": "historical",
-            "lat": 25.4800,
-            "lon": 30.5400,
+            "lat": 25.4857,
+            "lon": 30.5550,
             "duration": 75,
-            "price": 8.00,
-            "img": "necropolis.jpg"
+            "price": 60.00,
+            "img": "/media/locations/necropolis.jpg",
+            "addr": "Kharga Oasis, New Valley Governorate",
         },
         {
             "name": "Kharga Oasis",
-            "desc": "The largest and most developed of the Western Desert oases. Home to ancient fortresses, roman temples, and modern amenities.",
+            "desc": "The capital and most developed of the Western Desert oases. Home to ancient fortresses, Roman temples, and modern amenities.",
             "type": "cultural",
-            "lat": 25.4400,
-            "lon": 30.5500,
+            "lat": 25.4390,
+            "lon": 30.5586,
             "duration": 180,
             "price": 0.00,
-            "img": "farafra_oasis.jpg"
-        },
-        {
-            "name": "Mut Village",
-            "desc": "The capital of Dakhla Oasis, known for its ethnographic museum, traditional crafts, and friendly locals.",
-            "type": "cultural",
-            "lat": 25.4936,
-            "lon": 28.9699,
-            "duration": 120,
-            "price": 0.00,
-            "img": "dakhla_village.jpg"
-        },
-        {
-            "name": "Bir Sahara Desert Spring",
-            "desc": "A natural hot spring in the middle of the desert providing a unique bathing experience surrounded by sand dunes.",
-            "type": "natural",
-            "lat": 27.2000,
-            "lon": 27.8000,
-            "duration": 90,
-            "price": 3.00,
-            "img": "hot_spring.jpg"
-        },
-        {
-            "name": "Deir El-Hagar Temple",
-            "desc": "A restored Roman temple dedicated to the Theban Triad. Features well-preserved hieroglyphs and stunning desert views.",
-            "type": "historical",
-            "lat": 25.5500,
-            "lon": 28.9200,
-            "duration": 60,
-            "price": 7.00,
-            "img": "hibis_temple.jpg"
-        },
-        {
-            "name": "Qasr El-Labeka",
-            "desc": "Ancient Roman fortress ruins offering panoramic views of the surrounding oasis. A photographer's paradise at sunset.",
-            "type": "historical",
-            "lat": 25.4900,
-            "lon": 30.5700,
-            "duration": 45,
-            "price": 5.00,
-            "img": "hibis_temple.jpg"
-        },
-        {
-            "name": "Muzawaka Tombs",
-            "desc": "Roman-era tombs with exceptionally well-preserved colorful paintings depicting ancient Egyptian mythology.",
-            "type": "historical",
-            "lat": 25.5000,
-            "lon": 29.1000,
-            "duration": 60,
-            "price": 6.00,
-            "img": "necropolis.jpg"
+            "img": "/media/locations/hibis.jpg",
+            "addr": "Kharga City, New Valley Governorate",
         },
         {
             "name": "Black Desert",
             "desc": "A unique landscape covered in black volcanic rocks contrasting sharply with golden sand. Perfect for off-road adventures.",
             "type": "natural",
-            "lat": 27.8000,
+            "lat": 28.0250,
             "lon": 28.7000,
             "duration": 120,
             "price": 0.00,
-            "img": "black_desert.jpg"
+            "img": "/media/locations/black_desert.jpg",
+            "addr": "Northern Farafra, New Valley Governorate",
         },
         {
-            "name": "Balat Village",
-            "desc": "An ancient Islamic village with winding streets, traditional architecture, and authentic local pottery workshops.",
-            "type": "cultural",
-            "lat": 25.5200,
-            "lon": 28.9500,
+            "name": "Qasr Al-Ghuwayta",
+            "desc": "Ancient fortress temple south of Kharga dating back to the 27th Dynasty and expanded in the Ptolemaic era.",
+            "type": "historical",
+            "lat": 25.3235,
+            "lon": 30.5528,
+            "duration": 60,
+            "price": 50.00,
+            "img": "/media/locations/qasr_ghuwayta.jpg",
+            "addr": "South Kharga, New Valley Governorate",
+        },
+        {
+            "name": "Al-Nadora Fortress",
+            "desc": "Historic Roman sandstone fortress and hilltop watchtower overlooking Kharga Oasis and ancient desert caravan routes.",
+            "type": "historical",
+            "lat": 25.4742,
+            "lon": 30.5625,
+            "duration": 60,
+            "price": 40.00,
+            "img": "/media/locations/nadora_fortress.jpg",
+            "addr": "Kharga Oasis, New Valley Governorate",
+        },
+        {
+            "name": "Temple of Dush",
+            "desc": "Roman sandstone temple and mud-brick fortress at ancient Kysis in Baris Oasis, dedicated to Serapis and Isis along the Darb el-Dush caravan route.",
+            "type": "historical",
+            "lat": 24.5762,
+            "lon": 30.7031,
             "duration": 90,
-            "price": 0.00,
-            "img": "dakhla_village.jpg"
+            "price": 50.00,
+            "img": "/media/locations/temple_of_dush.jpg",
+            "addr": "Baris Oasis, New Valley Governorate",
+        },
+        {
+            "name": "Deir El-Hagar",
+            "desc": "A restored Roman sandstone temple in Dakhla dedicated to the Theban Triad with vivid reliefs and sweeping desert views.",
+            "type": "historical",
+            "lat": 25.6644,
+            "lon": 28.8147,
+            "duration": 60,
+            "price": 50.00,
+            "img": "/media/locations/hibis_temple.jpg",
+            "addr": "Dakhla Oasis, New Valley Governorate",
+        },
+        {
+            "name": "New Valley Museum",
+            "desc": "Regional archaeological museum in Kharga housing pharaonic, Roman, Coptic, and Islamic treasures discovered across the oases.",
+            "type": "cultural",
+            "lat": 25.4385,
+            "lon": 30.5540,
+            "duration": 90,
+            "price": 50.00,
+            "img": "/media/locations/new_valley_museum.jpg",
+            "addr": "Kharga City, New Valley Governorate",
         },
         {
             "name": "Date Palm Farms",
-            "desc": "Experience traditional agriculture and taste the world-famous New Valley dates fresh from the tree.",
+            "desc": "Experience traditional oasis agriculture and taste the world-famous New Valley Siwi and Medjool dates fresh from the grove.",
             "type": "cultural",
             "lat": 25.7000,
             "lon": 28.9000,
             "duration": 60,
-            "price": 2.00,
-            "img": "date_farm.jpg"
+            "price": 20.00,
+            "img": "/media/locations/date_farm.jpg",
+            "addr": "Dakhla Oasis, New Valley Governorate",
+        },
+        {
+            "name": "Bir Sahara Desert Spring",
+            "desc": "A natural geothermal hot spring in the middle of the desert providing a restorative bathing experience surrounded by dunes.",
+            "type": "natural",
+            "lat": 27.2000,
+            "lon": 27.8000,
+            "duration": 90,
+            "price": 30.00,
+            "img": "/media/locations/hot_spring.jpg",
+            "addr": "Farafra Oasis, New Valley Governorate",
         },
     ]
 
-    created_count = 0
     for item in attractions_data:
-        obj = Attraction(
-            name=item['name'],
-            description=item['desc'],
-            attraction_type=item['type'],
-            visit_duration_minutes=item['duration'],
+        Attraction.objects.create(
+            name=item["name"],
+            description=item["desc"],
+            attraction_type=item["type"],
+            visit_duration_minutes=item["duration"],
             opening_time="08:00",
             closing_time="18:00",
-            ticket_price=item['price'],
-            latitude=item['lat'],
-            longitude=item['lon'],
-            address="New Valley Governorate, Egypt"
+            ticket_price=item["price"],
+            latitude=item["lat"],
+            longitude=item["lon"],
+            address=item["addr"],
+            image=item["img"],
         )
-        if attach_image(obj, item.get('img', '')):
-            created_count += 1
-        obj.save()
-    
-    print(f"✅ Created {len(attractions_data)} attractions ({created_count} with images)")
 
-    # ========== SERVICES ==========
-    print("\n🏥 Creating Services...")
-    
+    # ========== HIERARCHICAL SERVICE CATEGORIES & SERVICES ==========
+    p_dining = ServiceCategory.objects.create(name="Dining & Restaurants", slug="dining-restaurants", order=1)
+    p_medical = ServiceCategory.objects.create(name="Medical Infrastructure", slug="medical", order=2)
+    p_emergency = ServiceCategory.objects.create(name="Emergency Services", slug="emergency", order=3)
+    p_general = ServiceCategory.objects.create(name="General Services", slug="general-services", order=4)
+
     cats = {
-        "hospital": ServiceCategory.objects.create(name="Hospital", slug="hospital"),
-        "police": ServiceCategory.objects.create(name="Police", slug="police"),
-        "bank": ServiceCategory.objects.create(name="Bank", slug="bank"),
-        "restaurant": ServiceCategory.objects.create(name="Restaurant", slug="restaurant"),
-        "transport": ServiceCategory.objects.create(name="Transportation", slug="transport"),
-        "fuel": ServiceCategory.objects.create(name="Gas Station", slug="fuel"),
+        "restaurant": ServiceCategory.objects.create(name="Restaurant", slug="restaurant", parent=p_dining, order=1),
+        "hospital": ServiceCategory.objects.create(name="Hospital", slug="hospital", parent=p_medical, order=1),
+        "police": ServiceCategory.objects.create(name="Police", slug="police", parent=p_emergency, order=1),
+        "bank": ServiceCategory.objects.create(name="Bank", slug="bank", parent=p_general, order=1),
+        "transport": ServiceCategory.objects.create(name="Transportation", slug="transport", parent=p_general, order=2),
+        "fuel": ServiceCategory.objects.create(name="Gas Station", slug="fuel", parent=p_general, order=3),
     }
 
     services_data = [
-        {"name": "Kharga General Hospital", "cat": "hospital", "lat": 25.4400, "lon": 30.5500, "phone": "+20 92 792 0011", "emergency": True},
-        {"name": "Dakhla Hospital", "cat": "hospital", "lat": 25.5000, "lon": 29.0000, "phone": "+20 92 782 1234", "emergency": True},
-        {"name": "Tourism Police Kharga", "cat": "police", "lat": 25.4350, "lon": 30.5480, "phone": "126", "emergency": True},
-        {"name": "Dakhla Police Station", "cat": "police", "lat": 25.4950, "lon": 28.9950, "phone": "122", "emergency": True},
-        {"name": "National Bank of Egypt - Kharga", "cat": "bank", "lat": 25.4420, "lon": 30.5550, "phone": "+20 92 792 3456", "emergency": False},
-        {"name": "Banque Misr - Dakhla", "cat": "bank", "lat": 25.4970, "lon": 28.9720, "phone": "+20 92 782 5678", "emergency": False},
-        {"name": "Oasis Bedouin Restaurant", "cat": "restaurant", "lat": 25.4380, "lon": 30.5600, "phone": "+20 100 123 4567", "emergency": False},
-        {"name": "Desert Rose Café", "cat": "restaurant", "lat": 25.4950, "lon": 28.9730, "phone": "+20 100 234 5678", "emergency": False},
-        {"name": "Kharga Bus Station", "cat": "transport", "lat": 25.4450, "lon": 30.5450, "phone": "+20 92 792 7890", "emergency": False},
-        {"name": "Farafra Gas Station", "cat": "fuel", "lat": 27.0600, "lon": 27.9700, "phone": "+20 100 345 6789", "emergency": False},
+        {"name": "Kharga General Hospital", "cat": "hospital", "lat": 25.4400, "lon": 30.5500, "phone": "+20 92 292 0011", "emergency": True, "is_24": True},
+        {"name": "Dakhla Hospital", "cat": "hospital", "lat": 25.5000, "lon": 29.0000, "phone": "+20 92 282 1234", "emergency": True, "is_24": True},
+        {"name": "Tourism Police Kharga", "cat": "police", "lat": 25.4350, "lon": 30.5480, "phone": "126", "emergency": True, "is_24": True},
+        {"name": "Dakhla Police Station", "cat": "police", "lat": 25.4950, "lon": 28.9950, "phone": "122", "emergency": True, "is_24": True},
+        {"name": "National Bank of Egypt - Kharga", "cat": "bank", "lat": 25.4420, "lon": 30.5550, "phone": "+20 92 292 3456", "emergency": False, "is_24": False},
+        {"name": "Banque Misr - Dakhla", "cat": "bank", "lat": 25.4970, "lon": 28.9720, "phone": "+20 92 282 5678", "emergency": False, "is_24": False},
+        {"name": "Oasis Bedouin Restaurant", "cat": "restaurant", "lat": 25.4380, "lon": 30.5600, "phone": "+20 100 123 4567", "emergency": False, "is_24": False},
+        {"name": "Desert Rose Café", "cat": "restaurant", "lat": 25.4950, "lon": 28.9730, "phone": "+20 100 234 5678", "emergency": False, "is_24": False},
+        {"name": "Kharga Bus Station", "cat": "transport", "lat": 25.4450, "lon": 30.5450, "phone": "+20 92 292 7890", "emergency": False, "is_24": True},
+        {"name": "Farafra Gas Station", "cat": "fuel", "lat": 27.0600, "lon": 27.9700, "phone": "+20 100 345 6789", "emergency": False, "is_24": True},
     ]
 
     for item in services_data:
         Service.objects.create(
-            name=item['name'],
-            description=f"Essential service: {item['cat']}. Contact: {item['phone']}",
-            category=cats[item['cat']],
-            is_emergency=item['emergency'],
-            latitude=item['lat'],
-            longitude=item['lon'],
-            address="New Valley, Egypt",
-            phone_number=item['phone']
+            name=item["name"],
+            description=f"Essential local service in New Valley ({item['cat']}).",
+            category=cats[item["cat"]],
+            is_emergency=item["emergency"],
+            is_24_hours=item["is_24"],
+            latitude=item["lat"],
+            longitude=item["lon"],
+            address="New Valley Governorate, Egypt",
+            phone_number=item["phone"],
         )
-    
-    print(f"✅ Created {len(services_data)} services in {len(cats)} categories")
 
     # ========== HOTELS ==========
-    print("\n🏨 Creating Hotels...")
-    
     hotels_data = [
-        {"name": "Sol Y Mar Pioneers Hotel", "stars": 4, "price": "$$", "lat": 25.4500, "lon": 30.5400},
-        {"name": "Qasr El-Bagawat Hotel", "stars": 3, "price": "$", "lat": 25.4800, "lon": 30.5300},
-        {"name": "Badawiya Hotel Farafra", "stars": 3, "price": "$$", "lat": 27.0600, "lon": 27.9700},
-        {"name": "Desert Lodge Dakhla", "stars": 4, "price": "$$$", "lat": 25.4950, "lon": 28.9700},
-        {"name": "Al Tarfa Desert Sanctuary", "stars": 5, "price": "$$$$", "lat": 25.5000, "lon": 28.9500},
-        {"name": "Mut Garden Retreat", "stars": 3, "price": "$", "lat": 25.4936, "lon": 28.9699},
+        {"name": "Sol Y Mar Pioneers Hotel", "stars": 4, "price": "$$", "lat": 25.4500, "lon": 30.5400, "img": "/media/hotels/luxury_hotel.jpg", "phone": "+20 92 292 7982"},
+        {"name": "Qasr El-Bagawat Hotel", "stars": 3, "price": "$", "lat": 25.4800, "lon": 30.5300, "img": "/media/hotels/budget_hotel.jpg", "phone": "+20 92 292 6140"},
+        {"name": "Badawiya Hotel Farafra", "stars": 3, "price": "$$", "lat": 27.0600, "lon": 27.9700, "img": "/media/hotels/boutique_hotel.jpg", "phone": "+20 92 251 0060"},
+        {"name": "Desert Lodge Dakhla", "stars": 4, "price": "$$$", "lat": 25.4950, "lon": 28.9700, "img": "/media/hotels/boutique_hotel.jpg", "phone": "+20 92 282 1500"},
+        {"name": "Al Tarfa Desert Sanctuary", "stars": 5, "price": "$$$", "lat": 25.5000, "lon": 28.9500, "img": "/media/hotels/luxury_hotel.jpg", "phone": "+20 92 282 8800"},
     ]
 
     for item in hotels_data:
         Hotel.objects.create(
-            name=item['name'],
-            description=f"{item['stars']}-star accommodation with authentic desert hospitality and modern amenities.",
-            stars=item['stars'],
-            price_range=item['price'],
-            booking_url="https://www.booking.com/searchresults.html?ss=New+Valley+Egypt",
-            latitude=item['lat'],
-            longitude=item['lon'],
-            address="New Valley, Egypt",
-            phone_number="+20 92 7XX XXXX"
+            name=item["name"],
+            description=f"{item['stars']}-star eco-accommodation with authentic oasis hospitality.",
+            stars=item["stars"],
+            price_range=item["price"],
+            booking_url=f"https://www.booking.com/searchresults.html?ss={item['name'].replace(' ', '+')}+Egypt",
+            latitude=item["lat"],
+            longitude=item["lon"],
+            address="New Valley Governorate, Egypt",
+            phone_number=item["phone"],
+            image=item["img"],
         )
-    
-    print(f"✅ Created {len(hotels_data)} hotels")
 
-    # ========== MARKETPLACE PRODUCTS ==========
-    print("\n🛍️ Creating Marketplace Products...")
-    
+    # ========== MARKETPLACE PRODUCTS (EGP) ==========
     products_data = [
-        {"name": "Organic Medjool Dates (1kg)", "desc": "Premium dates from the oasis farms", "price": 12.00, "seller": "Kharga Farm Co-op", "contact": "+20 100 111 2222"},
-        {"name": "Handwoven Palm Basket", "desc": "Traditional palm leaf basket by local artisans", "price": 18.00, "seller": "Dakhla Crafts", "contact": "+20 100 222 3333"},
-        {"name": "Desert Honey (500g)", "desc": "Pure wildflower honey from desert blooms", "price": 15.00, "seller": "Oasis Apiary", "contact": "+20 100 333 4444"},
-        {"name": "Siwi Pottery Set", "desc": "Hand-painted ceramic plates and bowls", "price": 25.00, "seller": "Mut Pottery", "contact": "+20 100 444 5555"},
-        {"name": "Embroidered Bedouin Scarf", "desc": "Colorful traditional scarf with authentic patterns", "price": 20.00, "seller": "Desert Textiles", "contact": "+20 100 555 6666"},
+        {"name": "Organic Medjool Dates (1kg)", "desc": "Premium sun-ripened dates from Kharga oasis farms", "price": 240.00, "seller": "Kharga Farm Co-op", "contact": "+20 100 111 2222"},
+        {"name": "Handwoven Palm Basket", "desc": "Traditional palm-frond basket crafted by Dakhla artisans", "price": 320.00, "seller": "Dakhla Crafts", "contact": "+20 100 222 3333"},
+        {"name": "Desert Honey (500g)", "desc": "Pure raw wildflower honey harvested from oasis blooms", "price": 380.00, "seller": "Oasis Apiary", "contact": "+20 100 333 4444"},
+        {"name": "Siwi Pottery Set", "desc": "Hand-painted clay plates and bowls fired in traditional kilns", "price": 550.00, "seller": "Mut Pottery", "contact": "+20 100 444 5555"},
+        {"name": "Embroidered Bedouin Scarf", "desc": "Hand-embroidered heritage desert scarf with authentic motifs", "price": 450.00, "seller": "Desert Textiles", "contact": "+20 100 555 6666"},
     ]
 
     for item in products_data:
-        obj = Product(
-            name=item['name'],
-            description=item['desc'],
-            price=item['price'],
-            seller_name=item['seller'],
-            seller_contact=item['contact']
+        Product.objects.create(
+            name=item["name"],
+            description=item["desc"],
+            price=item["price"],
+            seller_name=item["seller"],
+            seller_contact=item["contact"],
+            image="/media/products/dates.jpg",
         )
-        # Attach product image if available
-        img_path = BASE_DIR / "media" / "products" / "dates.jpg"
-        if img_path.exists():
-            with open(img_path, 'rb') as f:
-                obj.image.save("dates.jpg", File(f), save=False)
-        obj.save()
 
-    print("\n🎉 COMPREHENSIVE SEEDING COMPLETE!")
-    print(f"Total: {Attraction.objects.count()} attractions, {Service.objects.count()} services, ")
-    print(f"       {Hotel.objects.count()} hotels, {Product.objects.count()} products")
+    # ========== SOUVENIR BACKGROUNDS ==========
+    souvenir_dir = BASE_DIR / "media" / "souvenir" / "assets"
+    souvenir_dir.mkdir(parents=True, exist_ok=True)
+    for order, (title, fname) in enumerate([
+        ("White Desert Chalk Formations", "white_desert.jpg"),
+        ("Temple of Hibis", "hibis_temple.jpg"),
+        ("Farafra Oasis Palms", "farafra_oasis.jpg"),
+        ("Crystal Mountain", "crystal_mountain.jpg"),
+    ], start=1):
+        src = BASE_DIR / "media" / "locations" / fname
+        if src.exists():
+            shutil.copy2(src, souvenir_dir / fname)
+            SouvenirAsset.objects.create(
+                name=title,
+                category="background",
+                image_file=f"souvenir/assets/{fname}",
+                display_order=order,
+            )
 
-if __name__ == '__main__':
+    print(
+        f"Seeding complete: {Attraction.objects.count()} attractions, {Service.objects.count()} services, "
+        f"{Hotel.objects.count()} hotels, {Product.objects.count()} products, {SouvenirAsset.objects.count()} souvenir assets."
+    )
+
+
+if __name__ == "__main__":
     seed_comprehensive_data()
-
