@@ -471,3 +471,90 @@ class SecurityAndAPITests(TestCase):
         self.assertTrue(res.data.get("fallback"))
         # Must NOT retry a second model after 403 auth error
         self.assertEqual(mock_client.models.generate_content.call_count, 1)
+
+    def test_chat_api_strict_per_message_language_enforcement(self):
+        import os
+        import re
+        from unittest.mock import MagicMock, patch
+        from .models import GovernorProfile, TeamMember
+
+        ar_re = re.compile(r"[\u0600-\u06FF]")
+        TeamMember.objects.create(name="Kareem Mas3ud", role="Electrical and Communication Engineer")
+        gov = GovernorProfile.load()
+        gov.name = "الدكتورة / حنان مجدي نور الدين"
+        gov.title = "محافظ الوادي الجديد"
+        gov.welcome_message = "أهلاً بكم في محافظة الوادي الجديد."
+        gov.save()
+
+        # 1. Verify Gemini prompt & system_instruction for English turn have ZERO Arabic script
+        captured_calls = []
+
+        def fake_generate_content(**kwargs):
+            captured_calls.append(kwargs)
+            resp = MagicMock()
+            resp.text = (
+                "Here are the top Kharga highlights."
+                if "100% in natural, warm, direct English" in kwargs["contents"]
+                else "دي أهم المعالم في الخارجة."
+            )
+            return resp
+
+        mock_client = MagicMock()
+        mock_client.models.generate_content.side_effect = fake_generate_content
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "fake-key-for-test"}):
+            with patch("tourism.views.genai.Client", return_value=mock_client):
+                en_res = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "What are the best places to visit in Kharga Oasis?"},
+                    format="json",
+                )
+                self.assertEqual(en_res.status_code, 200)
+                self.assertEqual(en_res.data.get("language"), "en")
+                self.assertFalse(en_res.data.get("fallback"))
+                self.assertIsNone(ar_re.search(en_res.data["response"]))
+
+                en_call = captured_calls[0]
+                en_sys = en_call["config"].system_instruction
+                self.assertIsNone(ar_re.search(en_sys), "English system_instruction must contain zero Arabic characters")
+                self.assertIsNone(ar_re.search(en_call["contents"]), "English prompt contents must contain zero Arabic characters")
+                self.assertIn("CRITICAL LANGUAGE RULE", en_sys)
+                self.assertIn("PER-TURN LANGUAGE INSTRUCTION", en_call["contents"])
+
+                # 2. Verify Arabic turn enforces Egyptian Arabic
+                ar_res = self.client.post(
+                    "/api/tourism/chat/",
+                    {"message": "إيه أفضل الأماكن في الخارجة؟"},
+                    format="json",
+                )
+                self.assertEqual(ar_res.status_code, 200)
+                self.assertEqual(ar_res.data.get("language"), "ar")
+                ar_call = captured_calls[1]
+                self.assertIn("Egyptian Arabic", ar_call["config"].system_instruction)
+                self.assertIn("Egyptian Arabic", ar_call["contents"])
+
+        # 3. Verify grounded fallback outputs pure English (zero Arabic) even for Governor & general English queries
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}):
+            for msg in [
+                "Who is the governor of New Valley?",
+                "Hello, tell me about New Valley!",
+                "What are the best hotels in Dakhla?",
+                "Why should New Valley Hub win the hackathon?",
+            ]:
+                res = self.client.post("/api/tourism/chat/", {"message": msg}, format="json")
+                self.assertEqual(res.status_code, 200)
+                self.assertTrue(res.data.get("fallback"))
+                self.assertEqual(res.data.get("language"), "en")
+                self.assertIsNone(
+                    ar_re.search(res.data["response"]),
+                    f"English fallback leaked Arabic for {msg!r}: {res.data['response']!r}",
+                )
+
+            ar_gov = self.client.post(
+                "/api/tourism/chat/",
+                {"message": "مين محافظ الوادي الجديد؟"},
+                format="json",
+            )
+            self.assertEqual(ar_gov.status_code, 200)
+            self.assertEqual(ar_gov.data.get("language"), "ar")
+            self.assertIsNotNone(ar_re.search(ar_gov.data["response"]))

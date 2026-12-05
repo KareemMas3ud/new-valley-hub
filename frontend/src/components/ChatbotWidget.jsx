@@ -211,7 +211,7 @@ const renderFormattedMessage = (text, isRtlMsg, isUser, lang, onNavigate) => {
 const getGreetingText = (lang) =>
     lang === 'ar'
         ? 'أهلاً بك يا صديقي! أنا عم سعيد، مرشدك المحلي في محافظة الوادي الجديد. اسألني عن المعالم السياحية، الفنادق، الحرف اليدوية، أو خطط رحلتك في الواحات!'
-        : 'Welcome! I am Am Sa3eed (عم سعيد), your local New Valley guide. Ask me about attractions, hotels, local crafts, or desert eco-trip tips!';
+        : 'Welcome! I am Am Sa3eed, your local New Valley guide. Ask me about attractions, hotels, local crafts, or desert eco-trip tips!';
 
 const ChatbotWidget = () => {
     const { lang, isRtl, t } = useLanguage();
@@ -357,13 +357,13 @@ const ChatbotWidget = () => {
                 setMessages((prev) => [...prev, { text: response.data.response, sender: 'ai' }]);
             } catch (error) {
                 console.error('Error sending chat message:', error?.response?.data || error.message);
+                const userWroteArabic = /[\u0600-\u06FF]/.test(trimmed);
                 setMessages((prev) => [
                     ...prev,
                     {
-                        text:
-                            lang === 'ar'
-                                ? 'عذراً، أواجه صعوبة في الاتصال الآن. يمكنك استكشاف /map أو /planner أو المحاولة مجدداً بعد لحظات!'
-                                : 'Sorry, I am having trouble connecting right now. You can explore /map or /planner, or try again in a moment!',
+                        text: userWroteArabic
+                            ? 'عذراً، أواجه صعوبة في الاتصال الآن. يمكنك استكشاف /map أو /planner أو المحاولة مجدداً بعد لحظات!'
+                            : 'Sorry, I am having trouble connecting right now. You can explore /map or /planner, or try again in a moment!',
                         sender: 'ai',
                     },
                 ]);
@@ -371,7 +371,7 @@ const ChatbotWidget = () => {
                 setIsLoading(false);
             }
         },
-        [isLoading, lang, stopListening, stopSpeech]
+        [isLoading, stopListening, stopSpeech]
     );
 
     const handleSendMessage = (e) => {
@@ -549,7 +549,7 @@ const ChatbotWidget = () => {
                                         msg.text,
                                         isRtlMsg,
                                         isUser,
-                                        lang,
+                                        isRtlMsg ? 'ar' : 'en',
                                         handleRouteChipNavigate
                                     )}
 
