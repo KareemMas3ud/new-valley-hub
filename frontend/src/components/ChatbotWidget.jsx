@@ -9,15 +9,112 @@ const hasArabicDominance = (text) => {
     return arabicChars > 0 && arabicChars >= latinChars;
 };
 
-const renderFormattedText = (text) => {
+const renderInlineTokens = (text, keyPrefix = '') => {
+    if (!text) return null;
+    // Isolate quoted Latin proper nouns (e.g., "New Valley Hub", "Team SandScript") with <bdi dir="ltr">
+    const segments = String(text).split(/("[^"\n]*[A-Za-z][^"\n]*")/g);
+    return segments.map((seg, i) => {
+        if (seg.startsWith('"') && seg.endsWith('"') && /[A-Za-z]/.test(seg)) {
+            return (
+                <bdi key={`${keyPrefix}-q-${i}`} dir="ltr" className="inline font-medium">
+                    {seg}
+                </bdi>
+            );
+        }
+        return <React.Fragment key={`${keyPrefix}-t-${i}`}>{seg}</React.Fragment>;
+    });
+};
+
+const renderInlineBoldAndQuotes = (text, lineIdx) => {
     if (!text) return null;
     const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
     return parts.map((part, idx) => {
         if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-            return <strong key={idx}>{part.slice(2, -2)}</strong>;
+            return (
+                <strong key={`b-${lineIdx}-${idx}`} className="font-bold">
+                    {renderInlineTokens(part.slice(2, -2), `bi-${lineIdx}-${idx}`)}
+                </strong>
+            );
         }
-        return <React.Fragment key={idx}>{part}</React.Fragment>;
+        return (
+            <React.Fragment key={`p-${lineIdx}-${idx}`}>
+                {renderInlineTokens(part, `pi-${lineIdx}-${idx}`)}
+            </React.Fragment>
+        );
     });
+};
+
+const renderFormattedMessage = (text, isRtl, isUser) => {
+    if (!text) return null;
+    const lines = String(text).replace(/\r\n/g, '\n').split('\n');
+    const blocks = [];
+
+    lines.forEach((rawLine, idx) => {
+        const line = rawLine.trim();
+        if (!line) {
+            return;
+        }
+
+        const bulletMatch = line.match(/^(?:[•\-*]|\u2022)\s+(.+)$/);
+        if (bulletMatch) {
+            blocks.push(
+                <div
+                    key={`line-${idx}`}
+                    dir={isRtl ? 'rtl' : 'auto'}
+                    className="flex items-start gap-2 leading-relaxed"
+                    style={{ unicodeBidi: 'plaintext', textAlign: isRtl ? 'right' : 'start' }}
+                >
+                    <span
+                        className="shrink-0 font-bold mt-[1px]"
+                        style={{ color: isUser ? 'var(--on-accent)' : 'var(--accent)' }}
+                        aria-hidden="true"
+                    >
+                        •
+                    </span>
+                    <span className="flex-1 min-w-0 whitespace-pre-line">
+                        {renderInlineBoldAndQuotes(bulletMatch[1], idx)}
+                    </span>
+                </div>
+            );
+            return;
+        }
+
+        const numberedMatch = line.match(/^((?:\d+|[٠-٩]+)[.)])\s+(.+)$/);
+        if (numberedMatch) {
+            blocks.push(
+                <div
+                    key={`line-${idx}`}
+                    dir={isRtl ? 'rtl' : 'auto'}
+                    className="flex items-start gap-2 leading-relaxed"
+                    style={{ unicodeBidi: 'plaintext', textAlign: isRtl ? 'right' : 'start' }}
+                >
+                    <span
+                        className="shrink-0 font-bold"
+                        style={{ color: isUser ? 'var(--on-accent)' : 'var(--accent)' }}
+                    >
+                        {numberedMatch[1]}
+                    </span>
+                    <span className="flex-1 min-w-0 whitespace-pre-line">
+                        {renderInlineBoldAndQuotes(numberedMatch[2], idx)}
+                    </span>
+                </div>
+            );
+            return;
+        }
+
+        blocks.push(
+            <p
+                key={`line-${idx}`}
+                dir={isRtl ? 'rtl' : 'auto'}
+                className="whitespace-pre-line leading-relaxed"
+                style={{ unicodeBidi: 'plaintext', textAlign: isRtl ? 'right' : 'start' }}
+            >
+                {renderInlineBoldAndQuotes(line, idx)}
+            </p>
+        );
+    });
+
+    return <div className="space-y-2">{blocks}</div>;
 };
 
 const ChatbotWidget = () => {
@@ -126,8 +223,8 @@ const ChatbotWidget = () => {
                                 className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}
                             >
                                 <div
-                                    dir={isRtl ? 'rtl' : 'auto'}
-                                    className={`max-w-[84%] rounded-2xl px-4 py-3 text-sm shadow-sm ${msg.sender === 'user' ? 'rounded-br-none' : 'rounded-bl-none'} ${isRtl ? 'text-right' : 'text-left'}`}
+                                    dir={isRtl ? 'rtl' : 'ltr'}
+                                    className={`max-w-[86%] rounded-2xl px-4 py-3 text-sm shadow-sm ${msg.sender === 'user' ? 'rounded-br-none' : 'rounded-bl-none'} ${isRtl ? 'text-right' : 'text-left'}`}
                                     style={
                                         msg.sender === 'user'
                                             ? {
@@ -143,13 +240,7 @@ const ChatbotWidget = () => {
                                             }
                                     }
                                 >
-                                    <p
-                                        dir="auto"
-                                        className="whitespace-pre-wrap leading-relaxed"
-                                        style={{ unicodeBidi: 'plaintext', textAlign: isRtl ? 'right' : 'start' }}
-                                    >
-                                        {renderFormattedText(msg.text)}
-                                    </p>
+                                    {renderFormattedMessage(msg.text, isRtl, msg.sender === 'user')}
                                 </div>
                             </div>
                         );
