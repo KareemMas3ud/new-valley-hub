@@ -1,21 +1,28 @@
-flowchart TD
-    HC["Hotel Commissions\n12-15%"]
-    MF["Marketplace Fees\n10%"]
-    SL["Sponsored Listings\nMRR"]
-    B2G["B2G Licensing\nWhite Label"]
-    NVH{{"New Valley Hub Gateway\nCentral Processing & AI Routing"}}
-    VAL["Project Net Cash Flow & Valuation"]
+flowchart LR
+    subgraph MOAT["UN SDG 8 Social Impact & Acquisition Moat"]
+        ART["Local Oasis Artisans (14+ Products)<br/>0% Marketplace Commission"]
+    end
 
-    HC -- "Booking GMV" --> NVH
-    MF -- "Commerce GMV" --> NVH
-    SL -- "Subscription MRR" --> NVH
-    B2G -- "Annual SaaS" --> NVH
+    subgraph REV["Sustainable Commercial Revenue Engines"]
+        H["Hotel & Eco-Lodge Commissions (12–15%)<br/>Year 1: EGP 1,635,000"]
+        SP["B2B Eco-Lodge & Safari Sponsored Listings<br/>Year 1: EGP 75,000 (Reallocated +45.5k)"]
+        GR["Hackathon Foundation Grant<br/>Month 1: EGP 200,000"]
+        SUB["Premium Subscriptions (Year 2+)<br/>Traveler 99 / Business 499 EGP/mo"]
+        B2G["B2G White-Label Governorate Licensing<br/>Year 2–4: EGP 300k -> 1.5M"]
+    end
 
-    NVH ==> VAL
+    subgraph COST["Lean Launch Cost Discipline"]
+        INF["Actual Launch Spend: $40 (EGP 2,050)<br/>$30 Vercel+PythonAnywhere+Namecheap<br/>+ $10 Third-Party Security Audit"]
+        AI["Gemini Flash-Lite + Free DB Fallback<br/>Year 1 Total Outflow: EGP 205,900"]
+    end
 
-    style NVH fill:#2c3e50,stroke:#f39c12,stroke-width:3px,color:#fff
-    style HC fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50
-    style MF fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50
-    style SL fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50
-    style B2G fill:#ecf0f1,stroke:#bdc3c7,color:#2c3e50
-    style VAL fill:#27ae60,stroke:#2ecc71,stroke-width:2px,color:#fff
+    subgraph OUTCOME["Financial Outcomes (EGP)"]
+        Y1["Year 1 Net Cash Flow<br/>EGP 1,704,100 (89.2% Margin)<br/>Break-Even: Month 4"]
+        Y4["Year 4 Cumulative Balance<br/>EGP 22,104,100"]
+    end
+
+    ART -. "Drives Organic Traffic & Trust" .-> REV
+    H & SP & GR --> Y1
+    INF & AI --> Y1
+    Y1 --> Y4
+    SUB & B2G --> Y4

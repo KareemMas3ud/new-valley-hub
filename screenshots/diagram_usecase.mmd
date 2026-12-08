@@ -1,66 +1,33 @@
 flowchart LR
-    GUEST["Guest (Unregistered)"]
-    USER["Registered User"]
-    ADMIN["Admin"]
+    GUEST["Guest Traveler"]
+    USER["Registered Traveler"]
+    ADMIN["System Administrator"]
 
-    subgraph SYS["New Valley Hub System"]
-        UC1(["Browse Attractions"])
-        UC2(["Browse Hotels"])
-        UC3(["Browse Local Services"])
-        UC4(["View Interactive Map"])
-        UC5(["Chat with AI Guide"])
-        UC6(["Global Search"])
-        UC7(["Browse Marketplace"])
-        UC8(["View Virtual Museum / AR"])
-        UC9(["Create Digital Souvenir"])
-        UC10(["Plan Trip & Calculate CO2"])
-        UC11(["Register / Login"])
-        UC12(["Save Trip to Account"])
-        UC13(["Save Souvenir to Account"])
-        UC14(["View My Saved Trips"])
-        UC15(["Delete Saved Item"])
-        UC16(["Manage Content CRUD"])
-        UC17(["Configure Gemini API Key"])
-        UC18(["Manage Users"])
+    subgraph SYS["New Valley Hub V2 Ecosystem"]
+        UC1(["Explore 52 Attractions & Neural Audio Guide"])
+        UC2(["Toggle Bilingual AR / EN (RTL / LTR)"])
+        UC3(["Browse 16 Hotels & Eco-Lodges"])
+        UC4(["Browse 33 Services & Safari Checklist"])
+        UC5(["Navigate Clustered Map & Category Pins"])
+        UC6(["Voice/Text Chat with Am Sa3eed AI"])
+        UC7(["Shop 0% Commission Artisan Marketplace & Cart"])
+        UC8(["Inspect 3D Virtual Museum & Mobile AR"])
+        UC9(["Craft Royal Hieroglyphic Digital Souvenir"])
+        UC10(["Generate Eco-Trip, Route Map & Offline Eco-Pass QR"])
+        UC11(["Trigger GPS Desert Rescue SOS (Offline)"])
+        UC12(["Collect 5-Oasis Explorer Passport Stamps"])
+        UC13(["Case-Insensitive Register / Login (JWT)"])
+        UC14(["Save Eco-Trips & Souvenirs to Account"])
+        UC15(["Manage Saved Trips & Souvenirs"])
+        UC16(["Manage Catalog CRUD (Django Admin)"])
+        UC17(["Manage Users & Permissions"])
 
-        AUTH(["Authentication"])
-        JWT(["JWT Token Issued"])
-        AUTHCHECK(["Check Auth Token"])
-
-        UC11 -. "include" .-> AUTH
-        AUTH -. "extend" .-> JWT
-        UC12 -. "include" .-> AUTHCHECK
-        UC13 -. "include" .-> AUTHCHECK
-        UC14 -. "include" .-> AUTHCHECK
-        UC15 -. "extend"  .-> UC14
-        UC5  -. "include" .-> UC6
+        JWT(["SimpleJWT Access + Auto-Refresh"])
+        UC13 -. "issues" .-> JWT
+        UC14 -. "requires" .-> JWT
+        UC15 -. "requires" .-> JWT
     end
 
-    GUEST --> UC1
-    GUEST --> UC2
-    GUEST --> UC3
-    GUEST --> UC4
-    GUEST --> UC5
-    GUEST --> UC7
-    GUEST --> UC8
-    GUEST --> UC9
-    GUEST --> UC10
-    GUEST --> UC11
-
-    USER --> UC1
-    USER --> UC2
-    USER --> UC3
-    USER --> UC4
-    USER --> UC5
-    USER --> UC6
-    USER --> UC7
-    USER --> UC8
-    USER --> UC9
-    USER --> UC10
-    USER --> UC12
-    USER --> UC13
-    USER --> UC14
-
-    ADMIN --> UC16
-    ADMIN --> UC17
-    ADMIN --> UC18
+    GUEST --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10 & UC11 & UC12 & UC13
+    USER --> UC1 & UC2 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10 & UC11 & UC12 & UC14 & UC15
+    ADMIN --> UC16 & UC17

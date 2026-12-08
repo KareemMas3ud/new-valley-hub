@@ -1,503 +1,283 @@
 <div align="center">
-  <img src="screenshots/Logo.png" alt="New Valley Hub Logo" width="500">
-  
-  <h1>New Valley Hub (بوابة الوادي الجديد) 🏜️</h1>
-  
-  <p><strong>The AI-Powered Gateway to Al Wadi Al Jadid</strong></p>
-  <p><em>Discover Egypt's Hidden Oasis Through Premium Digital Tourism</em></p>
-  
+  <img src="screenshots/Logo.png" alt="New Valley Hub Logo" width="260">
+
+  <h1>New Valley Hub (بوابة الوادي الجديد)</h1>
+
+  <p><strong>Egypt's Bilingual AI-Powered Digital Tourism & Heritage Gateway for Al Wadi Al Jadid</strong></p>
+  <p><em>5 Administrative Oases + Gilf Kebir · 52 Verified Landmarks · 0% Artisan Commission (UN SDG 8) · Offline-Ready PWA</em></p>
+
   <p>
-    <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License MIT">
-    <img src="https://img.shields.io/badge/Build-Passing-brightgreen.svg" alt="Build Status">
-    <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React">
-    <img src="https://img.shields.io/badge/Django-5.2-092E20?style=flat-square&logo=django&logoColor=white" alt="Django">
-    <img src="https://img.shields.io/badge/Tailwind_CSS-4.1-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
-    <img src="https://img.shields.io/badge/Google_Gemini-AI-8E75B2?style=flat-square&logo=google&logoColor=white" alt="Google Gemini">
-    <img src="https://img.shields.io/badge/PWA-Enabled-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA">
+    <a href="https://newvalley.kareemmas3ud.me">
+      <img src="https://img.shields.io/badge/Live_Platform-newvalley.kareemmas3ud.me-F59E0B?style=for-the-badge&logo=vercel&logoColor=14100C" alt="Live Production Platform">
+    </a>
+    <a href="#-security-architecture--independent-audit">
+      <img src="https://img.shields.io/badge/Security_Audit-Third--Party_Verified_%26_Remediated-10B981?style=for-the-badge&logo=shield&logoColor=white" alt="Independent Security Audit Verified">
+    </a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=14100C" alt="React 19.2">
+    <img src="https://img.shields.io/badge/Vite-7.2-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7">
+    <img src="https://img.shields.io/badge/Tailwind_CSS-4.1-F59E0B?style=flat-square&logo=tailwindcss&logoColor=14100C" alt="Tailwind CSS 4">
+    <img src="https://img.shields.io/badge/Django-5.2_LTS-092E20?style=flat-square&logo=django&logoColor=white" alt="Django 5.2 LTS">
+    <img src="https://img.shields.io/badge/google--genai-Gemini_Flash--Lite-8E75B2?style=flat-square&logo=google&logoColor=white" alt="Google Gemini">
+    <img src="https://img.shields.io/badge/PWA-Workbox_Offline-5A0FC8?style=flat-square&logo=pwa&logoColor=white" alt="PWA">
+    <img src="https://img.shields.io/badge/Bilingual-AR_RTL_%2F_EN_LTR-D97706?style=flat-square" alt="Bilingual AR/EN">
   </p>
   <p>
-    <img src="https://img.shields.io/badge/SDG_8-Decent_Work-A21942?style=flat-square" alt="SDG 8">
-    <img src="https://img.shields.io/badge/SDG_11-Sustainable_Cities-F99D26?style=flat-square" alt="SDG 11">
-    <img src="https://img.shields.io/badge/SDG_13-Climate_Action-3F7E44?style=flat-square" alt="SDG 13">
+    <img src="https://img.shields.io/badge/UN_SDG_8-0%25_Artisan_Commission-10B981?style=flat-square" alt="SDG 8">
+    <img src="https://img.shields.io/badge/UN_SDG_11-5--Oasis_Heritage-D97706?style=flat-square" alt="SDG 11">
+    <img src="https://img.shields.io/badge/UN_SDG_13-CO2_Eco--Analyzer-059669?style=flat-square" alt="SDG 13">
+    <img src="https://img.shields.io/badge/UN_SDG_4-3D%2FAR_%26_Audio_Guides-B45309?style=flat-square" alt="SDG 4">
   </p>
 </div>
 
 ---
 
-## 📖 About the Project
+## Live Production Ecosystem
 
-**New Valley Hub** is a premium, AI-powered smart tourism platform for the New Valley Governorate (الوادي الجديد) in Egypt. From the otherworldly White Desert to the ancient oasis towns of Kharga and Dakhla, we bring Egypt's hidden treasures to the world through cutting-edge technology and luxurious design.
+| Service | Production Endpoint | Infrastructure |
+| :--- | :--- | :--- |
+| **Live Web App (PWA)** | **[https://newvalley.kareemmas3ud.me](https://newvalley.kareemmas3ud.me)** | Vercel Global Edge CDN + Namecheap Custom Domain |
+| **Live REST API** | **[https://kareemmas3ud.pythonanywhere.com/api/](https://kareemmas3ud.pythonanywhere.com/api/)** | PythonAnywhere (Django 5.2 LTS + DRF + SimpleJWT) |
+| **Health Liveness Check** | `GET /api/health/` (`{"status": "ok"}`) | Monitored Production Endpoint |
 
-Built for the **"New Valley Innovates" Hackathon 2026**, this Progressive Web Application showcases the perfect fusion of heritage and innovation — featuring AI-driven experiences, sophisticated UI/UX, and an offline-first architecture.
+**Verified Live Catalog:** **52 Attractions** across all 5 administrative centers (**Kharga, Dakhla, Farafra, Balat, Baris**) + **Gilf Kebir** · **16 Hotels & Eco-Lodges** (`$` to `$$$$` Ultra-Luxury) · **14 Authentic Artisan Products** (`0%` commission) · **33 Essential & Emergency Services** across **20 hierarchical categories** · **2 Draco-Compressed 3D/AR Museum Relics**.
 
 ---
 
-## 📸 Platform Previews
+## About the Project
+
+**New Valley Hub (بوابة الوادي الجديد)** is a full-stack smart tourism and heritage infrastructure gateway built by **Team SandScript** for the **New Valley Innovates Hackathon 2026** (organized by MCIT, New Valley Governorate, and NTI). Designed specifically for Egypt's largest governorate (~44% of Egypt's landmass), the platform unifies bilingual travel discovery, eco-routing, zero-commission local artisan commerce, 3D/AR cultural preservation, and offline desert safety in one installable Progressive Web App.
+
+---
+
+## Live Production Previews (2x Retina)
 
 <table style="width: 100%; text-align: center;">
   <tr>
-    <th style="text-align: center;"><b>Home Page & Hero Section</b></th>
-    <th style="text-align: center;"><b>Secure Authentication 🔐</b></th>
+    <th style="text-align: center;"><b>Homepage — Obsidian &amp; Desert Gold (EN)</b></th>
+    <th style="text-align: center;"><b>Full Arabic RTL Experience (عربي)</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/home.jpg" height="300"></td>
-    <td align="center"><img src="screenshots/auth.png" height="300"></td>
+    <td align="center"><img src="screenshots/home.png" alt="Home EN" width="460"></td>
+    <td align="center"><img src="screenshots/home_ar.png" alt="Home AR RTL" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>AI Trip Planner ✨</b></th>
-    <th style="text-align: center;"><b>Eco-Analyzer & CO₂ Calculator 📊</b></th>
+    <th style="text-align: center;"><b>52 Verified Attractions &amp; Oasis Filters</b></th>
+    <th style="text-align: center;"><b>Clustered Interactive Oasis Map</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/planner.png" height="300"></td>
-    <td align="center"><img src="screenshots/Eco-Analyzer.png" height="300"></td>
+    <td align="center"><img src="screenshots/attractions.png" alt="Attractions" width="460"></td>
+    <td align="center"><img src="screenshots/map.png" alt="Interactive Map" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>User Dashboard 👤</b></th>
-    <th style="text-align: center;"><b>Digital Souvenir Creator 📸</b></th>
+    <th style="text-align: center;"><b>AI Eco-Trip Planner &amp; Route Map</b></th>
+    <th style="text-align: center;"><b>CO₂ Eco-Analyzer &amp; Offline Eco-Pass QR</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/dashboard.png" height="300"></td>
-    <td align="center"><img src="screenshots/souvenir.png" height="300"></td>
+    <td align="center"><img src="screenshots/planner.png" alt="Eco-Trip Planner" width="460"></td>
+    <td align="center"><img src="screenshots/Eco-Analyzer.png" alt="Eco Analyzer" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>AI Chatbot — "Am Sa3eed" 🤖</b></th>
-    <th style="text-align: center;"><b>Interactive Map 🗺️</b></th>
+    <th style="text-align: center;"><b>Voice Am Sa3eed AI Local Guide</b></th>
+    <th style="text-align: center;"><b>3D Virtual Museum, AR QR &amp; Audio Guide</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/chatbot.png" height="300"></td>
-    <td align="center"><img src="screenshots/map.png" height="300"></td>
+    <td align="center"><img src="screenshots/chatbot.png" alt="Am Sa3eed AI Chatbot" width="460"></td>
+    <td align="center"><img src="screenshots/museum.png" alt="3D Virtual Museum" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>Attractions Explorer 🏛️</b></th>
-    <th style="text-align: center;"><b>3D Virtual Museum & AR 🏺</b></th>
+    <th style="text-align: center;"><b>Royal Pharaonic Hieroglyphic Souvenir Studio</b></th>
+    <th style="text-align: center;"><b>0% Commission Artisan Marketplace &amp; Bag</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/attractions.png" height="300"></td>
-    <td align="center"><img src="screenshots/museum.png" height="300"></td>
+    <td align="center"><img src="screenshots/souvenir.png" alt="Souvenir Studio" width="460"></td>
+    <td align="center"><img src="screenshots/marketplace.png" alt="Artisan Marketplace" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>Hotels & Accommodation 🏨</b></th>
-    <th style="text-align: center;"><b>Artisan Marketplace 🛍️</b></th>
+    <th style="text-align: center;"><b>16 Hotels &amp; Ultra-Luxury Eco-Lodges</b></th>
+    <th style="text-align: center;"><b>33 Essential Services &amp; Safari Checklist</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/hotels.png" height="300"></td>
-    <td align="center"><img src="screenshots/marketplace.png" height="300"></td>
+    <td align="center"><img src="screenshots/hotels.png" alt="Hotels and Eco-Lodges" width="460"></td>
+    <td align="center"><img src="screenshots/services.png" alt="Local Services" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>Local Services Directory 🛠️</b></th>
-    <th style="text-align: center;"><b>SOS Emergency Panel 🆘</b></th>
+    <th style="text-align: center;"><b>Offline GPS Desert Rescue SOS Drawer</b></th>
+    <th style="text-align: center;"><b>My Trips &amp; 5-Oasis Explorer Passport</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/services.png" height="300"></td>
-    <td align="center"><img src="screenshots/SOS.png" height="300"></td>
+    <td align="center"><img src="screenshots/SOS.png" alt="GPS Desert Rescue SOS" width="460"></td>
+    <td align="center"><img src="screenshots/dashboard.png" alt="5-Oasis Explorer Passport" width="460"></td>
   </tr>
   <tr>
-    <th style="text-align: center;"><b>Governor's Vision 🇪🇬</b></th>
-    <th style="text-align: center;"><b>SandScript Team ❤️</b></th>
+    <th style="text-align: center;"><b>Governor's Vision</b></th>
+    <th style="text-align: center;"><b>Team SandScript (Meet the Makers)</b></th>
   </tr>
   <tr>
-    <td align="center"><img src="screenshots/governor.png" height="300"></td>
-    <td align="center"><img src="screenshots/team.png" height="300"></td>
+    <td align="center"><img src="screenshots/governor.png" alt="Governor Profile" width="460"></td>
+    <td align="center"><img src="screenshots/team.png" alt="SandScript Team" width="460"></td>
   </tr>
 </table>
 
 ---
 
-## 📑 Table of Contents
+## Flagship Features (Production V2.0)
 
-1. [About the Project](#-about-the-project)
-2. [Platform Previews](#-platform-previews)
-3. [Key Features](#-key-features)
-4. [Technology Stack](#-technology-stack)
-5. [Project Structure](#-project-structure)
-6. [Getting Started](#-getting-started)
-7. [Environment Variables](#-environment-variables)
-8. [API Reference](#-api-reference)
-9. [SDG Alignment](#-sdg-alignment)
-10. [Contributing](#-contributing)
-11. [Team](#-team--sandscript)
-12. [License](#-license)
-
----
-
-## 🔥 Key Features
-
-### 🤖 "Am Sa3eed" (عم سعيد) — RAG-Powered AI Chatbot
-Your personal AI local guide, powered by **Google Gemini (`google-genai` / `gemini-3.5-flash-lite`)** with Retrieval-Augmented Generation. Am Sa3eed searches the live database — attractions, hotels, local services, and marketplace products — before every response, grounding answers in real platform data in English or Arabic.
-
-### ✨ AI-Powered Trip Planner
-Gemini-powered itinerary generator that groups attractions geographically by oasis cluster (Kharga & Baris, Dakhla & Balat, Farafra & White Desert), respects interest filters (Natural / Historical / Cultural), budget tiers, optional "Must Include" landmarks, and calculates estimated trip costs in EGP with a deterministic fallback.
-
-### 🌿 Eco-Trip Analyzer — CO₂ Carbon Footprint Calculator
-SDG 13 sustainability flagship. Uses a comprehensive triangular road-distance matrix covering all 27 New Valley landmarks to calculate trip CO₂ emissions across transport modes (Walking / Electric Eco-Bus / Standard Gas Car), saving real transport mode and CO₂ metrics to the user's profile.
-
-### 🏺 3D Virtual Museum with Augmented Reality
-Interactive 3D artifact gallery using `@google/model-viewer` Web Components and offline-safe local QR codes (`react-qr-code`). Inspect ancient New Valley relics in 3D, preview via desktop webcam AR simulator, or place them in your real space on mobile.
-
-### 📸 Digital Souvenir Maker
-Canvas-based postcard studio with curated New Valley photography, ancient Egyptian & hieroglyphic typography, text color swatches, font size controls, and local photo uploads. Download crisp PNG keepsakes or save them directly to your profile.
-
-### 🛍️ Artisan Marketplace — SDG 8
-A direct economic lifeline connecting New Valley artisans to visitors. Product cards display authentic crafts and dates priced in **EGP**, complete with an interactive order modal, quantity/subtotal calculator, and direct seller phone & WhatsApp contact.
-
-### 🔐 JWT Authentication & Personal Dashboard
-Secure registration/login with `djangorestframework-simplejwt` and automatic silent token refresh. Personal **My Trips** dashboard to manage saved eco-itineraries and custom souvenirs.
-
-### 🗺️ Interactive Map
-Leaflet.js-powered map with CartoDB Voyager desert tiles, category filters (Attractions, Hotels, Services), deep-link focus support from detail pages, and an offline fallback map via PWA service worker.
-
-### 🔍 Global Search
-Unified search across attractions, hotels, and marketplace products via a single API endpoint with clickable detail cards and EGP pricing.
-
-### 🆘 Emergency SOS Button
-Always-visible emergency drawer with direct `tel:` links to Ambulance (123), Police (122), Tourist Police (126), and Fire Brigade (180). Works offline.
-
-### 📴 Progressive Web App (PWA)
-Installable, offline-first architecture with `vite-plugin-pwa`, Workbox caching, and responsive Light & Dark theme support.
+- **Full Bilingual AR/EN RTL & LTR Localization:** Instant `عربي / EN` toggle powered by `LanguageContext.jsx` and `catalogAr.js`, localizing 100% of all 52 attractions, 16 hotels, 14 products, 33 services, 20 categories, planner itineraries, and 3D museum items.
+- **Voice-Enabled "Am Sa3eed" AI Guide (`google-genai` + Grounded Fallback):** Strict per-message language matching (100% natural English for English queries; warm Egyptian Arabic with quoted English proper nouns for Arabic queries), multi-model live DB RAG, Web Speech microphone input, neural TTS read-aloud, and a zero-cost `HTTP 200` DB-grounded fallback when Gemini is offline or rate-limited.
+- **Neural Audio Guide (`audioGuide.js`):** Natural EN/AR spoken heritage narration wired into Attraction Detail pages, the 3D Virtual Museum, and Am Sa3eed replies.
+- **Eco-Trip Planner, `ItineraryRouteMap` & Printable Offline Eco-Pass QR:** Oasis-clustered 1–7 day itinerary engine (Gemini + deterministic fallback) paired with a Haversine CO₂ calculator (`Walking`, `Electric Eco-Bus`, `Gas Car`), matching oasis eco-lodges, and an offline-printable Eco-Pass QR.
+- **Clustered Interactive Oasis Map (`MapComponent.jsx`):** Leaflet + CartoDB Voyager tiles with marker clustering, category-colored pins, deep links, and Workbox offline tile/map caching.
+- **3D Virtual Museum & Mobile AR (`VirtualMuseumPage.jsx`):** `@google/model-viewer` gallery with Draco-compressed `.glb` assets (Scarab statue optimized from `13.5 MB` → `1.35 MB`) and offline-safe local `react-qr-code` AR launchers.
+- **Royal Pharaonic Cartouche & Hieroglyphic Souvenir Studio (`SouvenirMaker.jsx`):** HTML5 Canvas studio featuring hand-drawn Gold Royal Pharaonic Cartouches, Arabic & English phonetic hieroglyphic transliteration (`hieroglyphs.js`), `Amiri` / `Cairo` / `Aref Ruqaa` / `Noto Sans Egyptian Hieroglyphs` typography, 3 postcard frames, offline oasis backdrops, and Web Share.
+- **0% Commission Artisan Marketplace (UN SDG 8):** Direct-to-maker catalog of 14 oasis crafts & Medjool/Saidi dates with interactive Artisan Bag drawer and one-tap WhatsApp checkout — 100% of revenue stays with local artisans.
+- **5-Oasis Explorer Passport (`passport.js`):** Gamified digital stamp tracking across Kharga, Dakhla, Farafra, Balat, and Baris integrated into `My Trips`.
+- **Offline GPS Desert Rescue SOS Drawer (`SOSButton.jsx`):** Live GPS coordinates (`navigator.geolocation`), one-tap Egyptian emergency hotlines (`123`, `122`, `126`, `180`, Highway Rescue `01221110000`), and full offline availability via PWA service worker.
+- **Keyless Live Desert Weather (`WeatherWidget.jsx`):** Real-time Open-Meteo temperatures & wind conditions across all 5 oases with zero exposed API keys.
 
 ---
 
-## 🛠️ Technology Stack
+## Security Architecture & Independent Audit
 
-### Frontend
+Prior to production launch, the entire New Valley Hub repository underwent an **independent third-party Cybersecurity Vulnerability Assessment** (`New_Valley_Hub_Vulnerability_Assessment_Report.pdf`, conducted by independent cybersecurity specialist **Eng. Abdelrahman Gabriel**) followed by a complete engineering remediation cycle:
 
-| Technology | Version | Purpose |
-|:-----------|:--------|:--------|
-| **React** | 19.2 | Component-based SPA with hooks |
-| **Vite** | 7.3 | Dev server & production bundler |
-| **Tailwind CSS** | 4.1 | Utility-first CSS with Light & Dark theme tokens |
-| **Framer Motion** | 12.x | Scroll-reveal animations & transitions |
-| **React Router DOM** | 7.13 | Client-side SPA routing |
-| **Axios** | 1.13 | HTTP client with JWT auto-refresh interceptors |
-| **React Leaflet** | 5.0 | Interactive map components |
-| **@google/model-viewer** | 4.1 | 3D/AR artifact viewing |
-| **vite-plugin-pwa** | 1.2 | Service Worker & offline caching |
-| **react-qr-code** | 2.0 | Local offline-safe QR code generation |
-| **react-icons** | 5.5 | Icon library |
-
-### Backend
-
-| Technology | Version | Purpose |
-|:-----------|:--------|:--------|
-| **Django** | 5.2 | Python web framework with ORM |
-| **Django REST Framework** | 3.16+ | RESTful API (ViewSets, Permissions & Serializers) |
-| **djangorestframework-simplejwt** | 5.5 | JWT access & refresh token auth |
-| **django-cors-headers** | 4.9 | CORS for React ↔ Django communication |
-| **google-genai** | 3.x | Official Google Gemini AI SDK (`gemini-3.5-flash-lite`) |
-| **WhiteNoise** | 6.12 | Static file serving in production |
-| **Pillow** | 12.1 | Image field handling |
-| **Gunicorn** | 23+ | Production WSGI server |
-| **psycopg2-binary** | 2.9 | PostgreSQL adapter |
-| **dj-database-url** | 3.1 | `DATABASE_URL` parsing for deployment |
-| **python-dotenv** | 1.2 | `.env` file loading |
-
-### AI & External Services
-
-| Service | Purpose |
-|:--------|:--------|
-| **Google Gemini API (`google-genai`)** | RAG-powered Am Sa3eed chatbot & AI trip planner |
-| **Open-Meteo API** | Live keyless weather data for New Valley oases |
-| **OpenStreetMap / Leaflet** | Interactive geographic map tiles & desert pins |
-| **Booking.com** | Hotel reservation search links |
+- **`.env` Secret Isolation:** Deprecated database-stored API keys (`SiteConfiguration.gemini_api_key`); all secrets load exclusively from server-side `backend/.env`.
+- **Case-Insensitive Hardened JWT Auth:** `CaseInsensitiveTokenObtainPairView` and normalized `.strip().lower()` registration prevent duplicate-case account bypasses while enforcing Django password validators and silent token refresh.
+- **Strict Permission Boundaries & CORS/CSRF:** `IsAdminOrReadOnly` across all public catalog endpoints (`401` on anonymous writes), object-level ownership on trips/souvenirs, strict production origin allowlisting (`newvalley.kareemmas3ud.me`, `*.vercel.app`, `kareemmas3ud.pythonanywhere.com`), and parameterized ORM queries.
+- **DoS & Timeout Resilience:** 10s/9s Gemini timeouts, immediate 401/403 short-circuit, clamped planner bounds (`1..7` days), and `22/22` automated Django security/API regression tests.
 
 ---
 
-## 📂 Project Structure
+## System Architecture & Revenue Model
 
-```
+<p align="center">
+  <img src="screenshots/diagram_architecture.png" alt="System Architecture" width="880">
+</p>
+
+<p align="center">
+  <img src="screenshots/diagram_revenue.png" alt="SDG 8 Revenue Model" width="880">
+</p>
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend (Vercel)** | React `19.2`, Vite `7.2`, Tailwind CSS `4.1`, Framer Motion `12`, React Router `7.13`, Axios `1.13`, Lucide React `1.88`, React Leaflet `5.0`, `@google/model-viewer` `4.1`, `vite-plugin-pwa` `1.2` (Workbox), `react-qr-code` `2.0` |
+| **Backend (PythonAnywhere)** | Django `5.2 LTS`, Django REST Framework `3.16+`, `djangorestframework-simplejwt` `5.5+`, `django-cors-headers` `4.9`, `google-genai` (`gemini-3.5-flash-lite` + `gemini-3.6-flash`), WhiteNoise, Pillow, Gunicorn |
+| **Production Infra & DNS** | Vercel Global Edge CDN + PythonAnywhere WSGI + Namecheap (`newvalley.kareemmas3ud.me`) — **\$30 launch infrastructure + \$10 independent third-party security audit** |
+
+---
+
+## Project Structure
+
+```text
 new-valley-hub/
-├── backend/                          # Django REST API
-│   ├── new_valley_hub/               # Project config (settings, urls, wsgi)
-│   ├── core/                         # Shared abstract models & permissions (IsAdminOrReadOnly)
-│   ├── tourism/                      # Main app: Attractions, Museum, Chatbot, Search, Contact, Auth
-│   │   ├── models.py                 # Attraction, MuseumArtifact, SouvenirAsset,
-│   │   │                             #   TeamMember, GovernorProfile, UserSavedTrip/Souvenir
-│   │   ├── views.py                  # Tourism ViewSets, ChatAPIView, SearchAPIView, ContactMessageAPIView
-│   │   ├── ai_planner.py             # Gemini AI + geographic cluster itinerary generator
-│   │   ├── auth_views.py             # Register, SaveTrip, Souvenir (JWT-gated)
-│   │   └── serializers.py            # DRF serializers with absolute media URL resolution
-│   ├── hospitality/                  # Hotel management app
-│   ├── services/                     # Local services directory app
-│   ├── marketplace/                  # Products marketplace app
-│   ├── media/                        # Uploaded images & 3D models
-│   ├── requirements.txt              # Python dependencies (pinned)
-│   ├── manage.py                     # Django CLI
-│   └── .env                          # Environment variables (not committed)
-│
-├── frontend/                         # React SPA (Vite + PWA)
+├── backend/
+│   ├── new_valley_hub/           # settings.py (CORS/CSRF/WhiteNoise), urls.py (/api/health/, media Cache-Control), wsgi.py
+│   ├── core/                     # BaseLocationModel & IsAdminOrReadOnly
+│   ├── tourism/                  # 52 Attractions (popularity_rank, is_featured, oasis_center),
+│   │   │                         # ChatAPIView (google-genai + strict EN/AR + HTTP 200 fallback),
+│   │   │                         # ai_planner.py, auth_views.py (case-insensitive JWT), tests.py (22 tests)
+│   │   └── fixtures/             # demo_catalog.json (complete verified 5-oasis + Gilf Kebir catalog)
+│   ├── hospitality/              # 16 Hotels & Eco-Lodges ($ to $$$$ Ultra-Luxury)
+│   ├── services/                 # 33 Essential & Emergency Services across 20 hierarchical categories
+│   ├── marketplace/              # 14 SDG 8 Artisan Products (0% commission)
+│   ├── media/                    # 100% localized JPEGs (<150 KB) + 1.35 MB Draco-compressed .glb
+│   ├── seed_comprehensive.py     # Idempotent seeder (--force supported)
+│   └── requirements.txt          # Pinned Python dependencies
+├── frontend/
+│   ├── public/images/            # Offline-bundled hero, oasis & souvenir studio photography
 │   ├── src/
-│   │   ├── App.jsx                   # Root component & route definitions
-│   │   ├── main.jsx                  # React entry point
-│   │   ├── index.css                 # Tailwind + global styles + brand palette
-│   │   ├── context/AuthContext.jsx   # JWT auth state (React Context)
-│   │   ├── services/api.js           # Axios instance + API functions
-│   │   ├── pages/                    # Route-level components
-│   │   │   ├── HomePage.jsx          # Parallax hero + features showcase
-│   │   │   ├── AttractionsPage.jsx   # Filterable attractions grid
-│   │   │   ├── HotelsPage.jsx        # Hotel cards with booking links
-│   │   │   ├── ServicesPage.jsx      # Categorized services directory
-│   │   │   ├── MapPage.jsx           # Full-screen interactive map
-│   │   │   ├── PlannerPage.jsx       # AI planner + Eco-Analyzer
-│   │   │   ├── MarketplacePage.jsx   # Artisan product listings
-│   │   │   ├── VirtualMuseumPage.jsx # 3D artifacts + AR viewer
-│   │   │   ├── SouvenirPage.jsx      # Canvas photo editor
-│   │   │   ├── MyTrips.jsx           # Saved trips dashboard (auth-gated)
-│   │   │   ├── SearchResults.jsx     # Cross-content search results
-│   │   │   └── ContactPage.jsx       # Contact form
-│   │   └── components/               # Reusable UI components
-│   │       ├── Navbar.jsx            # Morphing floating navbar
-│   │       ├── ChatbotWidget.jsx     # Am Sa3eed AI chatbot
-│   │       ├── TripPlanner.jsx       # Trip planner + CO₂ calculator
-│   │       ├── MapComponent.jsx      # Leaflet map wrapper
-│   │       ├── ARViewer.jsx          # model-viewer AR wrapper
-│   │       ├── SouvenirMaker.jsx     # Canvas souvenir editor
-│   │       ├── SOSButton.jsx         # Emergency SOS button
-│   │       ├── WeatherWidget.jsx     # Live weather display
-│   │       ├── GovernorSection.jsx   # Governor welcome section
-│   │       ├── TeamSection.jsx       # Team showcase
-│   │       └── RevealOnScroll.jsx    # Framer Motion scroll-reveal
-│   ├── vite.config.js                # Vite + Tailwind + PWA config
-│   └── package.json                  # Node.js dependencies
-│
-├── screenshots/                      # Project screenshots for docs
-├── Feasibility_Study.md              # Engineering economics report
-└── README.md                         # This file
+│   │   ├── context/              # AuthContext.jsx, LanguageContext.jsx (RTL/LTR), ThemeContext.jsx
+│   │   ├── i18n/                 # translations.js, catalogAr.js (100% Arabic catalog)
+│   │   ├── data/oases.js         # 5 Administrative Centers + Gilf Kebir metadata
+│   │   ├── services/api.js       # Axios client + JWT auto-refresh + media URL resolver
+│   │   ├── utils/                # audioGuide.js, geo.js, hieroglyphs.js, passport.js
+│   │   ├── pages/                # 13 Route Pages (Home, Attractions, AttractionDetail, Hotels, Services,
+│   │   │                         # Map, Planner, Marketplace, Museum, Souvenir, MyTrips, SearchResults, Contact)
+│   │   └── components/           # 24 Components (BrandIcons, ChatbotWidget, TripPlanner, ItineraryRouteMap,
+│   │                             # MapComponent, ARViewer, SouvenirMaker, SOSButton, FiveOasesSection,
+│   │                             # ImpactMetricsBand, LoginModal, WeatherWidget, GovernorSection, TeamSection...)
+│   ├── vite.config.js            # Vite + Tailwind 4 + Workbox runtimeCaching PWA
+│   └── vercel.json               # SPA rewrites & immutable asset headers
+├── screenshots/                  # 2x Retina live screenshots + updated Mermaid diagrams (.mmd/.png)
+├── Feasibility_Study.md & .docx  # SDG 8 & Lean Cloud Economics report
+└── README.md
 ```
 
 ---
 
-## 🚀 Getting Started
+## REST API Reference
 
-### Prerequisites
-
-| Tool | Required Version |
-|------|-----------------|
-| **Python** | 3.11 or higher |
-| **Node.js** | 18 or higher |
-| **npm** | 9 or higher |
-| **Git** | Any recent version |
-
-You will also need a **Google Gemini API Key** — [Get one free here](https://aistudio.google.com/app/apikey).
+| Method | Endpoint | Description | Auth |
+| :--- | :--- | :--- | :---: |
+| `GET` | `/api/health/` | Production liveness check (`{"status": "ok"}`) | No |
+| `GET` | `/api/tourism/attractions/` & `/{id}/` | 52 attractions ordered by `is_featured` & `popularity_rank` | No |
+| `POST` | `/api/tourism/attractions/generate_plan/` | 1–7 day oasis-clustered Eco-Trip itinerary | No |
+| `POST` | `/api/tourism/chat/` | Am Sa3eed bilingual RAG (strict EN/AR + HTTP 200 fallback) | No |
+| `GET` | `/api/tourism/search/?q=...` | Unified search across attractions, hotels & products | No |
+| `GET` | `/api/tourism/museum-artifacts/` | Draco-compressed 3D museum artifacts | No |
+| `GET` | `/api/tourism/souvenir-assets/` & `/by_category/` | Souvenir studio backgrounds, stickers & frames | No |
+| `GET` | `/api/tourism/team/` & `/governor/` | Team SandScript & Governor singleton profile | No |
+| `POST` | `/api/tourism/contact/` | Validated visitor contact inquiry | No |
+| `GET` | `/api/hospitality/hotels/` | 16 hotels & eco-lodges (`$` to `$$$$` Ultra-Luxury) | No |
+| `GET` | `/api/services/items/`, `/categories/`, `/hierarchy/`, `/by_parent_category/` | 33 services across 20 categories (emergency sorted first) | No |
+| `GET` | `/api/marketplace/products/` | 14 SDG 8 artisan products (`0%` commission) | No |
+| `POST` | `/api/auth/register/`, `/token/`, `/token/refresh/` | Case-insensitive registration & SimpleJWT auth | No |
+| `GET/POST/DELETE` | `/api/auth/save-trip/{id?}` & `/api/auth/souvenirs/{id?}` | Saved eco-trips & digital souvenirs | **JWT** |
 
 ---
 
-### 1️⃣ Clone the Repository
+## Getting Started Locally
 
 ```bash
+# 1. Clone repository
 git clone https://github.com/KareemMas3ud/new-valley-hub.git
 cd new-valley-hub
-```
 
----
-
-### 2️⃣ Backend Setup
-
-```bash
+# 2. Backend (Django 5.2 LTS)
 cd backend
-
-# Create & activate virtual environment
 python -m venv venv
-venv\Scripts\activate           # Windows
-# source venv/bin/activate      # macOS / Linux
-
-# Install all dependencies
+venv\Scripts\activate              # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
-
-# Configure environment variables (see section below)
-# Create backend/.env with your keys
-
-# Run database migrations
+# Copy backend/.env.example -> backend/.env and add SECRET_KEY + GEMINI_API_KEY
 python manage.py migrate
+python seed_comprehensive.py --force
+python manage.py test              # 22/22 automated tests
+python manage.py runserver 127.0.0.1:8000
 
-# (Optional) Seed the database with sample data
-python seed_comprehensive.py
-
-# (Optional) Create an admin superuser
-python manage.py createsuperuser
-
-# Start the backend server
-python manage.py runserver
-```
-
-> 🟢 **Backend API available at:** `http://127.0.0.1:8000/api/`
-
----
-
-### 3️⃣ Frontend Setup
-
-Open a **new terminal** (keep backend running):
-
-```bash
-cd frontend
-
-# Install dependencies
+# 3. Frontend (React 19.2 + Vite 7 PWA) — new terminal
+cd ../frontend
 npm install
-
-# Start the development server
-npm run dev
+# Optional frontend/.env -> VITE_API_URL=http://127.0.0.1:8000
+npm run lint && npm run build
+npm run dev                        # http://localhost:5173
 ```
 
-> 🟢 **Frontend available at:** `http://localhost:5173`
-
 ---
 
-### 4️⃣ Access Points
+## Design Philosophy — Obsidian & Royal Desert Gold
 
-| URL | Description |
-|-----|-------------|
-| `http://localhost:5173` | Main website (React SPA) |
-| `http://127.0.0.1:8000/api/` | DRF Browsable API |
-| `http://127.0.0.1:8000/admin/` | Django Admin Panel |
-
----
-
-## 🔑 Environment Variables
-
-Create a `.env` file inside the `backend/` directory:
-
-```env
-# Django
-SECRET_KEY=your-django-secret-key
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-
-# Google Gemini AI (required for Am Sa3eed chatbot & AI trip planner)
-GEMINI_API_KEY=your-google-gemini-api-key
-GEMINI_MODEL=gemini-3.5-flash-lite
-
-# Database (optional — defaults to SQLite for local dev)
-# DATABASE_URL=postgresql://user:password@host:port/dbname
-
-# Production (optional)
-# FRONTEND_URL=https://your-production-url.com
+```text
+Obsidian Night       (#14100C)  —  Deep luxury dark canvas & primary contrast
+Royal Pharaonic Gold (#F59E0B)  —  Hero CTAs, cartouches, active states & highlights
+Warm Champagne Sand  (#FDE68A)  —  Headings, accents & luxury sand tones
+Desert Terracotta    (#D97706 / #E05A47) — Heritage badges & SOS urgency indicators
+Oasis Eco Emerald    (#10B981)  —  Reserved strictly for CO₂ savings & SDG 8 (0% Commission)
 ```
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `SECRET_KEY` | ✅ | Django cryptographic signing key |
-| `DEBUG` | ✅ | `True` for development, `False` for production |
-| `ALLOWED_HOSTS` | ✅ | Comma-separated allowed hostnames |
-| `GEMINI_API_KEY` | ✅ | Google Gemini API key ([get it here](https://aistudio.google.com/app/apikey)) |
-| `DATABASE_URL` | ❌ | PostgreSQL URL (defaults to SQLite if omitted) |
-| `FRONTEND_URL` | ❌ | Production frontend URL for CORS |
+Zero raw Unicode emojis across the entire UI — crafted exclusively with `lucide-react` and custom Egyptian SVG emblems (`BrandIcons.jsx`: Camel, Scarab, Amphora, Lotus, Cartouche).
 
 ---
 
-## 🔌 API Reference
+## Team — SandScript
 
-### Authentication & User Endpoints
-
-| Method | Endpoint | Description | Auth |
-|--------|---------|-------------|------|
-| `POST` | `/api/auth/register/` | Register a new user account | No |
-| `POST` | `/api/auth/token/` | Login — returns JWT access & refresh tokens | No |
-| `POST` | `/api/auth/token/refresh/` | Refresh an expired access token | No |
-| `GET` | `/api/auth/save-trip/` | Get user's saved trips | **JWT** |
-| `POST` | `/api/auth/save-trip/` | Save an AI-generated trip | **JWT** |
-| `DELETE` | `/api/auth/save-trip/{id}/` | Delete a saved trip | **JWT** |
-| `GET` | `/api/auth/souvenirs/` | Get user's saved souvenirs | **JWT** |
-| `POST` | `/api/auth/souvenirs/` | Save a digital souvenir | **JWT** |
-| `DELETE` | `/api/auth/souvenirs/{id}/` | Delete a saved souvenir | **JWT** |
-
-### Tourism Endpoints
-
-| Method | Endpoint | Description | Auth |
-|--------|---------|-------------|------|
-| `GET` | `/api/tourism/attractions/` | List all tourist attractions | No |
-| `GET` | `/api/tourism/attractions/{id}/` | Retrieve a single attraction's details | No |
-| `POST` | `/api/tourism/attractions/generate_plan/` | Generate a Gemini AI oasis itinerary | No |
-| `GET` | `/api/tourism/museum-artifacts/` | List 3D museum artifacts | No |
-| `GET` | `/api/tourism/souvenir-assets/` | List souvenir maker assets | No |
-| `GET` | `/api/tourism/team/` | List team members | No |
-| `GET` | `/api/tourism/governor/` | Governor profile data | No |
-| `GET` | `/api/tourism/search/?q=...` | Global cross-model search | No |
-| `POST` | `/api/tourism/chat/` | Send message to Am Sa3eed AI chatbot | No |
-| `POST` | `/api/tourism/contact/` | Submit a visitor contact message | No |
-
-### Hospitality, Services & Marketplace
-
-| Method | Endpoint | Description | Auth |
-|--------|---------|-------------|------|
-| `GET` | `/api/hospitality/hotels/` | List all hotels | No |
-| `GET` | `/api/services/categories/` | List service categories | No |
-| `GET` | `/api/services/items/` | List all local services | No |
-| `GET` | `/api/marketplace/products/` | List marketplace products | No |
-
----
-
-## 🌍 SDG Alignment
-
-New Valley Hub is purpose-built around the UN Sustainable Development Goals:
-
-| # | UN Goal | Implementation |
-|---|---------|---------------|
-| **SDG 8** | Decent Work & Economic Growth | Artisan marketplace connects local craftsmen directly to global tourists |
-| **SDG 11** | Sustainable Cities & Communities | Promotes cultural heritage preservation; surfaces protected natural areas |
-| **SDG 13** | Climate Action | Eco-Trip Analyzer calculates CO₂ per trip, rewards low-emission transport modes |
-| **SDG 4** | Quality Education | Virtual Museum with 3D/AR artifacts and educational heritage content |
-| **SDG 17** | Partnerships for the Goals | Open REST API enables integration by local businesses and government bodies |
-
----
-
-## 🎨 Design Philosophy: "Luxury Earthy" Theme
-
-```
-🍫 Dark Chocolate  (#472825)  —  Primary text & deep elegance
-🌅 Medium Taupe    (#96786F)  —  Secondary text & subtle sophistication
-✨ Golden Sand     (#D3AB80)  —  Buttons, accents & warm highlights
-🥐 Creamy Beige    (#FDE4BC)  —  Card backgrounds & secondary elements
-🏺 Ivory White     (#FFF4E2)  —  Main backgrounds & pristine canvas
-```
-
-**Signature Elements:** Morphing ceramic-pill navbar on scroll · Glassmorphism auth modal · Parallax hero with Framer Motion scroll-reveal · Warm earthy shadows with golden accents · Cairo Arabic font integration
-
----
-
-## 🤝 Contributing
-
-This project was built for the **"New Valley Innovates" Hackathon 2026**. Contributions are welcome!
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 👨‍💻 Team — SandScript
-
-**Built with ❤️ by the SandScript Team for New Valley Governorate 🇪🇬**
-
-Our diverse team of developers, designers, and AI specialists came together to create this premium digital tourism platform. Visit the **Meet the Team** section on the Contact page to see profiles, GitHub repos, and LinkedIn connections.
-
----
-
-## 📝 License
-
-This project is developed for educational and hackathon purposes.
-
----
-
-## 🙏 Acknowledgments
-
-- **Google Gemini AI** — Powering our intelligent RAG chatbot
-- **New Valley Governorate** — Inspiring this digital transformation
-- **OpenStreetMap & Leaflet** — Free, open-source mapping
-- **"New Valley Innovates" Hackathon 2026** — Platform for innovation
-
----
+Built with dedication by **Team SandScript** (**Kareem Mas3ud**, **Amr Mohsen**, **Amr Mas3ud**) for **New Valley Governorate** and the **New Valley Innovates Hackathon 2026**.
 
 <div align="center">
-  
-  **Made with ❤️ for New Valley Governorate** 🏜️✨
-  
-  *"Where Heritage Meets Innovation"*
-  
-  **SandScript Team © 2026**
-
-  <br>
-
-  [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KareemMas3ud/new-valley-hub)
-  
+  <strong>© 2026 Team SandScript — New Valley Hub</strong> · <a href="https://newvalley.kareemmas3ud.me">newvalley.kareemmas3ud.me</a>
 </div>

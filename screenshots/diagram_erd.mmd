@@ -1,9 +1,9 @@
 erDiagram
     AUTH_USER {
         int id PK
-        string username
-        string email
-        string password
+        string username "normalized lowercase"
+        string email "case-insensitive unique"
+        string password "PBKDF2 hash"
     }
 
     ATTRACTION {
@@ -14,9 +14,14 @@ erDiagram
         decimal latitude
         decimal longitude
         string address
-        string attraction_type
+        string attraction_type "natural|historical|cultural"
         int visit_duration_minutes
+        time opening_time
+        time closing_time
         decimal ticket_price
+        int popularity_rank "indexed"
+        bool is_featured "indexed"
+        string oasis_center "kharga|dakhla|farafra|balat|baris|gilf_kebir"
     }
 
     HOTEL {
@@ -26,9 +31,13 @@ erDiagram
         string image
         decimal latitude
         decimal longitude
-        int stars
+        string address
+        int stars "1-5"
+        string price_range "$|$$|$$$|$$$$"
         string booking_url
-        string price_range
+        string google_map_url
+        string phone_number
+        string contact_email
     }
 
     SERVICE_CATEGORY {
@@ -46,6 +55,8 @@ erDiagram
         int category_id FK
         string phone_number
         string address
+        decimal latitude
+        decimal longitude
         bool is_emergency
         bool is_24_hours
     }
@@ -54,25 +65,46 @@ erDiagram
         int id PK
         string name
         text description
-        decimal price
+        decimal price "EGP (0% commission)"
         string seller_name
         string seller_contact
+        string image
     }
 
     MUSEUM_ARTIFACT {
         int id PK
         string name
         text description
-        file model_3d_file
+        file model_3d_file "Draco .glb/.usdz"
+        string image
+        int order
         int related_attraction_id FK
     }
 
     SOUVENIR_ASSET {
         int id PK
         string name
-        string category
+        string category "background|sticker|frame"
         file image_file
         bool is_premium
+        int display_order
+    }
+
+    TEAM_MEMBER {
+        int id PK
+        string name
+        string role
+        string photo
+        string profile_url
+    }
+
+    GOVERNOR_PROFILE {
+        int id PK "singleton pk=1"
+        string name
+        string title
+        string photo
+        text welcome_message
+        text career_highlights
     }
 
     USER_SAVED_TRIP {
@@ -81,6 +113,7 @@ erDiagram
         string transport_mode
         decimal total_co2
         json route_data
+        datetime created_at
     }
 
     USER_SAVED_SOUVENIR {
@@ -88,10 +121,11 @@ erDiagram
         int user_id FK
         text image_data
         string caption
+        datetime created_at
     }
 
     AUTH_USER ||--o{ USER_SAVED_TRIP : "saves"
     AUTH_USER ||--o{ USER_SAVED_SOUVENIR : "saves"
-    ATTRACTION ||--o{ MUSEUM_ARTIFACT : "has artifacts"
+    ATTRACTION ||--o{ MUSEUM_ARTIFACT : "contextualizes"
     SERVICE_CATEGORY ||--o{ SERVICE : "categorizes"
-    SERVICE_CATEGORY ||--o{ SERVICE_CATEGORY : "has subcategories"
+    SERVICE_CATEGORY ||--o{ SERVICE_CATEGORY : "parent-child"

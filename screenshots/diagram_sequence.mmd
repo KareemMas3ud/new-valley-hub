@@ -1,43 +1,39 @@
 sequenceDiagram
-    actor User
-    participant ChatbotWidget as ChatbotWidget.jsx
-    participant AxiosAPI as api.js (Axios)
-    participant DjangoView as ChatAPIView
-    participant ORM as Django ORM
-    participant DB as SQLite / PostgreSQL
-    participant Gemini as Google Gemini API
+    actor Traveler
+    participant Widget as ChatbotWidget.jsx (Text + Mic + TTS)
+    participant API as api.js (Axios)
+    participant View as ChatAPIView (views.py)
+    participant ORM as Django ORM (RAG)
+    participant Gemini as google-genai (gemini-3.5-flash-lite)
+    participant Fallback as Grounded Fallback Engine
 
-    User->>ChatbotWidget: Types message & clicks Send
-    ChatbotWidget->>AxiosAPI: POST /api/tourism/chat/
-    AxiosAPI->>DjangoView: HTTP POST with JSON body
+    Traveler->>Widget: Types or speaks question (EN or AR)
+    Widget->>API: POST /api/tourism/chat/ {message}
+    API->>View: HTTPS POST JSON
 
-    Note over DjangoView: Validate message
+    Note over View: Strict per-message language check<br/>_is_arabic_message() -> 'ar' or 'en'
+    Note over View: Extract bilingual keywords + AR->EN entity map
 
-    DjangoView->>DjangoView: Load GEMINI_API_KEY
-    DjangoView->>DjangoView: genai.configure(api_key)
+    par Multi-Model Live Database Retrieval
+        View->>ORM: Query Attractions (52)
+        View->>ORM: Query Hotels (16)
+        View->>ORM: Query Products (14)
+        View->>ORM: Query Services (33) + Team + Governor
+    end
+    ORM-->>View: Verified Grounding Context
 
-    Note over DjangoView: Context Search Phase
+    Note over View: Compose language-locked system_instruction<br/>+ PER-TURN LANGUAGE INSTRUCTION
 
-    DjangoView->>ORM: Attraction.objects.filter(...)[:3]
-    ORM->>DB: SELECT FROM tourism_attraction
-    DB-->>ORM: Matching rows
-    ORM-->>DjangoView: Attraction QuerySet
+    alt GEMINI_API_KEY configured & healthy
+        View->>Gemini: genai.Client(timeout=10000).models.generate_content()
+        Note over View,Gemini: Max 2 models (3.5-flash-lite -> 3.6-flash)<br/>Immediate short-circuit on 401/403
+        Gemini-->>View: Grounded AR or 100% EN reply
+        View-->>API: HTTP 200 {response, language, fallback: false}
+    else Missing key, timeout, 429 quota, or 5xx error
+        View->>Fallback: _build_grounded_fallback_reply(is_ar, matches)
+        Fallback-->>View: Structured AR or 100% EN DB reply
+        View-->>API: HTTP 200 {response, language, fallback: true}
+    end
 
-    DjangoView->>ORM: Hotel.objects.filter(...)[:3]
-    ORM->>DB: SELECT FROM hospitality_hotel
-    DB-->>ORM: Matching rows
-    ORM-->>DjangoView: Hotel QuerySet
-
-    DjangoView->>ORM: Product.objects.filter(...)[:3]
-    ORM->>DB: SELECT FROM marketplace_product
-    DB-->>ORM: Matching rows
-    ORM-->>DjangoView: Product QuerySet
-
-    Note over DjangoView: Build context + compose prompt
-
-    DjangoView->>Gemini: model.generate_content(prompt)
-    Gemini-->>DjangoView: AI response text
-
-    DjangoView-->>AxiosAPI: HTTP 200 JSON response
-    AxiosAPI-->>ChatbotWidget: response.data.response
-    ChatbotWidget->>User: Displays AI response in chat
+    API-->>Widget: JSON Response
+    Widget->>Traveler: Render formatted RTL/LTR bubble + route chips + Neural TTS Listen

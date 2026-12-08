@@ -1,61 +1,62 @@
 graph TB
-    subgraph CLIENT["Client — Browser localhost:5173"]
+    subgraph PROD_DNS["Production Edge & DNS (Namecheap)"]
+        DOMAIN["newvalley.kareemmas3ud.me"]
+        API_DNS["api.newvalley.kareemmas3ud.me"]
+    end
+
+    subgraph CLIENT["Frontend SPA / PWA (Vercel Global CDN)"]
         direction TB
-        PWA["React SPA (Vite + PWA)"]
-        SW["Service Worker (Offline Cache)"]
+        PWA["React 19.2 + Vite 7 + Tailwind 4"]
+        I18N["LanguageContext (AR/EN RTL & LTR) + catalogAr.js"]
+        SW["Workbox Service Worker (NetworkFirst /api, CacheFirst /media & OSM)"]
+        PWA <--> I18N
         PWA <--> SW
     end
 
-    subgraph FRONTEND_PAGES["Frontend Pages"]
-        HP["HomePage"]
-        AP["AttractionsPage"]
-        PP["PlannerPage"]
-        MM["VirtualMuseumPage (AR)"]
-        MP["MarketplacePage"]
-        SP["ServicesPage"]
-        MT["MyTrips (Auth-gated)"]
-        SV["SouvenirPage"]
+    subgraph FRONTEND_MODULES["Core Pages & Interactive Modules"]
+        HP["HomePage + FiveOases + ImpactMetrics"]
+        AP["Attractions (52) + Detail + Neural AudioGuide"]
+        PP["Eco-Planner + ItineraryRouteMap + Eco-Pass QR"]
+        MM["3D Virtual Museum (Draco GLB + AR)"]
+        MP["0% Commission Artisan Marketplace + Cart"]
+        SV["Royal Hieroglyphic Souvenir Studio"]
+        MT["MyTrips + 5-Oasis Explorer Passport"]
+        MAP["Clustered Leaflet Map + GPS SOS Drawer"]
     end
 
-    subgraph SHARED_COMPONENTS["Shared Components"]
-        CB["ChatbotWidget"]
-        NAV["Navbar + LoginModal"]
-        MAP["MapComponent (Leaflet)"]
-        AR["ARViewer (model-viewer)"]
-        SOS["SOSButton"]
-        WW["WeatherWidget"]
-    end
-
-    subgraph BACKEND["Django Backend localhost:8000"]
+    subgraph BACKEND["Backend REST API (PythonAnywhere — Django 5.2 LTS)"]
         direction TB
-        DRF["Django REST Framework"]
-        JWT_AUTH["SimpleJWT Auth Middleware"]
+        DRF["Django REST Framework + Case-Insensitive SimpleJWT"]
+        SEC["Hardened Security (.env Secrets, CORS/CSRF, Audited)"]
         subgraph APPS["Django Apps"]
-            TU["tourism/"]
-            HO["hospitality/"]
-            SV2["services/"]
-            MK["marketplace/"]
+            TU["tourism/ (Chat RAG, Eco-Planner, 52 Sites, 3D)"]
+            HO["hospitality/ (16 Hotels & Eco-Lodges)"]
+            SV2["services/ (33 Services, 20 Categories)"]
+            MK["marketplace/ (14 SDG 8 Artisan Products)"]
         end
         DRF --> APPS
-        DRF --> JWT_AUTH
+        DRF --> SEC
     end
 
-    subgraph DATABASE["Database"]
-        SQLITE["SQLite (Development)"]
-        POSTGRES["PostgreSQL (Production)"]
+    subgraph DATABASE["Persistence & Media"]
+        DB["SQLite / PostgreSQL via Django ORM"]
+        MEDIA["Localized Media + 1.35MB Draco GLB (max-age=86400)"]
     end
 
-    subgraph EXTERNAL["External Services"]
-        GEMINI["Google Gemini API"]
-        OWM["OpenWeatherMap"]
-        OSM["OpenStreetMap / Leaflet"]
-        BOOKING["Booking.com"]
+    subgraph EXTERNAL["AI & External Services"]
+        GEMINI["Google Gemini (google-genai: gemini-3.5-flash-lite)"]
+        FALLBACK["Zero-Cost HTTP 200 DB-Grounded RAG Fallback"]
+        METEO["Open-Meteo API (Keyless Desert Weather)"]
+        OSM["OpenStreetMap / CartoDB Voyager Tiles"]
     end
 
-    PWA -- "Axios REST Calls (JSON + JWT)" --> BACKEND
-    BACKEND --> DATABASE
-    BACKEND -- "genai.configure" --> GEMINI
-    WW -- "fetch weather API" --> OWM
-    MAP -- "tile requests" --> OSM
-    CB -- "POST /api/tourism/chat/" --> BACKEND
-    NAV -- "POST /api/auth/token/" --> BACKEND
+    DOMAIN --> PWA
+    PWA -- "Axios HTTPS (JSON + JWT Auto-Refresh)" --> API_DNS
+    API_DNS --> DRF
+    PWA --> FRONTEND_MODULES
+    BACKEND --> DB
+    BACKEND --> MEDIA
+    TU -- "genai.Client (10s Timeout)" --> GEMINI
+    TU -. "On 429/Timeout/Offline" .-> FALLBACK
+    PWA -- "Live Weather" --> METEO
+    MAP -- "Map Tiles" --> OSM
