@@ -34,13 +34,16 @@
 
 ---
 
-## Live Production Ecosystem
+## Live Production Ecosystem & Official Documents
 
-| Service | Production Endpoint | Infrastructure |
+| Service / Document | Link | Details |
 | :--- | :--- | :--- |
 | **Live Web App (PWA)** | **[https://newvalley.kareemmas3ud.me](https://newvalley.kareemmas3ud.me)** | Vercel Global Edge CDN + Namecheap Custom Domain |
 | **Live REST API** | **[https://kareemmas3ud.pythonanywhere.com/api/](https://kareemmas3ud.pythonanywhere.com/api/)** | PythonAnywhere (Django 5.2 LTS + DRF + SimpleJWT) |
 | **Health Liveness Check** | `GET /api/health/` (`{"status": "ok"}`) | Monitored Production Endpoint |
+| **Feasibility Study (PDF)** | **[Feasibility_Study.pdf](./Feasibility_Study.pdf)** | Engineering Economics, UN SDG 8 (`0%` Artisan Commission), \$40 Lean Launch & Security Audit, 4-Year Cash Flow Projections |
+| **Technical Documentation (PDF)** | **[Technical_Documentation.pdf](./Technical_Documentation.pdf)** | System Architecture, ERD, Use Case & RAG Sequence Diagrams, 28 API Endpoints & Third-Party Security Audit Remediation |
+| **Project Proposal (PDF)** | **[New Valley Hub - Project Proposal.pdf](./New%20Valley%20Hub%20-%20Project%20Proposal.pdf)** | Official New Valley Innovates Hackathon 2026 Submission Proposal |
 
 **Verified Live Catalog:** **52 Attractions** across all 5 administrative centers (**Kharga, Dakhla, Farafra, Balat, Baris**) + **Gilf Kebir** · **16 Hotels & Eco-Lodges** (`$` to `$$$$` Ultra-Luxury) · **14 Authentic Artisan Products** (`0%` commission) · **33 Essential & Emergency Services** across **20 hierarchical categories** · **2 Draco-Compressed 3D/AR Museum Relics**.
 
@@ -52,74 +55,27 @@
 
 ---
 
-## Live Production Previews (2x Retina)
+## Live Production Previews (1440×1024 @ 2x Retina)
 
-<table style="width: 100%; text-align: center;">
-  <tr>
-    <th style="text-align: center;"><b>Homepage — Obsidian &amp; Desert Gold (EN)</b></th>
-    <th style="text-align: center;"><b>Full Arabic RTL Experience (عربي)</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/home.png" alt="Home EN" width="460"></td>
-    <td align="center"><img src="screenshots/home_ar.png" alt="Home AR RTL" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>52 Verified Attractions &amp; Oasis Filters</b></th>
-    <th style="text-align: center;"><b>Clustered Interactive Oasis Map</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/attractions.png" alt="Attractions" width="460"></td>
-    <td align="center"><img src="screenshots/map.png" alt="Interactive Map" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>AI Eco-Trip Planner &amp; Route Map</b></th>
-    <th style="text-align: center;"><b>CO₂ Eco-Analyzer &amp; Offline Eco-Pass QR</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/planner.png" alt="Eco-Trip Planner" width="460"></td>
-    <td align="center"><img src="screenshots/Eco-Analyzer.png" alt="Eco Analyzer" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>Voice Am Sa3eed AI Local Guide</b></th>
-    <th style="text-align: center;"><b>3D Virtual Museum, AR QR &amp; Audio Guide</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/chatbot.png" alt="Am Sa3eed AI Chatbot" width="460"></td>
-    <td align="center"><img src="screenshots/museum.png" alt="3D Virtual Museum" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>Royal Pharaonic Hieroglyphic Souvenir Studio</b></th>
-    <th style="text-align: center;"><b>0% Commission Artisan Marketplace &amp; Bag</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/souvenir.png" alt="Souvenir Studio" width="460"></td>
-    <td align="center"><img src="screenshots/marketplace.png" alt="Artisan Marketplace" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>16 Hotels &amp; Ultra-Luxury Eco-Lodges</b></th>
-    <th style="text-align: center;"><b>33 Essential Services &amp; Safari Checklist</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/hotels.png" alt="Hotels and Eco-Lodges" width="460"></td>
-    <td align="center"><img src="screenshots/services.png" alt="Local Services" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>Offline GPS Desert Rescue SOS Drawer</b></th>
-    <th style="text-align: center;"><b>My Trips &amp; 5-Oasis Explorer Passport</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/SOS.png" alt="GPS Desert Rescue SOS" width="460"></td>
-    <td align="center"><img src="screenshots/dashboard.png" alt="5-Oasis Explorer Passport" width="460"></td>
-  </tr>
-  <tr>
-    <th style="text-align: center;"><b>Governor's Vision</b></th>
-    <th style="text-align: center;"><b>Team SandScript (Meet the Makers)</b></th>
-  </tr>
-  <tr>
-    <td align="center"><img src="screenshots/governor.png" alt="Governor Profile" width="460"></td>
-    <td align="center"><img src="screenshots/team.png" alt="SandScript Team" width="460"></td>
-  </tr>
-</table>
+| **Homepage — Hero & Impact Metrics (EN)** | **Full Arabic RTL Experience (عربي)** |
+| :---: | :---: |
+| ![Homepage EN](screenshots/home.png) | ![Homepage AR RTL](screenshots/home_ar.png) |
+| **Explore the 5 Oases (المراكز الخمسة)** | **52 Verified Attractions & Oasis Filters** |
+| ![Explore the 5 Oases](screenshots/five_oases.png) | ![52 Attractions](screenshots/attractions.png) |
+| **Voice Am Sa3eed AI Local Guide** | **Clustered Interactive Oasis Map** |
+| ![Am Sa3eed AI Chatbot](screenshots/chatbot.png) | ![Interactive Oasis Map](screenshots/map.png) |
+| **AI Eco-Trip Planner & Route Map** | **CO₂ Eco-Analyzer & Offline Eco-Pass QR** |
+| ![AI Eco-Trip Planner](screenshots/planner.png) | ![CO2 Eco-Analyzer and Eco-Pass QR](screenshots/Eco-Analyzer.png) |
+| **3D Virtual Museum, AR QR & Audio Guide** | **Royal Pharaonic Hieroglyphic Souvenir Studio** |
+| ![3D Virtual Museum](screenshots/museum.png) | ![Royal Hieroglyphic Souvenir Studio](screenshots/souvenir.png) |
+| **0% Commission Artisan Marketplace & Cart Drawer** | **16 Hotels & Ultra-Luxury Eco-Lodges** |
+| ![Artisan Marketplace and Cart](screenshots/marketplace.png) | ![Hotels and Eco-Lodges](screenshots/hotels.png) |
+| **33 Essential Services & Safari Checklist** | **Offline GPS Desert Rescue SOS Drawer** |
+| ![Essential Services](screenshots/services.png) | ![GPS Desert Rescue SOS](screenshots/SOS.png) |
+| **My Trips & 5-Oasis Explorer Passport** | **Case-Insensitive JWT Authentication Modal** |
+| ![5-Oasis Explorer Passport](screenshots/dashboard.png) | ![Sign In Modal](screenshots/auth.png) |
+| **Governor's Vision** | **Team SandScript (Meet the Makers)** |
+| ![Governor Profile](screenshots/governor.png) | ![SandScript Team](screenshots/team.png) |
 
 ---
 
@@ -150,15 +106,27 @@ Prior to production launch, the entire New Valley Hub repository underwent an **
 
 ---
 
-## System Architecture & Revenue Model
+## System Architecture, Diagrams & Revenue Model
 
-<p align="center">
-  <img src="screenshots/diagram_architecture.png" alt="System Architecture" width="880">
-</p>
+![System Architecture](screenshots/diagram_architecture.png)
 
-<p align="center">
-  <img src="screenshots/diagram_revenue.png" alt="SDG 8 Revenue Model" width="880">
-</p>
+![SDG 8 Revenue Model](screenshots/diagram_revenue.png)
+
+<details>
+<summary><strong>View Full Engineering Diagrams (ERD, Bilingual RAG Sequence &amp; Use Case)</strong></summary>
+
+<br>
+
+### Entity-Relationship Diagram (ERD)
+![Entity-Relationship Diagram](screenshots/diagram_erd.png)
+
+### Am Sa3eed Bilingual RAG &amp; Grounded Fallback Sequence
+![Am Sa3eed AI Sequence Diagram](screenshots/diagram_sequence.png)
+
+### System Use Case Diagram
+![System Use Case Diagram](screenshots/diagram_usecase.png)
+
+</details>
 
 ---
 
@@ -204,8 +172,10 @@ new-valley-hub/
 │   │                             # ImpactMetricsBand, LoginModal, WeatherWidget, GovernorSection, TeamSection...)
 │   ├── vite.config.js            # Vite + Tailwind 4 + Workbox runtimeCaching PWA
 │   └── vercel.json               # SPA rewrites & immutable asset headers
-├── screenshots/                  # 2x Retina live screenshots + updated Mermaid diagrams (.mmd/.png)
-├── Feasibility_Study.md & .docx  # SDG 8 & Lean Cloud Economics report
+├── screenshots/                  # 1440x1024 2x Retina live screenshots + updated Mermaid diagrams (.mmd/.png)
+├── Feasibility_Study.pdf & .md   # Official SDG 8 & Lean Cloud Economics Feasibility Study
+├── Technical_Documentation.pdf   # Official System Architecture, ERD, API & Security Audit Documentation
+├── New Valley Hub - Project Proposal.pdf # Official Hackathon Proposal
 └── README.md
 ```
 
