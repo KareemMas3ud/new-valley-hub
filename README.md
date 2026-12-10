@@ -77,6 +77,10 @@
 | **Governor's Vision** | **Team SandScript (Meet the Makers)** |
 | ![Governor Profile](screenshots/governor.png) | ![SandScript Team](screenshots/team.png) |
 
+### National Alignment — Egypt Vision 2030 & Governor's Vision
+
+![Egypt Vision 2030 & Governor's Vision](screenshots/vision_2030.png)
+
 ---
 
 ## Flagship Features (Production V2.0)
@@ -92,6 +96,7 @@
 - **5-Oasis Explorer Passport (`passport.js`):** Gamified digital stamp tracking across Kharga, Dakhla, Farafra, Balat, and Baris integrated into `My Trips`.
 - **Offline GPS Desert Rescue SOS Drawer (`SOSButton.jsx`):** Live GPS coordinates (`navigator.geolocation`), one-tap Egyptian emergency hotlines (`123`, `122`, `126`, `180`, Highway Rescue `01221110000`), and full offline availability via PWA service worker.
 - **Keyless Live Desert Weather (`WeatherWidget.jsx`):** Real-time Open-Meteo temperatures & wind conditions across all 5 oases with zero exposed API keys.
+- **Egypt Vision 2030 & UN SDGs (8, 9, 11, 13) Alignment (`EgyptVision2030Section.jsx`):** Bilingual national strategy showcase on the homepage paired directly with the Governor's Vision, connecting sustainable Western Desert development, 0% artisan commission (SDG 8), low-carbon eco-routing (SDG 13), and 3D/AR heritage & offline GPS safety (SDGs 9 & 11).
 
 ---
 

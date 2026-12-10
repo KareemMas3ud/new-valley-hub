@@ -3,28 +3,47 @@ import { createPortal } from 'react-dom';
 import { getGovernorProfile, resolveMediaUrl } from '../services/api';
 import { useLanguage } from '../context/LanguageContext';
 
+const FALLBACK_GOVERNOR_PHOTO = '/images/governor_portrait.jpg';
+
+const FALLBACK_GOVERNOR_PROFILE = {
+    id: 1,
+    name: 'الدكتورة / حنان مجدي نور الدين',
+    title: 'محافظ الوادي الجديد',
+    photo: FALLBACK_GOVERNOR_PHOTO,
+    welcome_heading: 'كلمة السيد المحافظ',
+    welcome_message:
+        'أعتز بثقة القيادة السياسية التي تمثل تكليفًا ومسؤولية كبيرة لتحمّل أعباء العمل التنفيذي والتنمية على مستوى المحافظة. هذه المرحلة تتطلب مواصلة العمل بجهدٍ وإخلاص لخدمة المواطنين وتحقيق تطلعاتهم. وباعتباري ابنة من أبناء الوادي الجديد، فإن هدفي الأول هو استكمال مسيرة التنمية وتوفير أفضل الخدمات لأهالينا، وتعظيم مواردنا الطبيعية والسياحية، معتمدين على الكفاءات والعمل بروح الفريق الواحد لرفعة محافظتنا العريقة.',
+    career_highlights:
+        'بيانات عامة:\n• محل الميلاد: محافظة الوادي الجديد - مركز الداخلة - قرية بدخلو.\n• تاريخ الميلاد: سبتمبر 1988.\n\nالمؤهلات العلمية:\n• بكالوريوس العلوم (تخصص كيمياء ونبات) من جامعة القاهرة.\n• ماجستير الهندسة الوراثية والتكنولوجيا الحيوية من جامعة القاهرة.\n• ماجستير إدارة الأعمال (MBA) من الأكاديمية العربية للعلوم والتكنولوجيا والنقل البحري.\n• باحثة دكتوراة في إدارة الأعمال.\n• باحثة دكتوراة في القيادة الاستراتيجية والدراسات الإدارية من جامعة ماريوود الأمريكية.\n\nالتأهيل القيادي والبرامج الدولية:\n• خريجة الدفعة الأولى من البرنامج الرئاسي لتأهيل الشباب للقيادة (PLP) التابع لرئاسة الجمهورية.\n• خريجة الدفعة الأولى لبرنامج قيادات حكومات المستقبل بكلية محمد بن راشد للإدارة الحكومية.\n\nالمسيرة المهنية والخبرات:\n• عملت كيميائية ومراقبة جودة في عدة مؤسسات صناعية وطبية كبرى.\n• عُينت نائباً لمحافظ الوادي الجديد في عام 2018 كأصغر سيدة تشغل هذا المنصب في ذلك الوقت.\n• جددت القيادة السياسية الثقة فيها نائباً للمحافظ في عام 2019.\n• أدت اليمين الدستورية أمام السيد رئيس الجمهورية في فبراير 2026 لتولي منصب محافظ الوادي الجديد.\n• تُعد أول سيدة في تاريخ مصر تتولى منصب "محافظ" لإحدى المحافظات الحدودية.',
+};
+
 const GovernorSection = () => {
-    const [profile, setProfile] = useState(null);
+    const [profile, setProfile] = useState(FALLBACK_GOVERNOR_PROFILE);
+    const [photoSrc, setPhotoSrc] = useState(FALLBACK_GOVERNOR_PHOTO);
     const [showModal, setShowModal] = useState(false);
     const { t } = useLanguage();
 
     useEffect(() => {
+        let active = true;
         const fetchProfile = async () => {
             try {
                 const response = await getGovernorProfile();
                 const data = response.data;
-                if (Array.isArray(data) && data.length > 0) {
-                    setProfile(data[0]);
+                if (active && Array.isArray(data) && data.length > 0 && data[0]?.name) {
+                    const live = data[0];
+                    setProfile({ ...FALLBACK_GOVERNOR_PROFILE, ...live });
+                    setPhotoSrc(live.photo ? resolveMediaUrl(live.photo) : FALLBACK_GOVERNOR_PHOTO);
                 }
             } catch (error) {
-                console.error('Error fetching governor profile:', error);
+                console.error('Error fetching governor profile (using offline fallback):', error);
             }
         };
 
         fetchProfile();
+        return () => {
+            active = false;
+        };
     }, []);
-
-    if (!profile) return null;
 
     const bioModal = showModal ? (
         <div
@@ -86,7 +105,7 @@ const GovernorSection = () => {
     ) : null;
 
     return (
-        <section className="py-16 sm:py-20 relative overflow-hidden">
+        <section id="governor-vision" className="py-16 sm:py-20 relative overflow-hidden">
             {/* Background with Geometric Pattern */}
             <div className="absolute inset-0 z-0" style={{ backgroundColor: 'var(--bg-primary)' }}>
                 <div
@@ -156,10 +175,16 @@ const GovernorSection = () => {
                                 style={{ border: '2px solid var(--text-muted)', opacity: 0.2 }}
                             />
 
-                            {profile.photo ? (
+                            {photoSrc ? (
                                 <img
-                                    src={resolveMediaUrl(profile.photo)}
+                                    src={photoSrc}
                                     alt={profile.name}
+                                    loading="lazy"
+                                    onError={(e) => {
+                                        if (e.currentTarget.src.endsWith(FALLBACK_GOVERNOR_PHOTO)) return;
+                                        e.currentTarget.onerror = null;
+                                        setPhotoSrc(FALLBACK_GOVERNOR_PHOTO);
+                                    }}
                                     className="relative rounded-xl shadow-2xl w-full object-cover"
                                     style={{ maxHeight: '550px', border: '6px solid var(--bg-secondary)' }}
                                 />

@@ -9,6 +9,7 @@ import { OasisIcon } from '../components/BrandIcons';
 import WeatherWidget from '../components/WeatherWidget';
 import ImpactMetricsBand from '../components/ImpactMetricsBand';
 import FiveOasesSection from '../components/FiveOasesSection';
+import EgyptVision2030Section from '../components/EgyptVision2030Section';
 import GovernorSection from '../components/GovernorSection';
 import RevealOnScroll from '../components/RevealOnScroll';
 
@@ -613,6 +614,9 @@ const HomePage = () => {
 
             {/* EXPLORE THE FIVE OASES PORTAL */}
             <FiveOasesSection />
+
+            {/* EGYPT VISION 2030 & UN SDGs ALIGNMENT */}
+            <EgyptVision2030Section />
 
             {/* Governor Section */}
             <GovernorSection />
