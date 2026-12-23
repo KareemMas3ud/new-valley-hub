@@ -30,6 +30,12 @@
     <img src="https://img.shields.io/badge/UN_SDG_13-CO2_Eco--Analyzer-059669?style=flat-square" alt="SDG 13">
     <img src="https://img.shields.io/badge/UN_SDG_4-3D%2FAR_%26_Audio_Guides-B45309?style=flat-square" alt="SDG 4">
   </p>
+
+  <br>
+
+  <a href="https://newvalley.kareemmas3ud.me">
+    <img src="docs/assets/new-valley-hub-showcase-16x9.png" alt="New Valley Hub — 16:9 Showcase Cover" width="100%">
+  </a>
 </div>
 
 ---
